@@ -107,7 +107,7 @@ Hedef, bütün siparişleri kanal bilgisiyle birlikte tek listede görmektir.
 
 ### Fatura ve kargo adımları
 
-Fatura ve kargo adımları kanala göre farklı yürür. Pazaryeri siparişinde kargo çoğunlukla pazaryerinin anlaşmalı akışıyla ve onun belirlediği sürede ilerler; kendi sitende kargo sözleşmesi ve süreç senindir. Fatura ise her iki kanalda da senin sorumluluğundadır ve her sipariş için kesilmesi gerekir.
+Fatura ve kargo adımları kanala göre farklı yürür. Pazaryeri siparişinde kargo çoğunlukla pazaryerinin anlaşmalı akışıyla ve onun belirlediği sürede ilerler; kendi sitende kargo sözleşmesi ve süreç senindir. Fatura adımı ise iki kanalda da senin işindir; hangi belgeyi ne zaman düzenlemen gerektiğini mali müşavirinle netleştir.
 
 İki akışı ayrı araçlarda yürütürsen aynı işi iki kez öğrenir, iki kez kontrol edersin. Bu adımların bağlantı tarafını [kargo entegrasyonu](/tr/blog/kargo-entegrasyonu-nedir/) ve [e-fatura entegrasyonu](/tr/blog/e-fatura-entegrasyonu-e-ticaret/) yazılarında anlattık; fatura yükümlülüklerin için mali müşavirine danış.
 

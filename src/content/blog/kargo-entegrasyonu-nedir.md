@@ -52,7 +52,7 @@ Aşağıdaki akış bir örnektir. ATKI kurgusal bir tekstil mağazasıdır; ger
 | Saat | Adım | Bu adımda ne olur? |
 |---|---|---|
 | 10.24 | Sipariş alındı | Sipariş kaydı oluşur; ürün, alıcı ve adres bilgisi bellidir. |
-| 10.41 | Paket hazırlanıyor | Ürün raftan alınır, paketlenir, fatura adımı tamamlanır. |
+| 10.41 | Paket hazırlanıyor | Ürün raftan alınır ve paketlenir. |
 | 11.12 | Kargoya teslim edildi | Paket kargo şirketine verilir; gönderi artık takip numarasıyla izlenir. |
 
 Kargo bağlantısının yeri 10.41 ile 11.12 arasıdır. Paket hazırlanırken kargo şirketinde bir gönderi kaydı açılması gerekir. Bu kayıt açıldığında bir takip numarası doğar. 11.12’den sonra ise paketin durumu kargo şirketinin sisteminde değişmeye başlar: yolda, dağıtımda, teslim edildi.

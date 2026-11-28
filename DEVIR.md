@@ -35,6 +35,7 @@ Okuma sırası:
 | İçerik sayfaları | 19 sayfa ortak şablonda (`src/components/ContentPage.astro`), metinler `src/data/content/`. |
 | SEO | Başlık, açıklama, canonical, hreflang, JSON-LD grafiği, sitemap, robots.txt, paylaşım görseli. |
 | GEO | `llms.txt`, `llms-full.txt`, AI tarayıcı politikası (`src/data/seo.ts`), kanonik tanım. |
+| Blog | `/tr/blog/` — 9 yazı, Markdown (`src/content/blog/`), RSS (`/tr/blog/rss.xml`), BlogPosting ve FAQ yapısal verisi. Kurallar: `docs/icerik/blog-kilavuzu.md`. |
 | Ölçüm | `src/lib/analytics.ts` dataLayer olayları. GTM kapsayıcısı henüz bağlı değil. |
 
 ### Sayfa durumu
@@ -103,6 +104,7 @@ Okuma sırası:
 | Eksik adresi bağlamak | `src/data/links.ts` |
 | Renk, yazı, ölçü | `src/styles/tokens.css` |
 | Menü ve footer | `src/data/navigation.ts` |
+| Yeni blog yazısı | `src/content/blog/` altına `.md` dosyası ekle; dosya adı adres olur. Ön bilgi alanları `src/content.config.ts` içinde doğrulanır |
 | Yeni tasarımı uygulamak | Sayfaya özel dosya aç (örnek: `src/pages/tr/platform/siparis-stok.astro`); metni veri dosyasında bırak |
 
 ## 9. Depo notları

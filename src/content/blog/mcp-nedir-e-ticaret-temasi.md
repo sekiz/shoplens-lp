@@ -3,7 +3,7 @@ title: "MCP nedir? E-ticaret temasını yapay zekâ ile geliştirmek"
 description: "MCP nedir, e-ticaret teması geliştirmede ne değiştirir? Protokolü sade bir dille öğren, adım adım iş akışını incele ve yayın onayını baştan planla."
 pubDate: 2026-11-28
 category: "Tema ve MCP"
-tags: ["mcp nedir", "model context protocol", "tema geliştirme", "yapay zeka", "ajans"]
+tags: ["mcp nedir", "model context protocol", "tema geliştirme", "yapay zekâ", "ajans"]
 summary: "MCP (Model Context Protocol), yapay zekâ uygulamalarının dış araçlara ve verilere standart bir yolla bağlanmasını sağlayan açık bir protokoldür; Anthropic tarafından Kasım 2024’te duyuruldu. E-ticaret temasında bu, geliştiricinin kullandığı yapay zekâ destekli aracın tema projesine bağlanıp doğal dille verilen bir isteği önizlenebilir bir değişikliğe dönüştürebilmesi demektir. Yayınlama kararı yine insanda kalmalıdır."
 takeaways:
   - "MCP, yapay zekâ uygulamaları ile dış araçlar arasındaki bağlantıyı standartlaştıran açık bir protokoldür."
@@ -90,7 +90,7 @@ Bu örnek kurgusaldır ve ShopiLens ana sayfasındaki tanıtım örneğiyle ayn�
 
 > Kış koleksiyonunu öne çıkar.
 
-Araç değişikliği geliştirme kopyasında hazırlıyor ve ekranda şu durum görünüyor: “Önizleme hazır”. Bu noktada mağazada yayımlanan bir şey yoktur; ortada incelenecek bir önizleme vardır. ATKI ekibi ana sayfaya, koleksiyona ve kahverengi yün paltonun ürün sayfasına bakar, sonra yayın onayına karar verir.
+Araç değişikliği geliştirme kopyasında hazırlıyor ve ekranda şu durum görünüyor: “Önizleme hazır”. Tanıtım örneğindeki not da bunu söyler: bu bir önizlemedir, yayınlama ayrı bir onay gerektirir. ATKI ekibi ana sayfaya, koleksiyona ve kahverengi yün paltonun ürün sayfasına bakar, sonra yayın onayına karar verir.
 
 Örnekteki istek bilerek kısadır. Gerçek işte geliştirici hangi bölümün, hangi koleksiyonun ve hangi sırayla gösterileceğini de tarif eder; istek ne kadar netse inceleme o kadar kısa sürer.
 

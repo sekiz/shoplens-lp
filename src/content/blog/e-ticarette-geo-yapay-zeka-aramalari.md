@@ -3,7 +3,7 @@ title: "GEO nedir? 2027’de yapay zekâ aramalarında görünmek"
 description: "GEO nedir, ürünlerin ChatGPT gibi asistanların yanıtlarında nasıl yer bulur? SEO ile farkını öğren, 2027 kontrol listesini mağazana adım adım uygula."
 pubDate: 2026-11-28
 category: "SEO ve GEO"
-tags: ["geo nedir", "yapay zeka aramaları", "e-ticaret seo", "yapısal veri"]
+tags: ["geo nedir", "yapay zekâ aramaları", "e-ticaret seo", "yapısal veri"]
 summary: "GEO (generative engine optimization), içeriğini yapay zekâ asistanlarının doğru anlayıp kaynak gösterebileceği biçimde düzenleme çalışmasıdır. Ürünlerin için bu; net başlık ve açıklama, tutarlı adlar, yapısal veri, soru-yanıt içerik ve güncel, doğrulanabilir bilgi demektir. Bir yanıtta yer almak garanti edilemez; yapabileceğin, ihtimali artırmak ve yanlış tanıtılma riskini azaltmaktır."
 takeaways:
   - "GEO, SEO’nun yerine geçmez; aynı temelin üzerine kurulur ve hedefi sıralama değil, yanıtta doğru biçimde yer almaktır."

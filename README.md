@@ -15,6 +15,7 @@ npm run build    # astro check + statik çıktı (dist/)
 | `src/styles/tokens.css` | Tasarım değişkenleri: renk, Open Sans tipografi ölçeği, 1320px/12 sütun ızgara, hareket. |
 | `src/data/sample.ts` | **Tek örnek veri kaynağı** (ATKI, #1048, ATK-104, 7 günlük dönem). Tüm demolar buradan okur. |
 | `src/data/pages/*.ts` | Yayın metinleri. Ana sayfa: `home.ts` + `home-sections.ts`; demo formu: `demo.ts`. |
+| `src/content/blog/*.md` | Blog yazıları (Markdown). Kurallar: `docs/icerik/blog-kilavuzu.md`. Yeni dosya eklemek yeni yazı yayınlar. |
 | `src/data/navigation.ts` | Site haritası, üst menü, mobil menü, footer. |
 | `src/data/links.ts` | Ürün ekibinden beklenen adresler (`null` = bağlantı gizlenir) ve `launch.openSignup`. |
 | `src/data/pending.ts` | Metni gelmemiş sayfalar: noindex yer tutucu, sitemap dışı. |
