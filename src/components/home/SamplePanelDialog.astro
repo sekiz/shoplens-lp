@@ -1,0 +1,233 @@
+---
+/**
+ * "Örnek paneli keşfet": masaüstünde diyalog, mobilde tam ekran görünüm.
+ * Genel Bakış → #1048 siparişi → geri. Kapatınca odak açan düğmeye döner (native <dialog>).
+ * Veriler örnek mağazadan (src/data/sample.ts) gelir.
+ */
+import { Image } from 'astro:assets';
+import { demoPanel as d } from '@/data/demo-panel';
+import { coat, order, period, store, tl } from '@/data/sample';
+import Logo from '@/components/brand/Logo.astro';
+import coatImg from '@/assets/home/yun-palto.png';
+---
+<dialog class="sp" id="ornek-panel" aria-labelledby="sp-title">
+  <div class="sp__chrome">
+    <div class="sp__brand"><Logo size={22} /><span class="sp__store">{store.name} · {store.type}</span></div>
+    <span class="sp__sample">{d.label}</span>
+    <button type="button" class="sp__close" data-sp-close aria-label="Örnek paneli kapat">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+  </div>
+
+  <div class="sp__body">
+    <!-- Genel Bakış -->
+    <section class="sp__view" data-sp-view="overview" aria-labelledby="sp-title">
+      <header class="sp__head">
+        <div>
+          <h2 id="sp-title" tabindex="-1">{d.title}</h2>
+          <p>{d.description}</p>
+        </div>
+        <p class="sp__period"><span class="visually-hidden">Dönem: </span>{period.label}</p>
+      </header>
+
+      <dl class="sp__kpis">
+        {d.kpis.map((k) => (
+          <div class="sp__kpi">
+            <dt>{k.label}</dt>
+            <dd><strong>{k.value}</strong><span class:list={{ up: k.up }}>{k.trend} · {k.note}</span></dd>
+          </div>
+        ))}
+      </dl>
+
+      <div class="sp__cols">
+        <section class="sp__card" aria-labelledby="sp-orders">
+          <h3 id="sp-orders">Son siparişler</h3>
+          <ul class="sp__orders">
+            <li>
+              <button type="button" class="sp__order" data-sp-go="order">
+                <Image src={coatImg} alt="" width={56} height={56} class="sp__thumb" />
+                <span class="sp__order-main"><strong>Sipariş {order.number}</strong><span>{coat.fullName} · {coat.size}</span></span>
+                <span class="sp__order-side"><strong>{tl(order.total)}</strong><span class="pill pill--brand">{order.shipping}</span></span>
+                <span class="sp__chev" aria-hidden="true">›</span>
+              </button>
+            </li>
+          </ul>
+          <p class="sp__hint">Siparişin ayrıntısını görmek için {order.number} kaydını aç.</p>
+        </section>
+
+        <section class="sp__card" aria-labelledby="sp-status">
+          <h3 id="sp-status">{d.statuses.title}</h3>
+          <ul class="sp__status">
+            {d.statuses.rows.map((r) => (
+              <li>
+                <span>{r.label}</span><span><strong>{r.count}</strong> · %{r.pct}</span>
+                <span class="sp__track" aria-hidden="true"><span style={`width:${r.pct}%`}></span></span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    </section>
+
+    <!-- Sipariş #1048 -->
+    <section class="sp__view" data-sp-view="order" aria-labelledby="sp-order-title" hidden>
+      <button type="button" class="sp__back" data-sp-go="overview"><span aria-hidden="true">←</span> {d.title}</button>
+      <header class="sp__head">
+        <div>
+          <h2 id="sp-order-title" tabindex="-1">Sipariş {order.number}</h2>
+          <p>{store.name} · Örnek sipariş · Kanal: {order.channel}</p>
+        </div>
+        <p class="pill pill--brand">{order.shipping}</p>
+      </header>
+
+      <div class="sp__cols">
+        <section class="sp__card" aria-labelledby="sp-item">
+          <h3 id="sp-item">Ürün</h3>
+          <div class="sp__item">
+            <Image src={coatImg} alt={coat.imageAlt} width={120} class="sp__item-img" />
+            <div>
+              <p class="sp__item-name">{coat.fullName}</p>
+              <p class="sp__item-meta">{coat.size} · SKU {coat.sku}</p>
+              <p class="sp__item-price">{tl(coat.price)}</p>
+            </div>
+          </div>
+          <dl class="sp__totals">
+            <div><dt>Sipariş tutarı</dt><dd>{tl(order.total)}</dd></div>
+            <div><dt>Stok</dt><dd>{coat.stockAfter} adet</dd></div>
+          </dl>
+        </section>
+
+        <section class="sp__card" aria-labelledby="sp-steps">
+          <h3 id="sp-steps">Sipariş durumu</h3>
+          <ol class="sp__steps">
+            {order.steps.map((s) => (
+              <li class:list={{ current: s.current }}>
+                <span class="sp__check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" /></svg></span>
+                <time>{s.time}</time>
+                <span>{s.label}{s.current && <span class="visually-hidden"> (güncel durum)</span>}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </div>
+    </section>
+  </div>
+</dialog>
+
+<script>
+  import { track } from '@/lib/analytics';
+
+  const dialog = document.querySelector<HTMLDialogElement>('#ornek-panel');
+  if (dialog) {
+    const views = Array.from(dialog.querySelectorAll<HTMLElement>('[data-sp-view]'));
+    const show = (name: string, focus = true) => {
+      views.forEach((v) => (v.hidden = v.dataset.spView !== name));
+      const h = dialog.querySelector<HTMLElement>(`[data-sp-view="${name}"] h2`);
+      if (focus) h?.focus();
+      dialog.querySelector('.sp__body')?.scrollTo(0, 0);
+    };
+
+    document.querySelectorAll<HTMLElement>('[data-sp-open]').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        show('overview', false);
+        dialog.showModal();
+        track('sample_panel_open');
+      })
+    );
+    dialog.querySelectorAll<HTMLElement>('[data-sp-go]').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const to = btn.dataset.spGo!;
+        show(to);
+        if (to === 'order') track('sample_order_open');
+      })
+    );
+    dialog.querySelector('[data-sp-close]')?.addEventListener('click', () => dialog.close());
+    // Arka plana tıklayınca kapat
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+  }
+</script>
+
+<style>
+  .sp {
+    width: min(68rem, calc(100vw - 3rem)); max-height: min(46rem, calc(100dvh - 3rem));
+    padding: 0; border: 0; border-radius: var(--radius-lg); overflow: hidden;
+    background: var(--color-bg); color: var(--color-text); box-shadow: 0 40px 120px rgb(11 16 43 / .45);
+    font-size: var(--text-ui); line-height: var(--lh-ui);
+  }
+  .sp[open] { display: grid; grid-template-rows: auto 1fr; animation: sp-in var(--duration-2) var(--ease-out); }
+  .sp::backdrop { background: rgb(11 16 43 / .6); backdrop-filter: blur(3px); }
+  @keyframes sp-in { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+  /* Mobil: tam ekran görünüm */
+  @media (max-width: 47.99rem) {
+    .sp { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: 0; margin: 0; }
+  }
+  svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+  .sp__chrome { display: flex; align-items: center; gap: var(--space-3); padding: .75rem 1rem .75rem 1.25rem; background: var(--color-night); color: #fff; }
+  .sp__brand { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+  .sp__brand :global(.logo) { color: #fff; }
+  .sp__brand :global(.logo__word) { font-size: 1.125rem; }
+  .sp__store { opacity: .75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  @media (max-width: 47.99rem) { .sp__store { display: none; } }
+  .sp__sample { margin-left: auto; padding: .25rem .75rem; border-radius: var(--radius-pill); background: rgb(255 255 255 / .14); white-space: nowrap; }
+  .sp__close { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; background: none; border: 0; color: #fff; border-radius: var(--radius-ctl); cursor: pointer; }
+  .sp__close:hover { background: rgb(255 255 255 / .14); }
+
+  .sp__body { overflow-y: auto; padding: clamp(1rem, 3vw, 2rem); }
+  .sp__head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); margin-bottom: var(--space-4); }
+  .sp__head h2 { font-size: 1.75rem; line-height: 2.125rem; margin: 0 0 .25rem; outline-offset: 4px; }
+  .sp__head p { margin: 0; color: var(--color-muted); max-width: 36rem; }
+  .sp__period { flex: none; padding: .4rem .8rem; background: var(--color-night); color: #fff !important; border-radius: var(--radius-sm); font-weight: 600; }
+
+  .sp__kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem; margin: 0 0 .75rem; }
+  @media (min-width: 48rem) { .sp__kpis { grid-template-columns: repeat(4, 1fr); } }
+  .sp__kpi, .sp__card { background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius); padding: 1rem; }
+  .sp__kpi dt { color: var(--color-muted); }
+  .sp__kpi dd { margin: .25rem 0 0; display: grid; gap: .15rem; }
+  .sp__kpi strong { font-size: 1.5rem; line-height: 1.875rem; letter-spacing: -.02em; }
+  .sp__kpi span { font-size: .75rem; color: var(--color-subtle); }
+  .sp__kpi span.up { color: var(--color-success); }
+
+  .sp__cols { display: grid; gap: .75rem; }
+  @media (min-width: 48rem) { .sp__cols { grid-template-columns: 1.15fr 1fr; } }
+  .sp__card h3 { font-size: 1rem; line-height: 1.5rem; margin: 0 0 .75rem; letter-spacing: 0; }
+  .sp__orders { list-style: none; margin: 0; padding: 0; }
+  .sp__order {
+    width: 100%; display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: .75rem; text-align: left;
+    padding: .75rem; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-ctl); cursor: pointer;
+    transition: border-color var(--duration-1), box-shadow var(--duration-1);
+  }
+  .sp__order:hover { border-color: var(--color-brand); box-shadow: var(--shadow-card); }
+  .sp__thumb { border-radius: var(--radius-sm); object-fit: cover; }
+  .sp__order-main, .sp__order-side { display: grid; gap: .15rem; }
+  .sp__order-main span { color: var(--color-muted); }
+  .sp__order-side { justify-items: end; }
+  .sp__chev { font-size: 1.5rem; color: var(--color-subtle); }
+  .sp__hint { margin: .75rem 0 0; color: var(--color-muted); }
+  .pill { display: inline-block; padding: .15rem .6rem; border-radius: var(--radius-pill); font-weight: 600; font-size: .8125rem; margin: 0; }
+  .pill--brand { background: var(--color-brand-soft); color: var(--color-brand-strong); }
+
+  .sp__status { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+  .sp__status li { display: grid; grid-template-columns: 1fr auto; gap: .3rem 1rem; }
+  .sp__track { grid-column: 1 / -1; height: .4rem; background: var(--color-surface); border-radius: 1rem; overflow: hidden; }
+  .sp__track span { display: block; height: 100%; background: var(--color-brand); border-radius: 1rem; }
+
+  .sp__back { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: 0 .75rem 0 .5rem; margin: -.5rem 0 .75rem -.5rem; background: none; border: 0; font-weight: 600; cursor: pointer; border-radius: var(--radius-ctl); }
+  .sp__back:hover { background: var(--color-surface); }
+  .sp__item { display: flex; gap: 1rem; align-items: center; }
+  .sp__item-img { border-radius: var(--radius-ctl); width: 7.5rem; }
+  .sp__item p { margin: 0; }
+  .sp__item-name { font-size: 1.125rem; line-height: 1.5rem; font-weight: 700; }
+  .sp__item-meta { color: var(--color-muted); }
+  .sp__item-price { font-weight: 700; margin-top: .5rem !important; }
+  .sp__totals { margin: 1rem 0 0; display: grid; gap: .5rem; border-top: 1px solid var(--color-border); padding-top: .75rem; }
+  .sp__totals div { display: flex; justify-content: space-between; }
+  .sp__totals dt { color: var(--color-muted); } .sp__totals dd { margin: 0; font-weight: 700; }
+  .sp__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: .25rem; }
+  .sp__steps li { display: grid; grid-template-columns: 2rem 3.25rem 1fr; align-items: center; gap: .5rem; padding: .6rem .5rem; border-radius: var(--radius-ctl); }
+  .sp__steps li.current { background: var(--color-warning-soft); box-shadow: inset 3px 0 0 var(--color-brand); font-weight: 700; }
+  .sp__check { width: 1.6rem; height: 1.6rem; border-radius: 50%; background: #56603f; color: #fff; display: grid; place-items: center; }
+  .current .sp__check { background: var(--color-brand); }
+  .sp__check svg { width: 1rem; height: 1rem; stroke-width: 3; }
+  .sp__steps time { color: var(--color-muted); font-weight: 400; }
+</style>

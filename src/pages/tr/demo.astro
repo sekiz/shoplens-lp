@@ -1,0 +1,473 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Button from '@/components/Button.astro';
+import {
+  demoCopy, demoCrumbs, demoFields as f, demoForm, demoSeo, demoSuccess,
+} from '@/data/pages/demo';
+
+const showDevNotice = import.meta.env.DEV && !demoForm.endpoint;
+---
+<BaseLayout seo={demoSeo} crumbs={demoCrumbs}>
+  <nav class="container breadcrumb" aria-label="Sayfa yolu">
+    <ol>
+      <li><a href="/tr/">Ana sayfa</a></li>
+      <li><a href="/tr/demo/" aria-current="page">Demo talep et</a></li>
+    </ol>
+  </nav>
+
+  <section class="demo">
+    <div class="container demo__grid">
+      <div class="demo__copy">
+        <p class="eyebrow">{demoCopy.eyebrow}</p>
+        <h1>{demoCopy.h1}</h1>
+        <p class="lead">{demoCopy.intro}</p>
+
+        <h2 class="topics__title">{demoCopy.topicsTitle}</h2>
+        <ol class="topics">
+          {demoCopy.topics.map((t, i) => (
+            <li>
+              <span class="topics__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <h3>{t.title}</h3>
+                <p>{t.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="demo__card">
+        <form
+          id="demo-form"
+          class="form"
+          novalidate
+          aria-labelledby="demo-form-title"
+          data-endpoint={demoForm.endpoint ?? ''}
+          data-delay={demoForm.simulateDelayMs}
+        >
+          <h2 id="demo-form-title" class="form__title">{demoCopy.formTitle}</h2>
+          <p class="form__intro">{demoCopy.formIntro}</p>
+
+          {showDevNotice && <p class="dev-notice" role="note">{demoCopy.devNotice}</p>}
+
+          <div class="summary" id="demo-summary" role="alert" tabindex="-1" hidden>
+            <p class="summary__title"></p>
+            <ul class="summary__list"></ul>
+          </div>
+
+          <div class="field">
+            <label for="demo-name">{f.name.label} <span class="req" aria-hidden="true">*</span></label>
+            <input id="demo-name" name="name" type="text" autocomplete={f.name.autocomplete} required />
+            <p class="field__error" id="demo-name-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="demo-email">{f.email.label} <span class="req" aria-hidden="true">*</span></label>
+            <input id="demo-email" name="email" type="email" inputmode="email" autocomplete={f.email.autocomplete} spellcheck="false" autocapitalize="off" required />
+            <p class="field__error" id="demo-email-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="demo-phone">{f.phone.label} <span class="field__opt">({f.phone.hint})</span></label>
+            <input id="demo-phone" name="phone" type="tel" inputmode="tel" autocomplete={f.phone.autocomplete} pattern="[0-9\+\(\)\s\-]{7,20}" />
+            <p class="field__error" id="demo-phone-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="demo-company">{f.company.label} <span class="req" aria-hidden="true">*</span></label>
+            <input id="demo-company" name="company" type="text" autocomplete={f.company.autocomplete} required />
+            <p class="field__error" id="demo-company-error" hidden></p>
+          </div>
+
+          <fieldset class="field fieldset" aria-describedby="demo-channels-hint">
+            <legend>{f.channels.legend}</legend>
+            <p class="field__hint" id="demo-channels-hint">{f.channels.hint}</p>
+            <div class="checks">
+              {f.channels.options.map((o) => (
+                <label class="check">
+                  <input type="checkbox" name="channels" value={o.value} />
+                  <span>{o.label}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="demo-interest">{f.interest.label} <span class="req" aria-hidden="true">*</span></label>
+            <div class="select">
+              <select id="demo-interest" name="interest" required>
+                <option value="">{f.interest.placeholder}</option>
+                {f.interest.options.map((o) => <option value={o.value}>{o.label}</option>)}
+              </select>
+            </div>
+            <p class="field__error" id="demo-interest-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="demo-message">{f.message.label}</label>
+            <p class="field__hint" id="demo-message-hint">{f.message.hint}</p>
+            <textarea id="demo-message" name="message" rows="4" aria-describedby="demo-message-hint"></textarea>
+          </div>
+
+          <div class="hp" aria-hidden="true">
+            <label for="demo-website">Web sitesi</label>
+            <input id="demo-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="field">
+            <label class="check check--consent">
+              <input id="demo-consent" name="consent" type="checkbox" required />
+              <span>
+                {f.consent.before}<a href={demoForm.privacyHref}>{f.consent.link}</a>{f.consent.after}
+                <span class="req" aria-hidden="true">*</span>
+              </span>
+            </label>
+            <p class="field__error" id="demo-consent-error" hidden></p>
+          </div>
+
+          <div class="form__actions">
+            <button type="submit" class="submit" data-idle={f.submit} data-busy={f.submitting}>{f.submit}</button>
+            <p class="submit-error" id="demo-submit-error" role="alert"></p>
+          </div>
+        </form>
+
+        <div class="success" id="demo-success" hidden>
+          <span class="success__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+          </span>
+          <h2 id="demo-success-title" tabindex="-1">{demoSuccess.title}</h2>
+          <p>{demoSuccess.body}</p>
+          <div class="success__actions">
+            <Button href={demoSuccess.platform.href} arrow>{demoSuccess.platform.label}</Button>
+            <Button href={demoSuccess.home.href} variant="secondary">{demoSuccess.home.label}</Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { track } from '@/lib/analytics';
+  import { demoMessages as m } from '@/data/pages/demo';
+
+  type Ctl = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+
+  const form = document.getElementById('demo-form') as HTMLFormElement | null;
+  if (form) init(form);
+
+  function init(form: HTMLFormElement) {
+    const summary = form.querySelector<HTMLElement>('#demo-summary')!;
+    const summaryTitle = summary.querySelector<HTMLElement>('.summary__title')!;
+    const summaryList = summary.querySelector<HTMLUListElement>('.summary__list')!;
+    const submitBtn = form.querySelector<HTMLButtonElement>('.submit')!;
+    const submitError = form.querySelector<HTMLElement>('#demo-submit-error')!;
+    const success = document.getElementById('demo-success')!;
+    const successTitle = document.getElementById('demo-success-title')!;
+    const endpoint = form.dataset.endpoint || '';
+    const delay = Number(form.dataset.delay) || 800;
+
+    // Doğrulanan alanlar, formdaki sırayla
+    const validated: Ctl[] = ['name', 'email', 'phone', 'company', 'interest', 'consent']
+      .map((n) => form.elements.namedItem(n) as Ctl);
+
+    let submitted = false;
+    let busy = false;
+
+    function messageFor(el: Ctl): string {
+      const v = el.validity;
+      if (v.valid) return '';
+      const key = el.name as keyof typeof m.required;
+      if (v.valueMissing) return m.required[key] ?? '';
+      if (el.name === 'email') return m.emailInvalid;
+      if (el.name === 'phone') return m.phoneInvalid;
+      return el.validationMessage;
+    }
+
+    function labelFor(el: Ctl): string {
+      if (el.name === 'consent') return 'Aydınlatma metni onayı';
+      const label = form.querySelector(`label[for="${el.id}"]`);
+      return (label?.firstChild?.textContent ?? el.name).trim();
+    }
+
+    function setFieldError(el: Ctl, msg: string) {
+      const err = document.getElementById(`${el.id}-error`);
+      if (!err) return;
+      const describedBy = (el.getAttribute('aria-describedby') ?? '').split(' ').filter((id) => id && id !== err.id);
+      if (msg) {
+        err.textContent = msg;
+        err.hidden = false;
+        el.setAttribute('aria-invalid', 'true');
+        describedBy.push(err.id);
+      } else {
+        err.textContent = '';
+        err.hidden = true;
+        el.removeAttribute('aria-invalid');
+      }
+      if (describedBy.length) el.setAttribute('aria-describedby', describedBy.join(' '));
+      else el.removeAttribute('aria-describedby');
+    }
+
+    function normalize() {
+      for (const el of validated) {
+        if (el instanceof HTMLInputElement && (el.type === 'text' || el.type === 'email' || el.type === 'tel')) {
+          el.value = el.value.trim();
+        }
+      }
+    }
+
+    function renderSummary(invalid: Ctl[]) {
+      summaryList.replaceChildren();
+      if (!invalid.length) {
+        summary.hidden = true;
+        return;
+      }
+      summaryTitle.textContent = m.summaryTitle(invalid.length);
+      for (const el of invalid) {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = `#${el.id}`;
+        a.textContent = `${labelFor(el)}: ${messageFor(el)}`;
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          el.scrollIntoView({ block: 'center' });
+          el.focus({ preventScroll: true });
+        });
+        li.append(a);
+        summaryList.append(li);
+      }
+      summary.hidden = false;
+    }
+
+    function validateAll(): Ctl[] {
+      const invalid: Ctl[] = [];
+      for (const el of validated) {
+        const msg = messageFor(el);
+        setFieldError(el, msg);
+        if (msg) invalid.push(el);
+      }
+      return invalid;
+    }
+
+    // İlk gönderimden sonra alan terk edilince (ve değiştikçe) satır içi hatayı yeniden doğrula
+    for (const el of validated) {
+      const recheck = () => {
+        if (!submitted) return;
+        if (el instanceof HTMLInputElement && el.type !== 'checkbox') el.value = el.value.trim();
+        setFieldError(el, messageFor(el));
+        // Özet yalnız gönderimde güncellenir: blur sırasında yerleşim kaymasın (tıklama hedefi kaçmasın)
+      };
+      el.addEventListener('blur', recheck);
+      el.addEventListener('change', recheck);
+      // Yazarken yalnız hatayı kaldır (hiç ekleme): düzeltilen alan blur'da yerleşimi kaydırmaz
+      el.addEventListener('input', () => {
+        if (submitted && el.getAttribute('aria-invalid') === 'true' && el.validity.valid) setFieldError(el, '');
+      });
+    }
+
+    function setBusy(on: boolean) {
+      busy = on;
+      submitBtn.disabled = on;
+      submitBtn.setAttribute('aria-busy', String(on));
+      submitBtn.textContent = (on ? submitBtn.dataset.busy : submitBtn.dataset.idle) ?? '';
+      form.setAttribute('aria-busy', String(on));
+    }
+
+    function showSuccess() {
+      form.hidden = true;
+      success.hidden = false;
+      successTitle.focus();
+    }
+
+    async function send(payload: Record<string, unknown>) {
+      if (!endpoint) {
+        // Demo modu: veri gönderilmez
+        await new Promise((r) => setTimeout(r, delay));
+        return;
+      }
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (busy) return;
+      submitted = true;
+      submitError.textContent = '';
+      normalize();
+
+      const invalid = validateAll();
+      renderSummary(invalid);
+      if (invalid.length) {
+        summary.focus();
+        return;
+      }
+
+      const data = new FormData(form);
+      const channels = data.getAll('channels').map(String);
+      const interest = String(data.get('interest') ?? '');
+
+      // Bal küpü doluysa: göndermeden başarı göster
+      if (String(data.get('website') ?? '').trim()) {
+        setBusy(true);
+        await new Promise((r) => setTimeout(r, delay));
+        setBusy(false);
+        showSuccess();
+        return;
+      }
+
+      setBusy(true);
+      try {
+        await send({
+          name: String(data.get('name') ?? ''),
+          email: String(data.get('email') ?? ''),
+          phone: String(data.get('phone') ?? ''),
+          company: String(data.get('company') ?? ''),
+          channels,
+          interest,
+          message: String(data.get('message') ?? '').trim(),
+          consent: true,
+          source: location.pathname,
+        });
+        setBusy(false);
+        // Yalnız kişisel olmayan parametreler
+        track('generate_lead', { interest, channel_count: channels.length });
+        showSuccess();
+      } catch {
+        setBusy(false);
+        submitError.textContent = m.submitError;
+      }
+    });
+  }
+</script>
+
+<style>
+  .breadcrumb { padding-top: var(--space-4); font-size: var(--text-ui); line-height: var(--lh-ui); color: var(--color-muted); }
+  .breadcrumb ol { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; margin: 0; padding: 0; }
+  .breadcrumb li + li::before { content: '/'; margin-right: var(--space-2); }
+  .breadcrumb a { text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+  .breadcrumb [aria-current='page'] { color: var(--color-text); }
+
+  .demo { padding-block: var(--space-5) var(--section-y); }
+  .demo__grid { display: grid; gap: var(--space-5); }
+  .demo__copy { min-width: 0; }
+  .demo__copy h1 { font-size: var(--text-hero-2); line-height: var(--lh-hero-2); max-width: 18ch; }
+  .demo__copy .eyebrow { color: var(--color-brand-strong); }
+
+  .topics__title { font-size: var(--text-h3); line-height: var(--lh-h3); margin-top: var(--space-5); }
+  .topics { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); max-width: 36rem; }
+  .topics li { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--color-border); }
+  .topics__num { font-weight: 700; color: var(--color-brand-strong); font-variant-numeric: tabular-nums; line-height: var(--lh-body); }
+  .topics h3 { font-size: var(--text-body); line-height: var(--lh-body); margin: 0; letter-spacing: 0; }
+  .topics p { margin: 0; color: var(--color-muted); }
+
+  .demo__card {
+    min-width: 0; background: var(--color-card); border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: var(--space-4);
+  }
+  @media (min-width: 48rem) { .demo__card { padding: var(--space-5); } }
+  @media (min-width: 75rem) {
+    .demo { padding-top: var(--space-6); }
+    .demo__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-6); align-items: start; }
+    .demo__copy { position: sticky; top: calc(var(--header-height) + var(--space-4)); }
+  }
+
+  /* Form */
+  .form { display: grid; gap: var(--space-4); font-size: 1rem; line-height: 1.5rem; }
+  .form[hidden], .summary[hidden] { display: none; }
+  .form__title { font-size: var(--text-h3); line-height: var(--lh-h3); margin: 0; }
+  .form__intro { margin: calc(-1 * var(--space-3)) 0 0; color: var(--color-muted); font-size: var(--text-ui); }
+  .req { color: var(--color-brand-strong); }
+
+  .field { display: grid; gap: var(--space-2); min-width: 0; }
+  .field label, .fieldset legend { font-weight: 600; }
+  .field__opt { font-weight: 400; color: var(--color-muted); }
+  .field__hint { margin: 0; font-size: var(--text-ui); line-height: var(--lh-ui); color: var(--color-muted); }
+  .fieldset { border: 0; margin: 0; padding: 0; }
+  .fieldset legend { padding: 0; margin-bottom: var(--space-1); }
+
+  input[type='text'], input[type='email'], input[type='tel'], select, textarea {
+    width: 100%; min-height: 2.75rem; padding: .625rem .875rem;
+    font: inherit; color: var(--color-text); background: var(--color-card);
+    border: 1px solid #8a8fa3; border-radius: var(--radius-sm);
+    transition: border-color var(--duration-1), box-shadow var(--duration-1);
+  }
+  textarea { resize: vertical; min-height: 7rem; }
+  input:hover, select:hover, textarea:hover { border-color: var(--color-text); }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 1px; border-color: var(--color-text); }
+  [aria-invalid='true'] { border-color: var(--color-brand-strong); box-shadow: inset 0 0 0 1px var(--color-brand-strong); }
+
+  .select { position: relative; }
+  .select select { appearance: none; padding-right: 2.75rem; cursor: pointer; }
+  .select::after {
+    content: ''; position: absolute; right: 1rem; top: 50%; width: .5rem; height: .5rem;
+    border-right: 2px solid var(--color-text); border-bottom: 2px solid var(--color-text);
+    transform: translateY(-70%) rotate(45deg); pointer-events: none;
+  }
+
+  .checks { display: grid; gap: var(--space-1) var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+  .check { display: flex; align-items: flex-start; gap: .75rem; min-height: 2.75rem; padding-block: .625rem; cursor: pointer; font-weight: 400 !important; }
+  .check input { flex: none; width: 1.25rem; height: 1.25rem; margin: .125rem 0 0; accent-color: var(--color-primary); cursor: pointer; }
+  .check--consent { padding-block: 0; min-height: 0; }
+  .check--consent a { color: var(--color-text); text-decoration: underline; text-underline-offset: .15em; font-weight: 600; display: inline-block; }
+  .check input[aria-invalid='true'] { outline: 2px solid var(--color-brand-strong); outline-offset: 2px; box-shadow: none; }
+
+  .field__error {
+    display: flex; gap: var(--space-2); margin: 0; font-size: var(--text-ui); line-height: var(--lh-ui);
+    font-weight: 600; color: var(--color-brand-strong);
+  }
+  .field__error::before { content: '!'; flex: none; display: inline-grid; place-items: center; width: 1.125rem; height: 1.125rem; border-radius: 50%; background: var(--color-brand-strong); color: #fff; font-size: .75rem; line-height: 1; margin-top: .0625rem; }
+  .field__error[hidden] { display: none; }
+
+  .summary {
+    padding: var(--space-3); border: 2px solid var(--color-brand-strong); border-radius: var(--radius-ctl);
+    background: var(--color-brand-soft);
+  }
+  .summary:focus-visible { outline-offset: 3px; }
+  .summary__title { font-weight: 700; margin: 0 0 var(--space-2); }
+  .summary__list { margin: 0; padding-left: 1.25rem; display: grid; gap: var(--space-1); }
+  .summary__list a { color: var(--color-text); font-weight: 600; text-underline-offset: .15em; display: inline-block; padding-block: .375rem; }
+
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  .form__actions { display: grid; gap: var(--space-3); }
+  .submit {
+    display: inline-flex; align-items: center; justify-content: center; width: 100%;
+    min-height: 3.25rem; padding: 0 var(--space-4); border: 0; border-radius: var(--radius-sm);
+    background: var(--color-primary); color: var(--color-primary-contrast); font-weight: 600; font-size: 1.0625rem;
+    cursor: pointer; transition: background-color var(--duration-1);
+  }
+  .submit:hover:not(:disabled) { background: var(--color-primary-hover); }
+  .submit:disabled { cursor: progress; opacity: .75; }
+  .submit[aria-busy='true']::before {
+    content: ''; width: 1rem; height: 1rem; margin-right: var(--space-2); border-radius: 50%;
+    border: 2px solid rgb(255 255 255 / .4); border-top-color: #fff; animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .submit-error:empty { display: none; }
+  .submit-error {
+    margin: 0; padding: var(--space-3); border-radius: var(--radius-ctl); background: var(--color-brand-soft);
+    border-left: 4px solid var(--color-brand-strong); font-size: var(--text-ui); line-height: var(--lh-ui); font-weight: 600;
+  }
+  @media (min-width: 48rem) { .submit { width: auto; justify-self: start; } }
+
+  .dev-notice {
+    margin: 0; padding: var(--space-2) var(--space-3); font-size: var(--text-ui); line-height: var(--lh-ui);
+    background: var(--color-note-bg); border: 1px dashed var(--color-note-border); border-radius: var(--radius-ctl);
+  }
+
+  /* Başarı */
+  .success { display: grid; gap: var(--space-3); justify-items: start; padding-block: var(--space-3); }
+  .success[hidden] { display: none; }
+  .success__icon { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--color-success-soft); color: var(--color-success); }
+  .success h2 { font-size: var(--text-h3); line-height: var(--lh-h3); margin: 0; }
+  .success h2:focus { outline: none; }
+  .success h2:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; }
+  .success p { margin: 0; color: var(--color-muted); max-width: 34rem; }
+  .success__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-2); }
+</style>

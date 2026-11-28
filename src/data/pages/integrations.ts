@@ -21,8 +21,17 @@ export const integrationCategories: IntegrationCategory[] = [
   { slug: 'odeme', label: 'Ödeme' },
 ];
 
-/** [Sağlayıcı listesi ürün ekibinden bekleniyor] */
-export const providers: Provider[] = [];
+/**
+ * Doğrulanmış sağlayıcılar. operations (desteklenen işlemler) ürün ve entegrasyon ekibinden gelir;
+ * boşsa kartta yalnız ad ve kategori görünür.
+ */
+export const providers: Provider[] = [
+  { slug: 'trendyol', name: 'Trendyol', category: 'pazaryeri', operations: ['Paket durumu takibi'] },
+  { slug: 'hepsiburada', name: 'Hepsiburada', category: 'pazaryeri', operations: [] },
+  { slug: 'etsy', name: 'Etsy', category: 'pazaryeri', operations: [] },
+];
+
+export const providerPath = (p: Pick<Provider, 'category' | 'slug'>) => `/tr/entegrasyonlar/${p.category}/${p.slug}/`;
 
 export const integrationsDirectory = {
   path: '/tr/entegrasyonlar/',
@@ -39,6 +48,6 @@ export const integrationsDirectory = {
     hint: 'Hizmet adını yaz veya kategori seç.',
     allLabel: 'Tümü',
     /** [CMS] Arama sonucu boşken gösterilecek metin; içerik ekibinden bekleniyor. */
-    emptyText: '[Arama sonucu boş metni bekleniyor]',
+    emptyText: 'Aradığın hizmeti bulamadık. Kategori seçerek listeye göz at.',
   },
 };

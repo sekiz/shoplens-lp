@@ -20,8 +20,8 @@ export const pendingPages: PendingPage[] = [
   { path: '/tr/fiyatlar', title: 'Fiyatlar', group: 'Ticari' },
   { path: '/tr/magaza-tasima', title: 'Mağaza taşıma', group: 'Ticari' },
   { path: '/tr/kaynaklar', title: 'Kaynaklar', group: 'Kaynaklar' },
-  { path: '/tr/kaynaklar/baslangic-rehberi', title: 'Başlangıç rehberi', group: 'Kaynaklar' },
-  { path: '/tr/demo', title: 'Demo ve satış', group: 'İletişim' },
+  { path: '/tr/kaynaklar/baslangic', title: 'Başlangıç rehberi', group: 'Kaynaklar' },
+  { path: '/tr/yardim', title: 'Yardım merkezi', group: 'Kaynak ve destek' },
   { path: '/tr/iletisim', title: 'İletişim', group: 'İletişim' },
   // Hukuk ekibinin onaylı metinlerine ayrılır.
   { path: '/tr/gizlilik', title: 'Gizlilik', group: 'Yasal' },

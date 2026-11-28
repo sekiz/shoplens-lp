@@ -1,39 +1,57 @@
 ---
+/**
+ * 04 — Temalar ve MCP. Solda ATKI vitrini, sağda anlatım.
+ * "Önizlemeyi çalıştır": komut yazılır, Kış koleksiyonu ilk sıraya taşınır, durum "Önizleme hazır" olur.
+ * Yerel demo; gerçek yayınlama ayrı onay gerektirir. Tüm metinler HTML, serif yok.
+ */
 import { Image } from 'astro:assets';
 import TextLink from '@/components/TextLink.astro';
+import Logo from '@/components/brand/Logo.astro';
 import { home } from '@/data/pages/home';
-import model from '@/assets/home/kis-koleksiyonu.png';
+import { coat } from '@/data/sample';
+import model from '@/assets/home/kis-koleksiyonu-portre.png';
 import texture from '@/assets/home/kumas-doku.png';
+import coatImg from '@/assets/home/yun-palto.png';
 
 const t = home.themes;
 const s = t.sample;
+const [kis, temel] = s.collections;
 ---
-<section class="themes section" aria-labelledby="tema-baslik">
+<section class="themes" aria-labelledby="tema-baslik" data-theme-demo>
   <div class="container themes__grid">
     <div class="themes__visual">
-      <figure class="browser" aria-label={`Örnek mağaza önizlemesi: ${s.store}, ${s.heroTitle}`}>
+      <div class="browser">
         <div class="browser__bar" aria-hidden="true">
           <span class="dots"><i></i><i></i><i></i></span>
-          <span class="nav">‹ ›</span>
           <span class="url"><svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z" /></svg>{s.domain}</span>
         </div>
-        <div class="store" aria-hidden="true">
-          <div class="store__head">
+        <div class="store">
+          <div class="store__head" aria-hidden="true">
             <span class="store__logo">{s.store}</span>
-            <span class="store__nav">{s.nav} ⌄ <svg viewBox="0 0 24 24"><path d="M6 7h12l-1 14H7zM9 7a3 3 0 0 1 6 0" /></svg></span>
+            <span class="store__nav">{s.nav} <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg><svg viewBox="0 0 24 24" class="store__bag"><path d="M6 7h12l-1 14H7zM9 7a3 3 0 0 1 6 0" /></svg></span>
           </div>
-          <div class="store__media">
-            <!-- Geçici: başlık metni fotoğrafa gömülü (tasarım görselinden kesildi). Asıl fotoğraf gelince HTML başlık açılacak. -->
-            <Image src={model} alt="" widths={[480, 790]} sizes="(min-width: 64rem) 36vw, 70vw" class="store__photo" loading="lazy" />
-            <Image src={texture} alt="" width={184} class="store__texture" loading="lazy" />
-          </div>
+          <p class="visually-hidden">Örnek mağaza vitrini: {s.store}. Koleksiyon sırası aşağıdadır.</p>
+          <ol class="store__list" data-list>
+            <li class="tile tile--temel" data-tile="temel">
+              <div class="tile__text"><p class="tile__title">{temel.title}</p><p class="tile__sub">{temel.sub}</p></div>
+              <Image src={coatImg} alt="" width={216} class="tile__img" loading="lazy" />
+            </li>
+            <li class="tile tile--kis" data-tile="kis">
+              <div class="tile__text"><p class="tile__title">{kis.title}</p><p class="tile__sub">{kis.sub}</p></div>
+              <Image src={model} alt={`Modelin üzerinde ${coat.fullName.toLocaleLowerCase('tr')}`} widths={[240, 388]} sizes="(min-width: 75rem) 16rem, 34vw" class="tile__img" loading="lazy" />
+              <Image src={texture} alt="Balıksırtı yün kumaş dokusu" width={184} class="tile__img tile__img--texture" loading="lazy" />
+            </li>
+          </ol>
         </div>
-      </figure>
-      <div class="prompt" aria-label={`MCP isteği: ${s.prompt} — ${s.status}`}>
-        <span class="prompt__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 14H7zM9 7a3 3 0 0 1 6 0" /></svg></span>
-        <span class="prompt__text" aria-hidden="true"><span class="prompt__typed" style={`--chars:${s.prompt.length}`}>{s.prompt}</span></span>
-        <span class="prompt__status" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M8 12.5l3 3 5-6" /></svg>{s.status}</span>
       </div>
+
+      <div class="prompt">
+        <span class="prompt__icon" aria-hidden="true"><Logo size={22} wordmark={false} /></span>
+        <p class="prompt__text"><span class="visually-hidden">MCP komutu: </span><span data-typed data-full={s.prompt}>{s.prompt}</span><span class="prompt__caret" aria-hidden="true"></span></p>
+        <p class="prompt__status" role="status" aria-live="polite" data-status data-idle={s.idle} data-working={s.working} data-done={s.done}>{s.idle}</p>
+        <button type="button" class="prompt__run" data-run data-run-label={s.run} data-rerun-label={s.rerun}>{s.run}</button>
+      </div>
+      <p class="themes__note">{s.note}</p>
     </div>
 
     <div class="themes__copy">
@@ -45,46 +63,125 @@ const s = t.sample;
   </div>
 </section>
 
+<script>
+  import { track } from '@/lib/analytics';
+
+  const root = document.querySelector<HTMLElement>('[data-theme-demo]');
+  if (root) {
+    const list = root.querySelector<HTMLElement>('[data-list]')!;
+    const typed = root.querySelector<HTMLElement>('[data-typed]')!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    const run = root.querySelector<HTMLButtonElement>('[data-run]')!;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, reduce.matches ? 0 : ms));
+    const full = typed.dataset.full!;
+    let done = false;
+
+    // FLIP: sıra değişirken kartlar eski konumundan yenisine kayar.
+    const reorder = (featured: boolean) => {
+      const tiles = Array.from(list.querySelectorAll<HTMLElement>('[data-tile]'));
+      const before = new Map(tiles.map((t) => [t, t.getBoundingClientRect()]));
+      root.classList.toggle('is-featured', featured);
+      if (reduce.matches) return;
+      tiles.forEach((t) => {
+        const a = before.get(t)!, b = t.getBoundingClientRect();
+        t.animate(
+          [{ transform: `translateY(${a.top - b.top}px)`, height: `${a.height}px` }, { transform: 'none', height: `${b.height}px` }],
+          { duration: 700, easing: 'cubic-bezier(.16,1,.3,1)' }
+        );
+      });
+    };
+
+    run.addEventListener('click', async () => {
+      run.disabled = true;
+      if (done) {
+        reorder(false);
+        status.textContent = status.dataset.idle!;
+        status.dataset.state = 'idle';
+        done = false;
+        run.textContent = run.dataset.runLabel!;
+        run.disabled = false;
+        return;
+      }
+      root.classList.add('is-typing');
+      typed.textContent = '';
+      for (const ch of full) { typed.textContent += ch; await wait(38); }
+      root.classList.remove('is-typing');
+      status.textContent = status.dataset.working!;
+      status.dataset.state = 'working';
+      await wait(650);
+      reorder(true);
+      await wait(700);
+      status.textContent = status.dataset.done!;
+      status.dataset.state = 'done';
+      done = true;
+      run.textContent = run.dataset.rerunLabel!;
+      run.disabled = false;
+      track('theme_preview_run');
+    });
+  }
+</script>
+
 <style>
-  .themes { position: relative; overflow: hidden; padding-block: var(--space-7);
-    background: radial-gradient(40% 60% at 100% 100%, rgb(242 90 29 / .18), transparent 70%), var(--color-bg); }
+  .themes { position: relative; overflow: hidden; padding-block: var(--section-y);
+    background: radial-gradient(40% 60% at 100% 100%, rgb(255 70 12 / .16), transparent 70%), var(--color-bg); }
   .themes__grid { display: grid; gap: var(--space-6); align-items: center; }
-  @media (min-width: 64rem) { .themes__grid { grid-template-columns: 7fr 5fr; } }
+  @media (min-width: 75rem) { .themes__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); } .themes__visual { grid-column: 1 / span 7; } .themes__copy { grid-column: 9 / span 4; } }
+  @media (max-width: 74.99rem) { .themes__copy { order: -1; } }
   svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-  .themes__visual { position: relative; padding-bottom: 2.5rem; min-width: 0; }
-  .browser { margin: 0; background: #fbf8f5; border-radius: .9rem; overflow: hidden; box-shadow: 0 30px 70px rgb(15 23 41 / .18), 0 0 0 1px rgb(15 23 41 / .08); }
-  .browser__bar { display: flex; align-items: center; gap: var(--space-3); padding: .6rem 1rem; background: #f1eeea; border-bottom: 1px solid #e3ded7; font-size: .875rem; color: #4a5164; }
+  .themes__visual { min-width: 0; }
+  .browser { background: #fff; border-radius: .9rem; overflow: hidden; box-shadow: 0 30px 70px rgb(11 16 43 / .18), 0 0 0 1px rgb(11 16 43 / .08); }
+  .browser__bar { display: flex; align-items: center; gap: var(--space-3); padding: .6rem 1rem; background: #f1ece3; border-bottom: 1px solid var(--color-border); font-size: var(--text-ui); }
   .dots { display: flex; gap: .4rem; } .dots i { width: .7rem; height: .7rem; border-radius: 50%; background: #ff5f57; } .dots i:nth-child(2) { background: #febc2e; } .dots i:nth-child(3) { background: #28c840; }
-  .nav { letter-spacing: .6em; color: #8a8f9c; }
-  .url { flex: 1; display: flex; align-items: center; gap: .4rem; background: #fff; border: 1px solid #e3ded7; border-radius: .5rem; padding: .3rem .7rem; color: #0f1729; }
-  .store__head { display: flex; justify-content: space-between; align-items: center; padding: 1rem clamp(1rem, 3vw, 2.5rem); }
-  .store__logo { font-weight: 600; letter-spacing: .28em; font-size: clamp(1rem, .8rem + .8vw, 1.5rem); color: #0f1729; }
-  .store__nav { display: flex; align-items: center; gap: 1.25rem; font-size: .95rem; color: #0f1729; }
-  .store__nav svg { font-size: 1.4rem; }
-  .store__media { display: grid; grid-template-columns: 4.3fr 1fr; gap: .5rem; padding: 0 .25rem .25rem; }
-  .store__photo, .store__texture { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .store__texture { aspect-ratio: auto; }
+  .url { flex: 1; display: flex; align-items: center; gap: .4rem; background: #fff; border: 1px solid var(--color-border); border-radius: .5rem; padding: .3rem .7rem; }
+  .store { background: var(--color-bg); }
+  .store__head { display: flex; justify-content: space-between; align-items: center; padding: .9rem clamp(1rem, 3vw, 2rem); }
+  .store__logo { font-weight: 600; letter-spacing: .28em; font-size: clamp(1rem, .8rem + .8vw, 1.375rem); }
+  .store__nav { display: flex; align-items: center; gap: .4rem; font-size: var(--text-ui); }
+  .store__bag { font-size: 1.4rem; margin-left: 1rem; }
+
+  .store__list { list-style: none; margin: 0; padding: 0 .35rem 1.6rem; display: flex; flex-direction: column; gap: .35rem; }
+  .tile { display: grid; gap: .35rem; overflow: hidden; border-radius: .35rem; height: var(--compact); --compact: clamp(4.5rem, 12vw, 6.5rem); --featured: clamp(12rem, 34vw, 21rem); }
+  .tile__text { display: grid; align-content: center; padding: 0 clamp(1rem, 3vw, 2rem); min-width: 0; }
+  .tile p { margin: 0; }
+  .tile__title { font-weight: 700; letter-spacing: -.02em; font-size: clamp(1.125rem, .9rem + 1vw, 1.5rem); line-height: 1.15; }
+  .tile__sub { font-size: var(--text-ui); line-height: var(--lh-ui); opacity: .8; margin-top: .25rem !important; }
+  .tile__img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; min-height: 0; }
+  .tile--kis { background: #3b2a20; color: #fff; grid-template-columns: 1.3fr 1.2fr .5fr; order: 2; }
+  .tile--temel { background: #e9dfce; grid-template-columns: 1.3fr 1.7fr; order: 1; height: var(--featured); }
+  .tile--temel .tile__title { font-size: clamp(1.25rem, .6rem + 2.6vw, 2.75rem); }
+  .tile__title { overflow-wrap: anywhere; }
+  @media (max-width: 47.99rem) { .tile__sub { display: none; } .tile__text { padding-inline: .75rem; } }
+  /* Önizleme sonrası: Kış koleksiyonu ilk sırada ve büyük */
+  .is-featured .tile--kis { order: 1; height: var(--featured); }
+  .is-featured .tile--kis .tile__title { font-size: clamp(1.25rem, .6rem + 2.6vw, 2.75rem); }
+  .is-featured .tile--kis .tile__title::after { content: ''; display: block; width: 3rem; height: 3px; background: var(--color-brand); margin-top: .9rem; }
+  .is-featured .tile--temel { order: 2; height: var(--compact); }
+  .is-featured .tile--temel .tile__title { font-size: clamp(1.125rem, .9rem + 1vw, 1.5rem); }
 
   .prompt {
-    position: absolute; left: 6%; right: 6%; bottom: 0; display: flex; align-items: center; gap: var(--space-3);
-    background: #0f1729; color: #fff; border-radius: .8rem; padding: .9rem 1.25rem; box-shadow: var(--shadow-float);
-    font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: clamp(.8rem, .7rem + .4vw, 1.0625rem);
+    position: relative; z-index: 1; margin: -1.25rem 4% 0; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem var(--space-3);
+    background: var(--color-night); color: #fff; border-radius: .8rem; padding: .75rem .75rem .75rem 1.1rem; box-shadow: var(--shadow-float);
   }
-  .prompt__icon { color: var(--color-brand); font-size: 1.6rem; padding-right: var(--space-3); border-right: 1px solid rgb(255 255 255 / .2); display: grid; }
-  .prompt__text { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; }
-  .prompt__typed { display: inline-block; overflow: hidden; vertical-align: bottom; border-right: 2px solid var(--color-brand); padding-right: 2px;
-    animation: type 2.2s steps(var(--chars)) .6s both, caret .9s step-end infinite; }
-  .prompt__status { display: flex; align-items: center; gap: .5rem; font-size: .9em; white-space: nowrap; animation: appear .4s 3s both; }
-  .prompt__status svg { color: #3ccf7a; font-size: 1.2em; }
-  @media (max-width: 30rem) { .prompt__status { display: none; } }
-  @keyframes type { from { width: 0; } to { width: calc(var(--chars) * 1ch + 2px); } }
-  @keyframes caret { 50% { border-color: transparent; } }
-  @keyframes appear { from { opacity: 0; transform: translateX(-6px); } }
-  @media (prefers-reduced-motion: reduce) { .prompt__typed, .prompt__status { animation: none; } }
+  .prompt p { margin: 0; }
+  .prompt__icon { display: grid; padding-right: var(--space-3); border-right: 1px solid rgb(255 255 255 / .2); }
+  .prompt__text { flex: 1 1 12rem; min-width: 0; font-family: var(--font-mono); font-size: var(--text-ui); line-height: var(--lh-ui); }
+  .prompt__caret { display: inline-block; width: 2px; height: 1.1em; margin-left: 2px; vertical-align: text-bottom; background: var(--color-brand); opacity: 0; }
+  .is-typing .prompt__caret { opacity: 1; animation: caret .8s step-end infinite; }
+  @keyframes caret { 50% { opacity: 0; } }
+  .prompt__status { font-size: var(--text-ui); color: #c8cbdb; display: flex; align-items: center; gap: .45rem; }
+  .prompt__status::before { content: ''; width: .6rem; height: .6rem; border-radius: 50%; background: #8a8fa8; flex: none; }
+  .prompt__status[data-state='working']::before { background: #ffb020; }
+  .prompt__status[data-state='done'] { color: #fff; font-weight: 600; }
+  .prompt__status[data-state='done']::before { background: #3ccf7a; }
+  .prompt__run { min-height: 2.75rem; padding: 0 1rem; border-radius: var(--radius-ctl); border: 0; background: #fff; color: var(--color-night); font-weight: 700; font-size: var(--text-ui); cursor: pointer; }
+  .prompt__run:hover { background: var(--color-brand-soft); }
+  .prompt__run:disabled { opacity: .6; cursor: progress; }
+  .themes__note { margin: var(--space-3) 4% 0; font-size: var(--text-ui); color: var(--color-muted); }
 
-  .eyebrow-under { font-size: 1.25rem; font-weight: 600; margin-bottom: var(--space-5); }
+  .eyebrow-under { font-size: var(--text-lead); font-weight: 600; margin-bottom: var(--space-4); }
   .eyebrow-under::after { content: ''; display: block; width: 3.25rem; height: 3px; background: var(--color-brand); border-radius: 2px; margin-top: var(--space-3); }
-  h2 { font-size: clamp(2.5rem, 1.6rem + 3.2vw, 4.25rem); font-weight: 750; letter-spacing: -.035em; line-height: 1.05; margin-bottom: var(--space-4); }
-  .themes__body { font-size: clamp(1.125rem, 1rem + .5vw, 1.5rem); color: var(--color-text); max-width: 32rem; margin-bottom: var(--space-5); }
+  h2 { margin-bottom: var(--space-4); }
+  .themes__body { font-size: var(--text-lead); line-height: var(--lh-lead); max-width: 32rem; margin-bottom: var(--space-5); }
 </style>

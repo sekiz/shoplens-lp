@@ -1,0 +1,164 @@
+---
+/** 06 — SEO ve ürün görünürlüğü: başlık/açıklama düzenleme ve canlı arama önizlemesi. */
+import TextLink from '@/components/TextLink.astro';
+import { seoSection as s } from '@/data/pages/home-sections';
+import { store } from '@/data/sample';
+
+const f = s.form;
+const crumbs = f.url.split('/').slice(1);
+const clip = (text: string, max: number) => (text.length > max ? text.slice(0, max - 1).trimEnd() + '…' : text);
+---
+<section class="seo section" aria-labelledby={s.id}>
+  <div class="container seo__grid">
+    <div class="seo__copy">
+      <h2 id={s.id}>{s.title}</h2>
+      <p class="seo__body">{s.body}</p>
+      <TextLink cta={s.cta} />
+    </div>
+
+    <div class="seo__demo" data-seo-demo data-title-max={f.titleMax} data-desc-max={f.descMax}>
+      <form class="card edit" aria-labelledby="seo-form-baslik" data-seo-form>
+        <h3 id="seo-form-baslik" class="card__title">{f.heading}</h3>
+
+        <div class="field">
+          <div class="field__row">
+            <label for="seo-title">{f.titleLabel}</label>
+            <span class="field__count" id="seo-title-count" data-count="title">{f.titleValue.length}/{f.titleMax}</span>
+          </div>
+          <input id="seo-title" type="text" value={f.titleValue} aria-describedby="seo-title-count seo-title-warn" data-input="title" />
+          <p class="field__warn" id="seo-title-warn" data-warn="title" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <div class="field__row">
+            <label for="seo-desc">{f.descLabel}</label>
+            <span class="field__count" id="seo-desc-count" data-count="desc">{f.descValue.length}/{f.descMax}</span>
+          </div>
+          <textarea id="seo-desc" rows="4" aria-describedby="seo-desc-count seo-desc-warn" data-input="desc">{f.descValue}</textarea>
+          <p class="field__warn" id="seo-desc-warn" data-warn="desc" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="seo-url">{f.urlLabel}</label>
+          <input id="seo-url" class="field__url" type="text" value={f.url} readonly />
+        </div>
+      </form>
+
+      <div class="card preview" role="group" aria-labelledby="seo-preview-baslik">
+        <h3 id="seo-preview-baslik" class="card__title">{s.preview.heading}</h3>
+        <div class="serp">
+          <div class="serp__site">
+            <span class="serp__favicon" aria-hidden="true">{store.name.charAt(0)}</span>
+            <span>
+              <span class="serp__name">{s.preview.siteName}</span>
+              <span class="serp__crumb">{f.url.split('/')[0]}{crumbs.map((c) => <> › {c}</>)}</span>
+            </span>
+          </div>
+          <p class="serp__title" data-preview="title">{clip(f.titleValue, f.titleMax)}</p>
+          <p class="serp__desc" data-preview="desc">{clip(f.descValue, f.descMax)}</p>
+        </div>
+        <p class="preview__note">{s.preview.note}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { track } from '@/lib/analytics';
+  import { seoSection } from '@/data/pages/home-sections';
+
+  const clip = (text: string, max: number) => (text.length > max ? text.slice(0, max - 1).trimEnd() + '…' : text);
+  const KEY = 'seo_preview_edit_tracked';
+  let tracked = false;
+  try { tracked = sessionStorage.getItem(KEY) === '1'; } catch { /* depolama kapalı olabilir */ }
+
+  document.querySelectorAll<HTMLElement>('[data-seo-demo]').forEach((root) => {
+    root.querySelector('[data-seo-form]')?.addEventListener('submit', (e) => e.preventDefault());
+    const limits = { title: Number(root.dataset.titleMax), desc: Number(root.dataset.descMax) };
+    (['title', 'desc'] as const).forEach((key) => {
+      const input = root.querySelector<HTMLInputElement | HTMLTextAreaElement>(`[data-input="${key}"]`);
+      const count = root.querySelector<HTMLElement>(`[data-count="${key}"]`);
+      const warn = root.querySelector<HTMLElement>(`[data-warn="${key}"]`);
+      const out = root.querySelector<HTMLElement>(`[data-preview="${key}"]`);
+      if (!input || !count || !warn || !out) return;
+      const max = limits[key];
+
+      const update = () => {
+        const v = input.value.replace(/\s+/g, ' ').trim();
+        const len = input.value.length;
+        const over = len > max;
+        count.textContent = `${len}/${max}`;
+        count.classList.toggle('is-over', over);
+        const msg = over ? `${len - max} karakter fazla. ${seoSection.form.overLimit}` : '';
+        if (warn.textContent !== msg) warn.textContent = msg;
+        if (over) input.setAttribute('aria-invalid', 'true');
+        else input.removeAttribute('aria-invalid');
+        out.textContent = clip(v, max);
+      };
+
+      input.addEventListener('input', () => {
+        update();
+        if (!tracked) {
+          tracked = true;
+          try { sessionStorage.setItem(KEY, '1'); } catch { /* yok say */ }
+          track('seo_preview_edit');
+        }
+      });
+      update();
+    });
+  });
+</script>
+
+<style>
+  .seo { background: var(--color-bg); --serp-link: #1f3fbf; }
+  .seo__grid { display: grid; gap: var(--space-5); }
+  @media (min-width: 75rem) {
+    .seo__grid { grid-template-columns: 4fr 8fr; gap: var(--space-6); align-items: center; }
+  }
+  .seo__copy h2 { margin-bottom: var(--space-3); }
+  .seo__body { font-size: var(--text-lead); line-height: var(--lh-lead); color: var(--color-muted); max-width: 32rem; margin-bottom: var(--space-4); }
+
+  .seo__demo { display: grid; gap: var(--space-4); align-items: start; }
+  @media (min-width: 75rem) { .seo__demo { grid-template-columns: 1fr 1fr; } }
+
+  .card {
+    background: var(--color-card); border-radius: var(--radius-lg); box-shadow: var(--shadow-card);
+    padding: var(--space-4); font-size: var(--text-ui); line-height: var(--lh-ui); min-width: 0;
+  }
+  .card__title {
+    font-size: 1rem; line-height: 1.5rem; letter-spacing: 0; margin: 0 0 var(--space-3);
+    padding-bottom: var(--space-3); border-bottom: 1px solid var(--color-border);
+  }
+
+  .field { display: grid; gap: var(--space-1); margin-bottom: var(--space-3); }
+  .field:last-child { margin-bottom: 0; }
+  .field__row { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-2); }
+  .field label, .field__label { font-weight: 600; }
+  .field__count { color: var(--color-muted); font-variant-numeric: tabular-nums; }
+  .field__count.is-over { color: var(--color-brand-strong); font-weight: 700; }
+  .field input, .field textarea {
+    font: inherit; width: 100%; min-height: 2.75rem; padding: .625rem var(--space-3); color: var(--color-text);
+    background: var(--color-card); border: 1px solid var(--color-subtle); border-radius: var(--radius-ctl);
+  }
+  .field textarea { resize: vertical; min-height: 7rem; }
+  .field [aria-invalid='true'] { border-color: var(--color-brand-strong); border-width: 2px; }
+  .field__warn { margin: 0; color: var(--color-brand-strong); font-weight: 600; }
+  .field__warn:empty { display: none; }
+  .field__warn:not(:empty)::before { content: '! '; }
+  .field input.field__url { background: var(--color-surface); border-color: var(--color-border); color: var(--color-muted); }
+
+  .serp { border: 1px solid var(--color-border); border-radius: var(--radius); padding: var(--space-3); }
+  .serp__site { display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-2); }
+  .serp__favicon {
+    width: 1.75rem; height: 1.75rem; flex: none; border-radius: 50%; display: grid; place-items: center;
+    background: var(--color-night); color: #fff; font-weight: 700; font-size: .75rem;
+  }
+  .serp__name { display: block; font-weight: 600; }
+  .serp__crumb { display: block; color: var(--color-muted); font-size: .8125rem; line-height: 1.125rem; overflow-wrap: anywhere; }
+  .serp__title {
+    margin: 0 0 var(--space-1); color: var(--serp-link); font-size: 1.25rem; line-height: 1.625rem; font-weight: 400;
+    overflow-wrap: anywhere;
+  }
+  .serp__desc { margin: 0; color: var(--color-muted); overflow-wrap: anywhere; }
+  .preview__note { margin: var(--space-3) 0 0; color: var(--color-subtle); font-size: .8125rem; line-height: 1.125rem; }
+</style>

@@ -18,11 +18,10 @@ export const getStaticPaths = (() =>
 
 const { page } = Astro.props as { page: PendingPage };
 const cta = primaryCta();
-const isDemo = page.path === '/tr/demo';
 ---
 <BaseLayout seo={{ title: `${page.title} | ShopiLens`, description: '' }} noindex>
   <PageHero eyebrow={page.group} title={page.title} intro="[Sayfa metni bekleniyor]">
-    {!isDemo && <Button href={cta.href}>{cta.label}</Button>}
+    <Button href={cta.href}>{cta.label}</Button>
     <Button href="/tr/" variant="secondary">Ana sayfa</Button>
   </PageHero>
 </BaseLayout>

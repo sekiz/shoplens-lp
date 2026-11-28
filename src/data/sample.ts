@@ -53,7 +53,7 @@ export const period = {
 export const importSample = {
   file: 'ATKI-kis-koleksiyonu.xlsx',
   rows: [
-    { sku: coat.sku, name: coat.name, image: 'coat', change: `Stok ${coat.stockBefore} → ${coat.stockAfter}`, status: 'update' as const },
+    { sku: coat.sku, name: coat.name, image: 'coat', change: `Stok: ${coat.stockBefore} → ${coat.stockAfter}`, status: 'update' as const },
     { sku: 'ATK-105', name: 'Kaşmir atkı', image: 'scarf', change: 'Yeni ürün', status: 'add' as const },
     { sku: 'ATK-106', name: 'Triko kazak', image: 'sweater', change: 'Fiyat eksik', status: 'fix' as const },
   ],

@@ -27,7 +27,7 @@ const s = o.sample;
         </header>
         <p class="order__no">Sipariş {s.number}</p>
         <div class="order__item">
-          <Image src={coat} alt="Kahverengi kemerli yün palto" width={216} class="order__img" loading="lazy" />
+          <Image src={coat} alt={s.product.alt} width={216} class="order__img" loading="lazy" />
           <div class="order__meta">
             <p class="order__name">{s.product.name}</p>
             <p class="order__variant">{s.product.variant}</p>
@@ -63,16 +63,16 @@ const s = o.sample;
 </script>
 
 <style>
-  .orders { background: #0b1020; color: #fff; padding-block: var(--space-7); overflow: hidden; }
+  .orders { background: var(--color-night); color: #fff; padding-block: var(--section-y); overflow: hidden; }
   .orders__grid { display: grid; gap: var(--space-6); align-items: center; }
-  @media (min-width: 64rem) { .orders__grid { grid-template-columns: 5fr 7fr; } }
+  @media (min-width: 75rem) { .orders__grid { grid-template-columns: 5fr 7fr; } }
 
-  .eyebrow-line { display: flex; align-items: center; gap: var(--space-3); font-size: 1.25rem; font-weight: 500; margin-bottom: var(--space-5); }
+  .eyebrow-line { display: flex; align-items: center; gap: var(--space-3); font-size: var(--text-lead); font-weight: 600; margin-bottom: var(--space-4); }
   .eyebrow-line::before { content: ''; width: 3rem; height: 3px; background: var(--color-brand); border-radius: 2px; }
-  h2 { font-size: clamp(2.5rem, 1.6rem + 3.2vw, 4.5rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.08; margin-bottom: var(--space-5); }
+  h2 { margin-bottom: var(--space-4); }
   h2 span { display: block; }
-  @media (min-width: 64rem) { h2 span { white-space: nowrap; } }
-  .orders__body { font-size: clamp(1.125rem, 1rem + .5vw, 1.5rem); color: #e6e8ee; max-width: 30rem; margin-bottom: var(--space-5); }
+  @media (min-width: 75rem) { h2 span { white-space: nowrap; } }
+  .orders__body { font-size: var(--text-lead); line-height: var(--lh-lead); color: #e6e8ee; max-width: 30rem; margin-bottom: var(--space-5); }
 
   .orders__visual { position: relative; padding-right: 0; }
   @media (min-width: 40rem) { .orders__visual { padding-right: 12%; } }
@@ -86,7 +86,7 @@ const s = o.sample;
   .box__label { position: absolute; right: 12%; top: 34%; width: 52%; padding: .6rem .7rem; background: #f3efe8; border-radius: .2rem; color: #222; font-weight: 600; letter-spacing: .2em; font-size: .95rem; display: grid; gap: .6rem; transform: rotate(-6deg); }
   .box__barcode { height: 1.6rem; background: repeating-linear-gradient(90deg, #222 0 2px, transparent 2px 4px, #222 4px 5px, transparent 5px 8px); }
 
-  .order { position: relative; background: #fbf5ee; color: #0f1729; border-radius: 1.25rem; padding: clamp(1.25rem, 3vw, 2.5rem); box-shadow: 0 40px 80px rgb(0 0 0 / .45); }
+  .order { position: relative; background: #fbf5ee; color: #0b102b; border-radius: 1.25rem; padding: clamp(1.25rem, 3vw, 2.5rem); box-shadow: 0 40px 80px rgb(0 0 0 / .45); }
   .order__top { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: var(--space-3); border-bottom: 1px solid #e4dccf; }
   .order__store { font-weight: 600; letter-spacing: .28em; font-size: 1.25rem; }
   .order__tag { color: #5b6275; font-size: 1.0625rem; }

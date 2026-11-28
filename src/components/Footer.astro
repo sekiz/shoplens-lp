@@ -1,35 +1,46 @@
 ---
-import { footerNav } from '@/data/navigation';
-import { isLive } from '@/lib/cta';
+import { footerNav, legalNav } from '@/data/navigation';
+import { isExternal, isLive } from '@/lib/cta';
 import Logo from './brand/Logo.astro';
+
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <div class="container">
     <div class="site-footer__grid">
-      <div>
-        <a href="/tr/" class="home-link" aria-label="ShopiLens ana sayfa"><Logo /></a>
-      </div>
+      <a href="/tr/" class="home-link" aria-label="ShopiLens ana sayfa"><Logo size={44} tagline="E-ticaret platformu" class="footer-logo" /></a>
       {footerNav.map((group) => (
         <nav aria-label={group.label}>
           <h2 class="site-footer__title">{group.label}</h2>
           <ul>
-            {group.children.filter(isLive).map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+            {group.children.filter(isLive).map((l) => (
+              <li><a href={l.href} {...(isExternal(l.href) ? { rel: 'noopener' } : {})}>{l.label}</a></li>
+            ))}
           </ul>
         </nav>
       ))}
     </div>
-    <p class="site-footer__legal">© {year} ShopiLens</p>
+    <div class="site-footer__bottom">
+      <p>© {year} ShopiLens</p>
+      <ul aria-label="Yasal">
+        {legalNav.filter(isLive).map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </div>
   </div>
 </footer>
 
 <style>
-  .site-footer { background: var(--color-surface); padding-block: var(--space-6) var(--space-4); margin-top: var(--space-6); }
-  .site-footer__grid { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); }
-  .home-link { display: inline-flex; }
-  .site-footer__title { font-size: var(--font-size-sm); text-transform: uppercase; letter-spacing: .04em; color: var(--color-muted); }
-  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
-  a { text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .site-footer__legal { margin-top: var(--space-5); font-size: var(--font-size-sm); color: var(--color-muted); }
+  .site-footer { background: var(--color-bg); padding-block: var(--space-6) var(--space-4); }
+  .site-footer__grid { display: grid; gap: var(--space-5) var(--grid-gap); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-link { grid-column: 1 / -1; display: inline-flex; text-decoration: none; justify-self: start; }
+  .home-link :global(.logo__word) { font-size: 2rem; }
+  @media (min-width: 48rem) { .site-footer__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (min-width: 75rem) { .site-footer__grid { grid-template-columns: 3.4fr 2fr 2.5fr 2.9fr 1.4fr; } .home-link { grid-column: auto; align-self: start; } }
+  .site-footer__title { font-size: var(--text-lead); line-height: var(--lh-lead); font-weight: 800; letter-spacing: -.01em; margin-bottom: var(--space-3); }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+  a { text-decoration: none; display: inline-block; padding-block: .3rem; }
+  a:hover { text-decoration: underline; text-underline-offset: .25em; }
+  .site-footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3) var(--space-5); margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid #b9b3a6; font-size: var(--text-body); }
+  .site-footer__bottom p { margin: 0; padding-block: .3rem; }
+  .site-footer__bottom ul { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }
 </style>

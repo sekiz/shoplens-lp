@@ -55,7 +55,7 @@ const kaynaklar: NavGroup = {
   href: '/tr/kaynaklar/',
   children: [
     { label: 'Kaynaklar', href: '/tr/kaynaklar/' },
-    { label: 'Başlangıç rehberi', href: '/tr/kaynaklar/baslangic-rehberi/' },
+    { label: 'Başlangıç rehberi', href: '/tr/kaynaklar/baslangic/' },
   ],
 };
 
@@ -63,7 +63,7 @@ const iletisim: NavGroup = {
   label: 'İletişim',
   children: [
     { label: 'Demo ve satış', href: '/tr/demo/' },
-    { label: 'Yardım merkezi', href: links.helpCenter },
+    { label: 'Yardım merkezi', href: '/tr/yardim/' },
     { label: 'İletişim', href: '/tr/iletisim/' },
   ],
 };
@@ -100,8 +100,8 @@ export const footerNav: NavGroup[] = [
   {
     label: 'Kaynaklar',
     children: [
-      { label: 'Başlangıç rehberi', href: '/tr/kaynaklar/baslangic-rehberi/' },
-      { label: 'Yardım merkezi', href: links.helpCenter },
+      { label: 'Başlangıç rehberi', href: '/tr/kaynaklar/baslangic/' },
+      { label: 'Yardım merkezi', href: '/tr/yardim/' },
       { label: 'Geliştirici dokümanları', href: links.devDocs },
     ],
   },
@@ -110,9 +110,13 @@ export const footerNav: NavGroup[] = [
     children: [
       { label: 'Ajanslar', href: '/tr/ajanslar/' },
       { label: 'İletişim', href: '/tr/iletisim/' },
-      { label: 'Gizlilik', href: '/tr/gizlilik/' },
-      { label: 'Çerezler', href: '/tr/cerezler/' },
-      { label: 'Kullanım koşulları', href: '/tr/kullanim-kosullari/' },
     ],
   },
+];
+
+/** Footer alt satırı (Güven sayfaları) */
+export const legalNav: NavLink[] = [
+  { label: 'Gizlilik', href: '/tr/gizlilik/' },
+  { label: 'Çerez tercihleri', href: '/tr/cerezler/' },
+  { label: 'Kullanım koşulları', href: '/tr/kullanim-kosullari/' },
 ];

@@ -1,0 +1,45 @@
+---
+/**
+ * Sağlayıcı detayı. Şablon sırası (brief §6): gerekli hesap → desteklenen işlemler →
+ * veri aktarım yönü ve sıklığı → kurulum → paket ve varsa ek ücret → destek.
+ * Kapsam verisi ürün ve entegrasyon ekibinden gelene kadar sayfa noindex kalır.
+ */
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Button from '@/components/Button.astro';
+import { integrationCategories, providers, type Provider } from '@/data/pages/integrations';
+import { primaryCta } from '@/lib/cta';
+
+export const getStaticPaths = (() =>
+  providers.map((provider) => ({
+    params: { kategori: provider.category, saglayici: provider.slug },
+    props: { provider },
+  }))) satisfies GetStaticPaths;
+
+const { provider } = Astro.props as { provider: Provider };
+const category = integrationCategories.find((c) => c.slug === provider.category)!;
+const cta = primaryCta();
+const pending = ['Gerekli hesap', 'Veri aktarım yönü ve sıklığı', 'Kurulum', 'Paket ve ek ücret', 'Destek'];
+---
+<BaseLayout seo={{ title: `${provider.name} entegrasyonu | ShopiLens`, description: '' }} noindex>
+  <PageHero eyebrow={category.label} title={`${provider.name} bağlantısı`} intro="Desteklenen işlemleri ve aktarım yönünü bu sayfada bulacaksın.">
+    <Button href={cta.href}>{cta.label}</Button>
+    <Button href="/tr/entegrasyonlar/" variant="secondary">Tüm entegrasyonlar</Button>
+  </PageHero>
+  <section class="section provider">
+    <div class="container">
+      <h2>Desteklenen işlemler</h2>
+      {provider.operations.length
+        ? <ul>{provider.operations.map((o) => <li>{o}</li>)}</ul>
+        : <p class="todo">[Desteklenen işlemler: ürün ve entegrasyon ekibinden]</p>}
+      {import.meta.env.DEV && pending.map((h) => <><h2>{h}</h2><p class="todo">[{h}: ürün ve entegrasyon ekibinden]</p></>)}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .provider { padding-top: 0; }
+  .provider h2 { font-size: var(--text-h3); line-height: var(--lh-h3); margin-top: var(--space-4); }
+  .todo { color: var(--color-muted); }
+</style>

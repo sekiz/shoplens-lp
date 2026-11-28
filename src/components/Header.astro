@@ -102,7 +102,7 @@ const cta = primaryCta();
 <style>
   .site-header {
     position: sticky; top: 0; z-index: 50;
-    background: rgb(255 255 255 / .82); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px);
+    background: rgb(255 255 255 / .86); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px);
     border-bottom: 1px solid var(--color-border);
   }
   .site-header__inner { display: flex; align-items: center; gap: var(--space-4); min-height: var(--header-height); }
@@ -122,7 +122,7 @@ const cta = primaryCta();
     .nav-mobile { display: none; }
   }
   .nav-desktop > ul { display: flex; gap: var(--space-5); }
-  .nav-desktop a, .nav-desktop summary { text-decoration: none; font-weight: 500; font-size: .9375rem; color: var(--color-text); }
+  .nav-desktop a, .nav-desktop summary { text-decoration: none; font-weight: 500; font-size: var(--text-menu); line-height: var(--lh-menu); color: var(--color-text); }
   .nav-desktop a:hover, .nav-desktop summary:hover { color: var(--color-brand-strong); }
   .nav-desktop .active { color: var(--color-brand-strong); }
   .dropdown { position: relative; }

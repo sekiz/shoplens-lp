@@ -1,4 +1,5 @@
 import { home } from '@/data/pages/home';
+import { importSection, seoSection } from '@/data/pages/home-sections';
 import { platformPages, platformPath } from '@/data/pages/platform';
 import { integrationsDirectory, integrationCategories, providers } from '@/data/pages/integrations';
 import { organization } from '@/data/seo';
@@ -25,7 +26,7 @@ ${platformPages.map((p) => `- [${p.navLabel}](${u(platformPath(p.slug))}): ${p.i
 
 ## Sık sorulan sorular
 
-${home.faq.map((f) => `- ${f.q} ${f.a}`).join('\n')}
+${home.plans.faq.map((f) => `- ${f.q} ${f.a}`).join('\n')}
 
 ## Optional
 
@@ -33,15 +34,25 @@ ${home.faq.map((f) => `- ${f.q} ${f.a}`).join('\n')}
 `;
 }
 
+const sections = [
+  { title: importSection.title, body: importSection.lead },
+  { title: seoSection.title, body: seoSection.body },
+];
+
 export function llmsFull(site: URL) {
   const u = (p: string) => new URL(p, site).href;
   const parts: string[] = [];
   parts.push(`# ShopiLens\n\n> ${organization.description}\n\nKaynak: ${u('/tr/')}`);
   parts.push(
     `## ${home.hero.title}\n\nURL: ${u('/tr/')}\n\n${home.hero.intro}\n\n` +
-      home.features.map((f) => `### ${f.title}\n\n${f.body}`).join('\n\n') +
+      [
+        { title: home.channels.title, body: `${home.channels.intro} Kanallar: ${home.channels.items.map((c) => c.name).join(', ')}.` },
+        { title: home.orders.title.join(' '), body: home.orders.body },
+        { title: home.themes.title, body: home.themes.body },
+        ...sections,
+      ].map((f) => `### ${f.title}\n\n${f.body}`).join('\n\n') +
       `\n\n### ${home.closing.title}\n\n${home.closing.body}\n\n### Sık sorulan sorular\n\n` +
-      home.faq.map((f) => `**${f.q}**\n${f.a}`).join('\n\n'),
+      home.plans.faq.map((f) => `**${f.q}**\n${f.a}`).join('\n\n'),
   );
   for (const p of platformPages) {
     parts.push(

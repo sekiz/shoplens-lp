@@ -1,20 +1,26 @@
 ---
-import Button from '@/components/Button.astro';
-import CtaButton from '@/components/CtaButton.astro';
+/**
+ * 01 — Hero ve örnek panel (brief §5).
+ * ≥1200px: sol 5 sütun metin, sağ 7 sütun panel. Altında tek sütun; <768px sıra: başlık, açıklama, CTA, panel özeti.
+ * Hareket: 7 sn'lik döngüde akrilik arka plan yer değiştirir, sipariş kartından stok kartına turuncu iz ilerler.
+ * Panel, başlık ve CTA sabittir. Durdurma kontrolü vardır; görünür alan dışında döngü durur.
+ */
+import { Image } from 'astro:assets';
 import DashboardMock from './DashboardMock.astro';
+import SamplePanelDialog from './SamplePanelDialog.astro';
 import { home } from '@/data/pages/home';
-import { primaryCta } from '@/lib/cta';
+import { demoPanel } from '@/data/demo-panel';
+import { coat, order, period, store, tl } from '@/data/sample';
+import coatImg from '@/assets/home/yun-palto.png';
 
 const h = home.hero;
-const cta = primaryCta();
 ---
-<section class="hero" aria-labelledby="hero-title">
+<section class="hero" aria-labelledby="hero-title" data-hero>
   <div class="hero__bg" aria-hidden="true">
-    <span class="glass glass--1"></span>
-    <span class="glass glass--2"></span>
-    <span class="glass glass--3"></span>
-    <span class="glass glass--4"></span>
+    <span class="frame frame--a"></span>
+    <span class="frame frame--b"></span>
   </div>
+
   <div class="container hero__grid">
     <div class="hero__copy">
       <p class="hero__eyebrow">{h.eyebrow}</p>
@@ -24,56 +30,137 @@ const cta = primaryCta();
       </h1>
       <p class="hero__intro">{h.intro}</p>
       <div class="hero__actions">
-        <Button href={cta.href} size="lg" arrow>{cta.label}</Button>
-        <CtaButton cta={h.secondaryCta} variant="link" />
+        <button type="button" class="hero__cta" data-sp-open aria-haspopup="dialog" aria-controls="ornek-panel">
+          {h.panelCta}<span aria-hidden="true" class="hero__cta-arrow">→</span>
+        </button>
       </div>
     </div>
+
+    <!-- Tablet ve masaüstü: Genel Bakış paneli -->
     <div class="hero__visual">
       <DashboardMock />
     </div>
+
+    <!-- Telefon: panel özeti (ciro, sipariş sayısı, #1048). Tam panel diyalogdan açılır. -->
+    <div class="hero__summary">
+      <p class="summary__label">{demoPanel.label} · {period.label}</p>
+      <dl class="summary__kpis">
+        <div><dt>Brüt ciro</dt><dd>{tl(period.gross)}</dd></div>
+        <div><dt>Sipariş</dt><dd>{period.orders}</dd></div>
+      </dl>
+      <button type="button" class="summary__order" data-sp-open aria-haspopup="dialog" aria-controls="ornek-panel">
+        <Image src={coatImg} alt="" width={64} height={64} class="summary__thumb" loading="eager" />
+        <span class="summary__main"><strong>Yeni sipariş {order.number}</strong><span>{store.name} · {coat.name}</span></span>
+        <strong class="summary__price">{tl(order.total)}</strong>
+      </button>
+    </div>
   </div>
+
+  <button type="button" class="hero__motion" data-motion-toggle aria-pressed="false" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true" class="i-pause"><path d="M9 6v12M15 6v12" /></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true" class="i-play"><path d="M8 5.5v13l11-6.5z" /></svg>
+    <span data-motion-label data-pause={h.motionPause} data-play={h.motionPlay}>{h.motionPause}</span>
+  </button>
 </section>
 
-<style>
-  .hero { position: relative; overflow: hidden; isolation: isolate; padding-block: var(--space-6) var(--space-5); background: var(--color-bg); }
-  @media (min-width: 64rem) { .hero { padding-block: var(--space-7) var(--space-6); min-height: calc(100svh - var(--header-height)); display: grid; align-items: center; } }
+<SamplePanelDialog />
 
-  /* Arka plan: turuncu cam bloklar (ajansın fotoğrafı gelene kadar CSS ile) */
+<script>
+  // Hareket kontrolü: durdur/başlat düğmesi + görünür alan dışında döngüyü durdurma.
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const toggle = hero?.querySelector<HTMLButtonElement>('[data-motion-toggle]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (hero && toggle && !reduce.matches) {
+    toggle.hidden = false;
+    const label = toggle.querySelector<HTMLElement>('[data-motion-label]')!;
+    let userPaused = false;
+    const apply = (visible = true) => hero.classList.toggle('is-paused', userPaused || !visible);
+    toggle.addEventListener('click', () => {
+      userPaused = !userPaused;
+      toggle.setAttribute('aria-pressed', String(userPaused));
+      label.textContent = userPaused ? label.dataset.play! : label.dataset.pause!;
+      apply();
+    });
+    new IntersectionObserver(([e]) => apply(e.isIntersecting), { threshold: 0.05 }).observe(hero);
+  }
+</script>
+
+<style>
+  .hero { position: relative; overflow: hidden; isolation: isolate; background: var(--color-bg); padding-block: var(--space-5) var(--space-6); }
+  @media (min-width: 75rem) {
+    .hero { padding-block: var(--space-6) var(--space-7); min-height: min(52rem, calc(100svh - var(--header-height))); display: grid; align-items: center; }
+  }
+
+  /* Arka plan: marka ambleminin mekânsal karşılığı olan iki turuncu akrilik çerçeve.
+     Metin alanında (sol) zemin sakin kalır. */
   .hero__bg { position: absolute; inset: 0; z-index: -1;
     background:
-      radial-gradient(60% 80% at 85% 30%, rgb(242 90 29 / .55), transparent 70%),
-      radial-gradient(50% 60% at 70% 90%, rgb(255 140 60 / .35), transparent 70%),
-      linear-gradient(100deg, #fbf8f5 0%, #fbf3ec 38%, #f7c9a8 62%, #e8662a 100%); }
-  .glass { position: absolute; border-radius: .25rem;
-    background: linear-gradient(160deg, rgb(255 170 110 / .55), rgb(214 70 10 / .55));
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / .35), inset 1.5rem 0 3rem rgb(255 255 255 / .15);
-    backdrop-filter: blur(2px); }
-  .glass--1 { width: 22rem; height: 30rem; right: -4rem; top: -6rem; transform: rotate(8deg); }
-  .glass--2 { width: 16rem; height: 22rem; right: 18rem; top: 8rem; transform: rotate(-6deg); opacity: .55; }
-  .glass--3 { width: 26rem; height: 18rem; right: 2rem; bottom: -8rem; transform: rotate(-3deg); opacity: .8; }
-  .glass--4 { width: 12rem; height: 20rem; left: 28%; bottom: -10rem; transform: rotate(12deg); opacity: .3; }
-  @media (max-width: 63.99rem) { .glass--2, .glass--4 { display: none; } }
+      radial-gradient(55% 75% at 88% 28%, rgb(255 70 12 / .5), transparent 70%),
+      radial-gradient(45% 55% at 72% 96%, rgb(255 132 60 / .32), transparent 70%),
+      linear-gradient(100deg, var(--color-bg) 0%, var(--color-bg) 40%, #f9d2b4 66%, #f0652a 100%); }
+  .frame { position: absolute; border-radius: .35rem; transform-origin: center;
+    border: clamp(1rem, 2.4vw, 2.25rem) solid rgb(255 70 12 / .62);
+    background: linear-gradient(150deg, rgb(255 180 130 / .2), rgb(255 70 12 / .12));
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / .35), 0 0 0 1px rgb(255 255 255 / .25), 0 2rem 5rem rgb(190 50 0 / .28);
+    animation: drift-a 7s ease-in-out infinite; will-change: transform; }
+  .frame--a { width: 34rem; height: 21rem; right: -6rem; top: -5rem; transform: skewX(-14deg) rotate(-4deg); }
+  .frame--b { width: 38rem; height: 22rem; right: 9rem; bottom: -9rem; transform: skewX(-14deg) rotate(-4deg); animation-name: drift-b; opacity: .85; }
+  @keyframes drift-a { 0%, 100% { transform: skewX(-14deg) rotate(-4deg) translate(0, 0); } 50% { transform: skewX(-14deg) rotate(-4deg) translate(-1.6rem, 1rem); } }
+  @keyframes drift-b { 0%, 100% { transform: skewX(-14deg) rotate(-4deg) translate(0, 0); } 50% { transform: skewX(-14deg) rotate(-4deg) translate(1.6rem, -1rem); } }
+  @media (max-width: 74.99rem) {
+    .frame--a { width: 20rem; height: 13rem; right: -5rem; top: auto; bottom: 18%; opacity: .7; }
+    .frame--b { width: 22rem; height: 13rem; right: 4rem; bottom: -6rem; opacity: .6; }
+    .hero__bg { background:
+      radial-gradient(90% 45% at 90% 78%, rgb(255 70 12 / .42), transparent 70%),
+      linear-gradient(170deg, var(--color-bg) 0%, var(--color-bg) 48%, #f9d2b4 78%, #f0652a 100%); }
+  }
+  .hero.is-paused .frame, .hero.is-paused :global(.toast), .hero.is-paused :global(.trail__dot) { animation-play-state: paused; }
 
   .hero__grid { display: grid; gap: var(--space-5); align-items: center; }
-  @media (min-width: 64rem) { .hero__grid { grid-template-columns: minmax(0, 5.4fr) minmax(0, 6.6fr); gap: var(--space-5); } }
+  @media (min-width: 75rem) { .hero__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); } .hero__copy { grid-column: 1 / span 5; } .hero__visual { grid-column: 6 / span 7; } }
 
-  .hero__eyebrow { font-size: 1rem; color: var(--color-muted); margin-bottom: var(--space-4); }
-  h1 { margin: 0 0 var(--space-4); letter-spacing: -.035em; line-height: 1.02; }
-  .hero__l1 { display: block; font-size: clamp(2.75rem, 1rem + 4.6vw, 5rem); font-weight: 750; }
-  @media (min-width: 64rem) { .hero__l1, .hero__l2 { white-space: nowrap; } .hero__l1 { font-size: clamp(3.5rem, 5.2vw, 5rem); } .hero__l2 { font-size: clamp(2rem, 2.9vw, 2.875rem); } }
-  .hero__l2 { display: block; font-size: var(--font-size-display-2); font-weight: 750; margin-top: .3em; letter-spacing: -.02em; }
-  .hero__intro { font-size: 1.1875rem; color: var(--color-muted); max-width: 30rem; line-height: 1.55; }
-  .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); margin-top: var(--space-5); }
+  .hero__eyebrow { font-size: var(--text-body); color: var(--color-muted); margin-bottom: var(--space-4); }
+  h1 { margin: 0 0 var(--space-4); }
+  .hero__l1 { display: block; font-size: var(--text-hero-1); line-height: var(--lh-hero-1); font-weight: 800; letter-spacing: -.035em; }
+  .hero__l2 { display: block; font-size: var(--text-hero-2); line-height: var(--lh-hero-2); font-weight: 700; letter-spacing: -.03em; margin-top: .25rem; }
+  @media (min-width: 75rem) { .hero__l1, .hero__l2 { white-space: nowrap; } }
+  .hero__intro { font-size: var(--text-lead); line-height: var(--lh-lead); color: var(--color-muted); max-width: 28rem; margin: 0; }
+  .hero__actions { margin-top: var(--space-5); }
+  .hero__cta {
+    display: inline-flex; align-items: center; gap: .6rem; min-height: 3.5rem; padding: 0 1.5rem;
+    background: var(--color-primary); color: var(--color-primary-contrast); border: 0; border-radius: var(--radius-ctl);
+    font-weight: 700; font-size: 1.0625rem; cursor: pointer; transition: background-color var(--duration-1);
+  }
+  .hero__cta:hover { background: var(--color-primary-hover); }
+  .hero__cta-arrow { transition: transform var(--duration-1) var(--ease-out); }
+  .hero__cta:hover .hero__cta-arrow { transform: translateX(3px); }
 
-  .hero__visual { min-width: 0; }
-  @media (min-width: 64rem) { .hero__visual { margin-right: calc(-1 * var(--space-4)); } }
+  .hero__visual { min-width: 0; display: none; }
 
-  /* Giriş animasyonu */
-  .hero__copy > *, .hero__visual { animation: rise var(--duration-3) var(--ease-out) both; }
-  .hero__copy > :nth-child(2) { animation-delay: 60ms; }
-  .hero__copy > :nth-child(3) { animation-delay: 120ms; }
-  .hero__copy > :nth-child(4) { animation-delay: 180ms; }
-  .hero__visual { animation-delay: 150ms; }
-  @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
-  @media (prefers-reduced-motion: reduce) { .hero__copy > *, .hero__visual { animation: none; } }
+  /* Telefon panel özeti */
+  .hero__summary { background: #fff; border-radius: var(--radius-lg); padding: 1rem; box-shadow: var(--shadow-float); display: grid; gap: .75rem; font-size: var(--text-ui); line-height: var(--lh-ui); }
+  .summary__label { margin: 0; color: var(--color-muted); font-weight: 600; }
+  .summary__kpis { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+  .summary__kpis div { background: var(--color-bg); border-radius: var(--radius-ctl); padding: .75rem; }
+  .summary__kpis dt { color: var(--color-muted); }
+  .summary__kpis dd { margin: .15rem 0 0; font-size: 1.5rem; line-height: 1.875rem; font-weight: 800; letter-spacing: -.02em; }
+  .summary__order { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .75rem; text-align: left; width: 100%; padding: .6rem; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-ctl); cursor: pointer; }
+  .summary__thumb { border-radius: var(--radius-sm); object-fit: cover; }
+  .summary__main { display: grid; }
+  .summary__main span { color: var(--color-muted); }
+  .summary__price { font-size: 1.125rem; }
+
+  @media (min-width: 48rem) { .hero__visual { display: block; } .hero__summary { display: none; } }
+
+  .hero__motion {
+    position: absolute; left: var(--gutter); bottom: 1rem; display: inline-flex; align-items: center; gap: .4rem;
+    min-height: 2.75rem; padding: 0 .9rem 0 .7rem; background: rgb(255 255 255 / .8); border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill); font-size: var(--text-ui); font-weight: 600; cursor: pointer;
+  }
+  .hero__motion[hidden] { display: none; }
+  .hero__motion svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .hero__motion .i-play { display: none; fill: currentColor; stroke: none; }
+  .hero__motion[aria-pressed='true'] .i-play { display: block; }
+  .hero__motion[aria-pressed='true'] .i-pause { display: none; }
+  @media (max-width: 47.99rem) { .hero__motion { position: static; margin: var(--space-4) var(--gutter) 0; } }
 </style>

@@ -1,0 +1,298 @@
+---
+/** 05 — Ürün aktarımı: Excel önizlemesi ve eksik fiyatı düzeltme demosu. */
+import { Image } from 'astro:assets';
+import TextLink from '@/components/TextLink.astro';
+import { importSection as s } from '@/data/pages/home-sections';
+import { importSample } from '@/data/sample';
+import palto from '@/assets/home/aktarim-palto.png';
+import atki from '@/assets/home/aktarim-atki.png';
+import kazak from '@/assets/home/aktarim-kazak.png';
+
+type ThumbKey = 'coat' | 'scarf' | 'sweater';
+const thumbs: Record<ThumbKey, ImageMetadata> = { coat: palto, scarf: atki, sweater: kazak };
+const alts: Record<ThumbKey, string> = { coat: 'Kahverengi yün palto', scarf: 'Kaşmir atkı', sweater: 'Triko kazak' };
+const key = (k: string) => k as ThumbKey;
+const rows = importSample.rows;
+---
+<section class="import section" aria-labelledby={s.id}>
+  <div class="container">
+    <div class="import__head">
+      <div class="import__copy">
+        <h2 id={s.id}>{s.title}</h2>
+        <p class="import__lead">{s.lead}</p>
+      </div>
+      <TextLink cta={s.cta} tone="accent" />
+    </div>
+
+    <div class="sheet" data-import-demo>
+      <div class="sheet__top">
+        <p class="sheet__file">
+          <svg class="sheet__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="var(--color-brand)" />
+            <path d="M14 2v5h5" fill="var(--color-brand-soft)" />
+            <path d="M8.5 11.5l5 6m0-6l-5 6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none" />
+          </svg>
+          <span>{s.file}</span>
+        </p>
+        <p class="sheet__label">{s.previewLabel}</p>
+      </div>
+
+      <table class="sheet__table">
+        <caption class="visually-hidden">{s.tableCaption}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{s.columns.sku}</th>
+            <th scope="col">{s.columns.product}</th>
+            <th scope="col">{s.columns.change}</th>
+            <th scope="col">{s.columns.status}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => {
+            const fix = r.status === 'fix';
+            return (
+              <tr class:list={['row', { 'row--fix': fix }]} data-fix-row={fix ? '' : undefined}>
+                <td class="cell-sku" data-label={s.columns.sku}>{r.sku}</td>
+                <th scope="row" class="cell-product" data-label={s.columns.product}>
+                  <span class="product">
+                    <Image src={thumbs[key(r.image)]} alt={alts[key(r.image)]} width={139} class="product__img" loading="lazy" />
+                    <span class="product__name">{r.name}</span>
+                  </span>
+                </th>
+                <td class="cell-change" data-label={s.columns.change}>
+                  <span data-change-text>{r.change}</span>
+                  {fix && (
+                    <form class="fix" data-fix-form hidden novalidate>
+                      <label class="fix__label" for="aktarim-fiyat">{s.fixForm.label}</label>
+                      <div class="fix__controls">
+                        <input
+                          id="aktarim-fiyat" class="fix__input" type="text" inputmode="decimal" autocomplete="off"
+                          placeholder={s.fixForm.placeholder} required aria-describedby="aktarim-fiyat-hata"
+                        />
+                        <button type="submit" class="fix__btn fix__btn--primary">{s.fixForm.confirm}</button>
+                        <button type="button" class="fix__btn fix__btn--ghost" data-fix-cancel>{s.fixForm.cancel}</button>
+                      </div>
+                      <p class="fix__error" id="aktarim-fiyat-hata" data-fix-error></p>
+                    </form>
+                  )}
+                </td>
+                <td class="cell-status" data-label={s.columns.status}>
+                  <span class:list={['pill', `pill--${r.status}`]} data-status>{s.status[r.status]}</span>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+
+      <div class="sheet__foot">
+        <p class="sheet__msg" role="status" data-fix-msg>{s.footer.pending}</p>
+        <button type="button" class="sheet__fix" data-fix-open aria-expanded="false" aria-controls="aktarim-fiyat">
+          {s.footer.fixButton}<span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { track } from '@/lib/analytics';
+  import { importSection } from '@/data/pages/home-sections';
+
+  const f = importSection.fixForm;
+
+  /** Türkçe fiyat biçimlerini sayıya çevirir: "1.250", "1250", "1250,50", "1.250,50". */
+  function parsePrice(raw: string): number | null {
+    const v = raw.replace(/\s|₺/g, '');
+    let norm: string | null = null;
+    if (/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(v)) norm = v.replace(/\./g, '').replace(',', '.');
+    else if (/^\d+(,\d{1,2})?$/.test(v)) norm = v.replace(',', '.');
+    if (norm === null) return null;
+    const n = Number(norm);
+    return Number.isFinite(n) ? n : null;
+  }
+
+  const fmt = (n: number) =>
+    '₺' + new Intl.NumberFormat('tr-TR', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }).format(n);
+
+  document.querySelectorAll<HTMLElement>('[data-import-demo]').forEach((root) => {
+    const row = root.querySelector<HTMLTableRowElement>('[data-fix-row]');
+    const form = root.querySelector<HTMLFormElement>('[data-fix-form]');
+    const input = form?.querySelector<HTMLInputElement>('input');
+    const error = root.querySelector<HTMLElement>('[data-fix-error]');
+    const open = root.querySelector<HTMLButtonElement>('[data-fix-open]');
+    const cancel = root.querySelector<HTMLButtonElement>('[data-fix-cancel]');
+    const msg = root.querySelector<HTMLElement>('[data-fix-msg]');
+    if (!row || !form || !input || !error || !open || !cancel || !msg) return;
+    const changeText = row.querySelector<HTMLElement>('[data-change-text]')!;
+    const status = row.querySelector<HTMLElement>('[data-status]')!;
+
+    const setError = (text: string) => {
+      error.textContent = text;
+      if (text) input.setAttribute('aria-invalid', 'true');
+      else input.removeAttribute('aria-invalid');
+    };
+
+    const close = (returnFocus: boolean) => {
+      form.hidden = true;
+      changeText.hidden = false;
+      open.setAttribute('aria-expanded', 'false');
+      setError('');
+      if (returnFocus) open.focus();
+    };
+
+    open.addEventListener('click', () => {
+      const opening = form.hidden;
+      if (!opening) { close(false); return; }
+      form.hidden = false;
+      changeText.hidden = true;
+      open.setAttribute('aria-expanded', 'true');
+      input.focus();
+    });
+
+    cancel.addEventListener('click', () => close(true));
+    form.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { e.preventDefault(); input.value = ''; close(true); }
+    });
+    input.addEventListener('input', () => { if (input.getAttribute('aria-invalid')) setError(''); });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const raw = input.value.trim();
+      if (!raw) { setError(f.errorRequired); input.focus(); return; }
+      const n = parsePrice(raw);
+      if (n === null) { setError(f.errorInvalid); input.focus(); return; }
+      if (n <= 0) { setError(f.errorPositive); input.focus(); return; }
+
+      changeText.textContent = `${f.resultPrefix} ${fmt(n)}`;
+      changeText.hidden = false;
+      form.remove();
+      status.textContent = importSection.status.add;
+      status.classList.remove('pill--fix');
+      status.classList.add('pill--add');
+      row.classList.remove('row--fix');
+      row.classList.add('row--fixed');
+      msg.textContent = importSection.footer.done;
+      // Odak kaybolmasın: buton kaldırılmadan önce önizleme mesajına taşı.
+      msg.tabIndex = -1;
+      msg.focus();
+      open.remove();
+      track('import_row_fix');
+    });
+  });
+</script>
+
+<style>
+  .import { background: var(--color-bg); }
+
+  .import__head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+    gap: var(--space-3) var(--space-5); margin-bottom: var(--space-5);
+  }
+  .import__copy::before {
+    content: ''; display: block; width: 3.25rem; height: 3px; background: var(--color-brand);
+    border-radius: 2px; margin-bottom: var(--space-4);
+  }
+  .import__copy h2 { margin-bottom: var(--space-2); }
+  .import__lead { font-size: var(--text-lead); line-height: var(--lh-lead); color: var(--color-muted); margin: 0; max-width: 40rem; }
+
+  .sheet {
+    background: var(--color-card); border-radius: var(--radius-lg); box-shadow: var(--shadow-card);
+    padding: var(--space-4); font-size: var(--text-ui); line-height: var(--lh-ui);
+  }
+  @media (min-width: 48rem) { .sheet { padding: var(--space-4) var(--space-5); } }
+
+  .sheet__top {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2) var(--space-4);
+    padding-bottom: var(--space-3); border-bottom: 1px solid var(--color-border);
+  }
+  .sheet__top p { margin: 0; font-weight: 700; font-size: 1rem; }
+  .sheet__file { display: flex; align-items: center; gap: var(--space-2); min-width: 0; overflow-wrap: anywhere; }
+  .sheet__icon { width: 1.75rem; height: 1.75rem; flex: none; }
+
+  .sheet__table { width: 100%; border-collapse: collapse; margin-top: var(--space-2); }
+  .sheet__table thead th {
+    text-align: left; font-weight: 600; color: var(--color-muted); padding: var(--space-3) var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .sheet__table td, .sheet__table tbody th {
+    text-align: left; font-weight: 400; padding: var(--space-3); border-bottom: 1px solid var(--color-border); vertical-align: middle;
+  }
+  .sheet__table tbody tr:last-child > * { border-bottom: 0; }
+  .cell-sku { font-family: var(--font-mono); color: var(--color-muted); white-space: nowrap; }
+  .product { display: flex; align-items: center; gap: var(--space-3); }
+  .product__img { width: 5.5rem; height: auto; border-radius: var(--radius-ctl); flex: none; }
+  .product__name { font-weight: 600; }
+
+  .row--fix > * { background: var(--color-warning-soft); }
+  .row--fix > :first-child { box-shadow: inset 3px 0 0 var(--color-brand); }
+  .row--fixed > * { animation: fixed-flash var(--duration-3) var(--ease-out); }
+  @keyframes fixed-flash { from { background: var(--color-success-soft); } to { background: transparent; } }
+
+  .pill {
+    display: inline-block; padding: .25rem .75rem; border-radius: var(--radius-pill); font-weight: 600; white-space: nowrap;
+  }
+  .pill--update, .pill--add { background: var(--color-success-soft); color: var(--color-success); }
+  .pill--fix { background: var(--color-brand-soft); color: var(--color-brand-strong); box-shadow: inset 0 0 0 1px var(--color-brand); }
+
+  /* Satır içi fiyat düzenleme */
+  .fix { display: grid; gap: var(--space-1); }
+  .fix[hidden], [data-change-text][hidden] { display: none; }
+  @media (max-width: 47.99rem) { .row > td > .fix { grid-column: 1 / -1; } }
+  .fix__label { font-weight: 600; }
+  .fix__controls { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+  .fix__input {
+    font: inherit; width: 8rem; min-height: 2.75rem; padding: 0 var(--space-3);
+    border: 1px solid var(--color-subtle); border-radius: var(--radius-ctl); background: var(--color-card); color: var(--color-text);
+  }
+  .fix__input[aria-invalid='true'] { border-color: var(--color-brand-strong); border-width: 2px; }
+  .fix__btn {
+    min-height: 2.75rem; padding: 0 var(--space-3); border-radius: var(--radius-ctl); font-weight: 600; cursor: pointer;
+    border: 1px solid transparent;
+  }
+  .fix__btn--primary { background: var(--color-primary); color: var(--color-primary-contrast); }
+  .fix__btn--primary:hover { background: var(--color-primary-hover); }
+  .fix__btn--ghost { background: transparent; border-color: var(--color-border); }
+  .fix__btn--ghost:hover { border-color: var(--color-text); }
+  .fix__error { margin: 0; color: var(--color-brand-strong); font-weight: 600; }
+  .fix__error:empty { display: none; }
+  .fix__error:not(:empty)::before { content: '! '; }
+
+  .sheet__foot {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2) var(--space-4);
+    padding-top: var(--space-3); border-top: 1px solid var(--color-border); margin-top: var(--space-1);
+  }
+  .sheet__msg { margin: 0; font-size: 1rem; color: var(--color-muted); }
+  .sheet__msg:focus { outline: none; }
+  .sheet__fix {
+    display: inline-flex; align-items: center; gap: .4em; min-height: 2.75rem; padding: 0; border: 0; background: none; cursor: pointer;
+    font-size: 1rem; font-weight: 600; color: var(--color-brand-strong); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em;
+  }
+  .sheet__fix span { transition: transform var(--duration-1) var(--ease-out); }
+  .sheet__fix:hover span { transform: translateX(3px); }
+
+  /* Mobil: satırlar ürün kartına dönüşür */
+  @media (max-width: 47.99rem) {
+    .sheet { padding: var(--space-3); }
+    .sheet__table, .sheet__table tbody { display: block; }
+    .sheet__table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .sheet__table tr.row {
+      display: flex; flex-direction: column; gap: var(--space-2);
+      padding: var(--space-3); border-bottom: 1px solid var(--color-border); border-radius: var(--radius-ctl);
+    }
+    .sheet__table tbody tr.row:last-child { border-bottom: 0; }
+    .sheet__table tr.row > * {
+      display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); align-items: center; gap: var(--space-2);
+      padding: 0; border: 0; background: none; box-shadow: none;
+    }
+    .sheet__table tr.row > .cell-product { order: -1; display: block; margin-bottom: var(--space-1); }
+    .row--fix { background: var(--color-warning-soft); box-shadow: inset 3px 0 0 var(--color-brand); }
+    .row--fixed { animation: fixed-flash var(--duration-3) var(--ease-out); }
+    .row > td::before { content: attr(data-label); color: var(--color-muted); font-weight: 600; }
+    .row > td > * { grid-column: 2; }
+    .row > td > .pill { justify-self: start; }
+    .cell-sku { white-space: normal; }
+    .fix__input { width: 100%; flex: 1 1 100%; }
+    .fix__btn { flex: 1 1 auto; }
+  }
+</style>

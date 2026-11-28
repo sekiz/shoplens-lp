@@ -1,0 +1,47 @@
+---
+/** 07 — Planlar ve sık sorulanlar. Her yanıt ilgili detay sayfasına bağlanır. */
+import TextLink from '@/components/TextLink.astro';
+import EditorNote from '@/components/EditorNote.astro';
+import { home } from '@/data/pages/home';
+
+const p = home.plans;
+---
+<section class="plans section" aria-labelledby="planlar-baslik">
+  <div class="container plans__grid">
+    <div class="plans__head">
+      <h2 id="planlar-baslik">{p.title}</h2>
+      <TextLink cta={p.cta} tone="accent" size="lg" />
+      <EditorNote note={p.editorNote} />
+    </div>
+    <div class="plans__faq">
+      {p.faq.map((f) => (
+        <details>
+          <summary><h3>{f.q}</h3><span class="plans__icon" aria-hidden="true"></span></summary>
+          <div class="plans__answer">
+            <p>{f.a}</p>
+            <a href={f.link.href}>{f.link.label}<span aria-hidden="true"> →</span></a>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .plans { background: var(--color-surface); }
+  .plans__grid { display: grid; gap: var(--space-5); }
+  @media (min-width: 75rem) { .plans__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); } .plans__head { grid-column: 1 / span 5; } .plans__faq { grid-column: 7 / span 6; } }
+  .plans__head h2 { margin-bottom: var(--space-4); }
+  .plans__faq { border-top: 1px solid var(--color-text); }
+  details { border-bottom: 1px solid var(--color-border); }
+  summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-4) 0; min-height: 2.75rem; }
+  summary::-webkit-details-marker { display: none; }
+  summary h3 { margin: 0; font-size: var(--text-lead); line-height: var(--lh-lead); letter-spacing: -.01em; }
+  .plans__icon { flex: none; width: 1.25rem; height: 1.25rem; position: relative; }
+  .plans__icon::before, .plans__icon::after { content: ''; position: absolute; left: 0; right: 0; top: calc(50% - 1px); height: 2px; background: currentColor; transition: transform var(--duration-2) var(--ease-out); }
+  .plans__icon::after { transform: rotate(90deg); }
+  details[open] .plans__icon::after { transform: rotate(0); }
+  .plans__answer { padding-bottom: var(--space-4); max-width: 40rem; }
+  .plans__answer p { color: var(--color-muted); margin-bottom: var(--space-2); }
+  .plans__answer a { font-weight: 700; color: var(--color-brand-strong); text-underline-offset: .25em; display: inline-block; padding-block: .5rem; }
+</style>

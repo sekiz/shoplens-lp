@@ -6,20 +6,35 @@ npm run dev      # http://localhost:4321/tr/
 npm run build    # astro check + statik çıktı (dist/)
 ```
 
+Kaynak belgeler: içerik dosyası ve "Web Tasarım ve Frontend Devir Brief'i". Tasarım değişkenleri brief §3'ten alınmıştır.
+
 ## Yapı
 
 | Yol | İçerik |
 | --- | --- |
-| `src/data/pages/*.ts` | Yayın metinleri (ana sayfa, platform, entegrasyon dizini). Metin değişikliği yalnız burada yapılır. |
-| `src/data/navigation.ts` | Site haritası, üst menü, mobil menü, alt menü. |
-| `src/data/links.ts` | Ürün ekibinden beklenen adresler (`null` = henüz yok → bağlantı gizlenir ya da alternatif eyleme düşer) ve `launch.openSignup` anahtarı. |
-| `src/data/pending.ts` | Metni henüz gelmemiş sayfalar: noindex yer tutucu olarak üretilir, sitemap'e girmez. |
-| `src/styles/tokens.css` | Geçici tasarım belirteçleri. Tema tasarımı gelince yalnız burası ve bileşen stilleri değişir. |
-| `src/components/` | Header, Footer, Hero, Faq, Button, CtaButton, EditorNote, SampleBadge… |
+| `src/styles/tokens.css` | Tasarım değişkenleri: renk, Open Sans tipografi ölçeği, 1320px/12 sütun ızgara, hareket. |
+| `src/data/sample.ts` | **Tek örnek veri kaynağı** (ATKI, #1048, ATK-104, 7 günlük dönem). Tüm demolar buradan okur. |
+| `src/data/pages/*.ts` | Yayın metinleri. Ana sayfa: `home.ts` + `home-sections.ts`; demo formu: `demo.ts`. |
+| `src/data/navigation.ts` | Site haritası, üst menü, mobil menü, footer. |
+| `src/data/links.ts` | Ürün ekibinden beklenen adresler (`null` = bağlantı gizlenir) ve `launch.openSignup`. |
+| `src/data/pending.ts` | Metni gelmemiş sayfalar: noindex yer tutucu, sitemap dışı. |
+| `src/data/seo.ts` | Kurum tanımı, AI tarayıcı politikası. |
+| `src/components/home/` | Ana sayfa bölümleri 01–07; `ClosingCta.astro` 08. |
+| `src/lib/analytics.ts` | dataLayer olayları (kişisel veri gönderilmez). |
+| `docs/` | SEO ve GEO stratejisi, içerik taslakları (onay bekler), teknik denetim. |
 
 ## Kurallar
 
-- **Ajans notları** veride `editorNote` alanındadır. Yalnız `npm run dev` + `PUBLIC_SHOW_EDITOR_NOTES=true` iken görünür, canlı derlemeye girmez.
-- **Lansman:** açık kayıt başladığında `links.signup` doldurulup `launch.openSignup = true` yapılır; tüm ana eylemler “Mağazanı oluştur” olur.
-- **Yeni sayfa metni geldiğinde:** yolu `pending.ts`'ten çıkar, `src/data/pages/` altına verisini ekle, `src/pages/tr/...` altında sayfasını oluştur.
-- **Alan adı:** `SITE_URL` ortam değişkeni (canonical, sitemap, robots.txt).
+- **Ajans notları** (`editorNote`) yalnız `npm run dev` + `PUBLIC_SHOW_EDITOR_NOTES=true` iken görünür.
+- **Lansman:** açık kayıt başlayınca `links.signup` doldurulup `launch.openSignup = true` yapılır.
+- **Yeni sayfa metni gelince:** yolu `pending.ts`'ten çıkar, verisini `src/data/pages/` altına ekle, sayfasını oluştur.
+- **Sağlayıcı ekleme:** `src/data/pages/integrations.ts` → `providers`. Detay sayfası kapsam verisi gelene kadar noindex.
+- **Alan adı:** `SITE_URL` ortam değişkeni (canonical, sitemap, robots.txt, llms.txt).
+
+## Yayın öncesi (brief §9)
+
+- [ ] Demo formu hedefi: `src/data/pages/demo.ts` → `demoForm.endpoint` (boşken form hiçbir yere gönderilmez)
+- [ ] Satıcı girişi adresi: `links.panel` (boşken "Giriş yap" gizli)
+- [ ] Sağlayıcı kapsamları, fiyatlar, yasal metinler, gerçek tema demoları
+- [ ] Marka dosyaları: amblem ve yazı logosu SVG, hero ve kapanış akrilik görselleri, ürün fotoğrafları
+- [ ] Pazaryeri logolarının kullanım koşulları teyidi (kaynak: Wikimedia Commons)

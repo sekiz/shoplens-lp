@@ -19,7 +19,8 @@ const { eyebrow, title, intro, size = 'page' } = Astro.props;
 <style>
   .hero { padding-block: var(--space-6) var(--space-5); }
   .hero--display { padding-block: var(--space-7) var(--space-6); }
-  .hero--display h1 { font-size: var(--font-size-display); max-width: 18ch; }
-  .hero--page h1 { font-size: var(--font-size-xl); max-width: 24ch; }
-  @media (min-width: 48rem) { .hero--page h1 { font-size: 2.75rem; } }
+  .hero--display h1 { font-size: var(--text-hero-1); max-width: 18ch; }
+  .hero--page h1 { font-size: var(--text-h2); max-width: 24ch; }
+  h1 { font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
+  @media (min-width: 75rem) { .hero--page h1 { font-size: 3.25rem; } }
 </style>
