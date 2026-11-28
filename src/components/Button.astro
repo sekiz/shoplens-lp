@@ -16,7 +16,7 @@ const external = isExternal(href);
   href={href}
   class:list={['btn', `btn--${variant}`, `btn--${size}`, className]}
   {...(external ? { rel: 'noopener', target: '_blank' } : {})}
-><slot />{arrow && <span class="btn__arrow" aria-hidden="true">→</span>}</a>
+><slot />{external && <span class="visually-hidden"> (yeni sekmede açılır)</span>}{arrow && <span class="btn__arrow" aria-hidden="true">→</span>}</a>
 
 <style>
   .btn {
@@ -35,5 +35,5 @@ const external = isExternal(href);
   .btn--secondary { border-color: var(--color-border); background: var(--color-bg); }
   .btn--secondary:hover { border-color: var(--color-text); }
   .btn--link { padding: 0; min-height: auto; color: var(--color-primary); }
-  .btn--link::after { content: '→'; }
+  .btn--link::after { content: '→' / ''; }
 </style>

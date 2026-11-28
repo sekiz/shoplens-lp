@@ -16,7 +16,7 @@ const rows = importSample.rows;
 ---
 <section class="import section" aria-labelledby={s.id}>
   <div class="container">
-    <div class="import__head">
+    <div class="import__head" data-reveal>
       <div class="import__copy">
         <h2 id={s.id}>{s.title}</h2>
         <p class="import__lead">{s.lead}</p>
@@ -24,7 +24,7 @@ const rows = importSample.rows;
       <TextLink cta={s.cta} tone="accent" />
     </div>
 
-    <div class="sheet" data-import-demo>
+    <div class="sheet" data-import-demo data-reveal style="--reveal-delay: 100ms">
       <div class="sheet__top">
         <p class="sheet__file">
           <svg class="sheet__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -62,7 +62,7 @@ const rows = importSample.rows;
                 <td class="cell-change" data-label={s.columns.change}>
                   <span data-change-text>{r.change}</span>
                   {fix && (
-                    <form class="fix" data-fix-form hidden novalidate>
+                    <form class="fix" id="aktarim-duzelt-form" data-fix-form hidden novalidate>
                       <label class="fix__label" for="aktarim-fiyat">{s.fixForm.label}</label>
                       <div class="fix__controls">
                         <input
@@ -87,8 +87,11 @@ const rows = importSample.rows;
 
       <div class="sheet__foot">
         <p class="sheet__msg" role="status" data-fix-msg>{s.footer.pending}</p>
-        <button type="button" class="sheet__fix" data-fix-open aria-expanded="false" aria-controls="aktarim-fiyat">
+        <button type="button" class="sheet__fix" data-fix-open aria-expanded="false" aria-controls="aktarim-duzelt-form">
           {s.footer.fixButton}<span aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="sheet__reset" data-fix-reset hidden>
+          {s.footer.resetButton}
         </button>
       </div>
     </div>
@@ -121,11 +124,13 @@ const rows = importSample.rows;
     const input = form?.querySelector<HTMLInputElement>('input');
     const error = root.querySelector<HTMLElement>('[data-fix-error]');
     const open = root.querySelector<HTMLButtonElement>('[data-fix-open]');
+    const reset = root.querySelector<HTMLButtonElement>('[data-fix-reset]');
     const cancel = root.querySelector<HTMLButtonElement>('[data-fix-cancel]');
     const msg = root.querySelector<HTMLElement>('[data-fix-msg]');
-    if (!row || !form || !input || !error || !open || !cancel || !msg) return;
+    if (!row || !form || !input || !error || !open || !reset || !cancel || !msg) return;
     const changeText = row.querySelector<HTMLElement>('[data-change-text]')!;
     const status = row.querySelector<HTMLElement>('[data-status]')!;
+    const initialChange = changeText.textContent ?? '';
 
     const setError = (text: string) => {
       error.textContent = text;
@@ -166,24 +171,45 @@ const rows = importSample.rows;
 
       changeText.textContent = `${f.resultPrefix} ${fmt(n)}`;
       changeText.hidden = false;
-      form.remove();
+      form.hidden = true;
+      setError('');
       status.textContent = importSection.status.add;
       status.classList.remove('pill--fix');
       status.classList.add('pill--add');
       row.classList.remove('row--fix');
       row.classList.add('row--fixed');
       msg.textContent = importSection.footer.done;
-      // Odak kaybolmasın: buton kaldırılmadan önce önizleme mesajına taşı.
+      open.hidden = true;
+      open.setAttribute('aria-expanded', 'false');
+      reset.hidden = false;
+      // Odak kaybolmasın: buton gizlenmeden önce önizleme mesajına taşı.
       msg.tabIndex = -1;
       msg.focus();
-      open.remove();
       track('import_row_fix');
+    });
+
+    reset.addEventListener('click', () => {
+      changeText.textContent = initialChange;
+      changeText.hidden = false;
+      input.value = '';
+      form.hidden = true;
+      setError('');
+      status.textContent = importSection.status.fix;
+      status.classList.remove('pill--add');
+      status.classList.add('pill--fix');
+      row.classList.remove('row--fixed');
+      row.classList.add('row--fix');
+      msg.textContent = importSection.footer.pending;
+      reset.hidden = true;
+      open.hidden = false;
+      open.setAttribute('aria-expanded', 'false');
+      open.focus();
     });
   });
 </script>
 
 <style>
-  .import { background: var(--color-bg); }
+  .import { background: var(--color-bg); border-top: 1px solid var(--color-border); }
 
   .import__head {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
@@ -197,7 +223,8 @@ const rows = importSample.rows;
   .import__lead { font-size: var(--text-lead); line-height: var(--lh-lead); color: var(--color-muted); margin: 0; max-width: 40rem; }
 
   .sheet {
-    background: var(--color-card); border-radius: var(--radius-lg); box-shadow: var(--shadow-card);
+    background: var(--color-card); border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-elevated, var(--shadow-card)), var(--surface-highlight, inset 0 1px 0 rgb(255 255 255 / .85));
     padding: var(--space-4); font-size: var(--text-ui); line-height: var(--lh-ui);
   }
   @media (min-width: 48rem) { .sheet { padding: var(--space-4) var(--space-5); } }
@@ -206,8 +233,12 @@ const rows = importSample.rows;
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2) var(--space-4);
     padding-bottom: var(--space-3); border-bottom: 1px solid var(--color-border);
   }
-  .sheet__top p { margin: 0; font-weight: 700; font-size: 1rem; }
-  .sheet__file { display: flex; align-items: center; gap: var(--space-2); min-width: 0; overflow-wrap: anywhere; }
+  .sheet__top p { margin: 0; }
+  .sheet__file { display: flex; align-items: center; gap: var(--space-2); min-width: 0; overflow-wrap: anywhere; font-weight: 700; font-size: 1rem; }
+  .sheet__label {
+    background: var(--color-surface); padding: .25rem .75rem; border-radius: var(--radius-pill);
+    font-size: var(--text-ui); font-weight: 600; color: var(--color-muted); border: 1px solid var(--color-border);
+  }
   .sheet__icon { width: 1.75rem; height: 1.75rem; flex: none; }
 
   .sheet__table { width: 100%; border-collapse: collapse; margin-top: var(--space-2); }
@@ -219,6 +250,10 @@ const rows = importSample.rows;
     text-align: left; font-weight: 400; padding: var(--space-3); border-bottom: 1px solid var(--color-border); vertical-align: middle;
   }
   .sheet__table tbody tr:last-child > * { border-bottom: 0; }
+  @media (min-width: 48rem) {
+    .sheet__table tbody tr > * { transition: background-color var(--duration-1) var(--ease-out); }
+    .sheet__table tbody tr:not(.row--fix):hover > * { background: rgb(243 236 223 / .45); }
+  }
   .cell-sku { font-family: var(--font-mono); color: var(--color-muted); white-space: nowrap; }
   .product { display: flex; align-items: center; gap: var(--space-3); }
   .product__img { width: 5.5rem; height: auto; border-radius: var(--radius-ctl); flex: none; }
@@ -264,12 +299,19 @@ const rows = importSample.rows;
   }
   .sheet__msg { margin: 0; font-size: 1rem; color: var(--color-muted); }
   .sheet__msg:focus { outline: none; }
+  .sheet__fix[hidden], .sheet__reset[hidden] { display: none; }
   .sheet__fix {
     display: inline-flex; align-items: center; gap: .4em; min-height: 2.75rem; padding: 0; border: 0; background: none; cursor: pointer;
     font-size: 1rem; font-weight: 600; color: var(--color-brand-strong); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em;
   }
   .sheet__fix span { transition: transform var(--duration-1) var(--ease-out); }
   .sheet__fix:hover span { transform: translateX(3px); }
+  .sheet__reset {
+    display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0; border: 0; background: none; cursor: pointer;
+    font-size: var(--text-ui); font-weight: 600; color: var(--color-muted);
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em;
+  }
+  .sheet__reset:hover { color: var(--color-text); text-decoration-thickness: 2px; }
 
   /* Mobil: satırlar ürün kartına dönüşür */
   @media (max-width: 47.99rem) {

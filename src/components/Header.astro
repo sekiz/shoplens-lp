@@ -33,7 +33,7 @@ const cta = primaryCta();
             </li>
           ) : (
             isLive(item) && (
-              <li><a href={item.href} class:list={{ active: isActive(item.href) }}>{item.label}</a></li>
+              <li><a href={item.href} class:list={{ active: isActive(item.href) }} aria-current={current === norm(item.href) ? 'page' : undefined}>{item.label}</a></li>
             )
           )
         )}
@@ -46,14 +46,14 @@ const cta = primaryCta();
     </div>
 
     <details class="nav-mobile">
-      <summary aria-label="Menüyü aç"><span class="burger" aria-hidden="true"></span>Menü</summary>
+      <summary><span class="burger" aria-hidden="true"></span>Menü</summary>
       <nav class="nav-mobile__panel" aria-label="Mobil menü">
         {siteMap.map((group) => (
           <details>
             <summary>{group.label}</summary>
             <ul>
               {group.children.filter(isLive).map((c) => (
-                <li><a href={c.href}>{c.label}</a></li>
+                <li><a href={c.href} aria-current={current === norm(c.href) ? 'page' : undefined}>{c.label}</a></li>
               ))}
             </ul>
           </details>
@@ -65,6 +65,7 @@ const cta = primaryCta();
       </nav>
     </details>
   </div>
+  <div class="scroll-progress" aria-hidden="true"></div>
 </header>
 
 <script>
@@ -97,13 +98,48 @@ const cta = primaryCta();
   document.addEventListener('click', (e) => {
     if (mobile?.open && !mobile.contains(e.target as Node)) mobile.open = false;
   });
+  // Kaydırma ilerleme çizgisi ve yapışkan başlık gölgesi (sıfır layout reflow).
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const progressBar = document.querySelector<HTMLElement>('.scroll-progress');
+  if (header && progressBar) {
+    let ticking = false;
+    const updateScroll = () => {
+      ticking = false;
+      const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+      progressBar.style.transform = `scaleX(${ratio})`;
+      header.classList.toggle('is-scrolled', y > 12);
+    };
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(updateScroll);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    updateScroll();
+  }
 </script>
 
 <style>
   .site-header {
     position: sticky; top: 0; z-index: 50;
-    background: rgb(255 255 255 / .86); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px);
+    background: var(--color-bg);
     border-bottom: 1px solid var(--color-border);
+  }
+  .site-header.is-scrolled {
+    box-shadow: 0 4px 20px rgb(11 16 43 / .06);
+  }
+  .scroll-progress {
+    position: absolute;
+    inset-inline: 0;
+    bottom: -1px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-brand), #ff7a45);
+    transform-origin: left;
+    transform: scaleX(0);
+    pointer-events: none;
   }
   .site-header__inner { display: flex; align-items: center; gap: var(--space-4); min-height: var(--header-height); }
   .home-link { text-decoration: none; display: inline-flex; }
@@ -116,16 +152,37 @@ const cta = primaryCta();
   .login { text-decoration: none; font-weight: 500; font-size: .9375rem; }
 
   @media (min-width: 64rem) {
+    .site-header {
+      background: rgb(250 245 236 / .88);
+      backdrop-filter: saturate(1.4) blur(12px);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px);
+    }
     .nav-desktop, .header-actions { display: flex; }
     .nav-desktop { flex: 1; justify-content: center; }
     .header-actions { margin-left: 0; }
     .nav-mobile { display: none; }
   }
-  .nav-desktop > ul { display: flex; gap: var(--space-5); }
-  .nav-desktop a, .nav-desktop summary { text-decoration: none; font-weight: 500; font-size: var(--text-menu); line-height: var(--lh-menu); color: var(--color-text); }
+  .nav-desktop > ul { display: flex; align-items: center; gap: var(--space-5); }
+  .nav-desktop a, .nav-desktop summary {
+    display: inline-flex; align-items: center; gap: .3rem;
+    text-decoration: none; font-weight: 500; font-size: var(--text-menu); line-height: var(--lh-menu); color: var(--color-text);
+  }
   .nav-desktop a:hover, .nav-desktop summary:hover { color: var(--color-brand-strong); }
-  .nav-desktop .active { color: var(--color-brand-strong); }
+  .nav-desktop .active {
+    color: var(--color-brand-strong);
+    text-decoration: underline; text-underline-offset: .4em; text-decoration-thickness: 2px;
+  }
   .dropdown { position: relative; }
+  .dropdown > summary::after {
+    content: '';
+    width: .4em; height: .4em;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-15%) rotate(45deg);
+    transition: transform var(--duration-1) var(--ease-out);
+    flex-shrink: 0;
+  }
+  .dropdown[open] > summary::after { transform: translateY(15%) rotate(225deg); }
   .dropdown__panel {
     position: absolute; top: calc(100% + var(--space-3)); left: calc(-1 * var(--space-3));
     min-width: 15rem; padding: var(--space-2); background: var(--color-bg);
@@ -149,5 +206,6 @@ const cta = primaryCta();
   .nav-mobile__panel summary { padding: var(--space-3) 0; font-weight: 600; }
   .nav-mobile__panel ul { padding-bottom: var(--space-3); }
   .nav-mobile__panel li a { display: block; padding: var(--space-2) 0; text-decoration: none; color: var(--color-muted); }
+  .nav-mobile__panel li a[aria-current='page'] { color: var(--color-brand-strong); font-weight: 600; }
   .nav-mobile__actions { display: grid; gap: var(--space-3); margin-top: var(--space-4); }
 </style>

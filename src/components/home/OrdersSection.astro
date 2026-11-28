@@ -9,7 +9,7 @@ const s = o.sample;
 ---
 <section class="orders" aria-labelledby="siparis-baslik">
   <div class="container orders__grid">
-    <div class="orders__copy">
+    <div class="orders__copy" data-reveal>
       <p class="eyebrow-line">{o.eyebrow}</p>
       <h2 id="siparis-baslik">{o.title.map((l) => <span>{l}</span>)}</h2>
       <p class="orders__body">{o.body}</p>
@@ -20,7 +20,7 @@ const s = o.sample;
       <div class="box" aria-hidden="true">
         <span class="box__label"><span>{s.store}</span><span class="box__barcode"></span></span>
       </div>
-      <article class="order" aria-label={`${s.label}: ${s.store} ${s.number}`}>
+      <article class="order" data-reveal style="--reveal-delay: 120ms" aria-label={`${s.label}: ${s.store} ${s.number}`}>
         <header class="order__top">
           <span class="order__store">{s.store}</span>
           <span class="order__tag">{s.label}</span>
@@ -63,7 +63,15 @@ const s = o.sample;
 </script>
 
 <style>
-  .orders { background: var(--color-night); color: #fff; padding-block: var(--section-y); overflow: hidden; }
+  .orders {
+    position: relative; isolation: isolate;
+    background-color: var(--color-night);
+    background-image:
+      radial-gradient(52% 64% at 78% 52%, rgb(255 70 12 / .16), rgb(255 132 60 / .06) 44%, transparent 72%),
+      radial-gradient(rgb(255 255 255 / .055) 1px, transparent 1px);
+    background-size: 100% 100%, 28px 28px;
+    color: #fff; padding-block: var(--section-y); overflow: hidden;
+  }
   .orders__grid { display: grid; gap: var(--space-6); align-items: center; }
   @media (min-width: 75rem) { .orders__grid { grid-template-columns: 5fr 7fr; } }
 
@@ -86,7 +94,14 @@ const s = o.sample;
   .box__label { position: absolute; right: 12%; top: 34%; width: 52%; padding: .6rem .7rem; background: #f3efe8; border-radius: .2rem; color: #222; font-weight: 600; letter-spacing: .2em; font-size: .95rem; display: grid; gap: .6rem; transform: rotate(-6deg); }
   .box__barcode { height: 1.6rem; background: repeating-linear-gradient(90deg, #222 0 2px, transparent 2px 4px, #222 4px 5px, transparent 5px 8px); }
 
-  .order { position: relative; background: #fbf5ee; color: #0b102b; border-radius: 1.25rem; padding: clamp(1.25rem, 3vw, 2.5rem); box-shadow: 0 40px 80px rgb(0 0 0 / .45); }
+  .order {
+    position: relative; background: #fbf5ee; color: #0b102b; border-radius: 1.25rem;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    box-shadow:
+      var(--shadow-dark, 0 40px 80px rgb(0 0 0 / .48)),
+      0 0 0 1px rgb(255 255 255 / .08),
+      inset 0 1px 0 rgb(255 255 255 / .85);
+  }
   .order__top { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: var(--space-3); border-bottom: 1px solid #e4dccf; }
   .order__store { font-weight: 600; letter-spacing: .28em; font-size: 1.25rem; }
   .order__tag { color: #5b6275; font-size: 1.0625rem; }
@@ -104,13 +119,32 @@ const s = o.sample;
   .order__price { font-size: clamp(1.125rem, 1rem + .5vw, 1.5rem); font-weight: 700; padding-top: var(--space-4); margin: 0; }
 
   .order__steps { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: grid; gap: var(--space-2); position: relative; }
-  .order__steps::before { content: ''; position: absolute; left: 1.6rem; top: 1.2rem; bottom: 1.2rem; width: 2px; background: #d9d1c4; }
+  .order__steps::before {
+    content: ''; position: absolute; left: 1.6rem; top: 1.2rem; bottom: 1.2rem; width: 2px; background: #d9d1c4;
+    transform-origin: top; transform: scaleY(1); transition: transform 850ms var(--ease-out);
+  }
+  .order__steps.is-pending::before { transform: scaleY(0); }
+  .order__steps.is-in::before { transform: scaleY(1); }
   .order__steps li { position: relative; display: grid; grid-template-columns: 3.2rem 4.5rem 1fr; align-items: center; gap: var(--space-2); padding: .65rem 0; border-radius: .5rem; font-size: clamp(1rem, .9rem + .5vw, 1.375rem); transition: opacity var(--duration-2), transform var(--duration-2) var(--ease-out); transition-delay: calc(var(--i) * 220ms); }
   .order__steps li.current { background: #fbe7d6; box-shadow: inset 4px 0 0 var(--color-brand); font-weight: 600; margin-left: -.75rem; padding-left: .75rem; grid-template-columns: 3.2rem 4.5rem 1fr; }
   .step__check { width: 2.1rem; height: 2.1rem; border-radius: 50%; background: #56603f; color: #fff; display: grid; place-items: center; justify-self: center; position: relative; z-index: 1; }
   .current .step__check { background: var(--color-brand); }
+  .current .step__check::after {
+    content: ''; position: absolute; inset: -4px; border-radius: 50%;
+    border: 2px solid rgb(255 70 12 / .55); opacity: 0; pointer-events: none;
+    animation: step-pulse 2.8s var(--ease-out) infinite;
+  }
+  @keyframes step-pulse {
+    0% { transform: scale(.88); opacity: .7; }
+    70% { transform: scale(1.45); opacity: 0; }
+    100% { transform: scale(1.45); opacity: 0; }
+  }
   .step__check svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
   time { color: #5b6275; font-weight: 400; }
   .order__steps.is-pending li { opacity: 0; transform: translateY(8px); }
-  @media (prefers-reduced-motion: reduce) { .order__steps.is-pending li { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .order__steps.is-pending li { opacity: 1; transform: none; }
+    .order__steps.is-pending::before { transform: scaleY(1); }
+    .current .step__check::after { animation: none; display: none; }
+  }
 </style>

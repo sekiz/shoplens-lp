@@ -55,7 +55,7 @@ const doneCount = order.steps.length;
         <figure class="opanel" role="img" aria-label={`ShopiLens panelinde örnek sipariş ${order.number}: ${coat.fullName}, ${coat.size}, ${tl(order.total)}, durum ${o.hero.statusLabel}.`}>
           <div class="opanel__frame" aria-hidden="true">
             <aside class="opanel__side">
-              <Logo size={16} />
+              <Logo size={16} tone="dark" />
               <ul>
                 {demoPanel.menu.map((m) => (
                   <li class:list={{ active: m.label === 'Siparişler' }}><svg viewBox="0 0 24 24"><path d={icons[m.icon]} /></svg>{m.label}</li>

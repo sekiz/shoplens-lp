@@ -1,13 +1,14 @@
 ---
 interface Props {
+  id?: string;
   title?: string;
   items: { q: string; a: string }[];
 }
-const { title = 'Sık sorulan sorular', items } = Astro.props;
+const { id = 'sss', title = 'Sık sorulan sorular', items } = Astro.props;
 ---
-<section class="section faq" aria-labelledby="sss">
+<section class="section faq" aria-labelledby={id}>
   <div class="container">
-    <h2 id="sss">{title}</h2>
+    <h2 id={id}>{title}</h2>
     <div class="faq__list">
       {items.map((item) => (
         <details>
@@ -24,7 +25,7 @@ const { title = 'Sık sorulan sorular', items } = Astro.props;
   details { border-bottom: 1px solid var(--color-border); }
   summary { cursor: pointer; padding: var(--space-3) 0; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: var(--space-3); }
   summary::-webkit-details-marker { display: none; }
-  summary::after { content: '+'; font-size: 1.25em; line-height: 1; color: var(--color-muted); }
-  details[open] summary::after { content: '–'; }
+  summary::after { content: '+' / ''; font-size: 1.25em; line-height: 1; color: var(--color-muted); }
+  details[open] summary::after { content: '–' / ''; }
   p { color: var(--color-muted); padding-bottom: var(--space-3); max-width: 42rem; }
 </style>

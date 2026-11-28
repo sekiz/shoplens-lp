@@ -20,6 +20,7 @@ const { post, posts } = Astro.props as { post: Post; posts: Post[] };
 const d = post.data;
 const { Content, headings } = await render(post);
 const toc = headings.filter((h) => h.depth === 2);
+const hasToc = toc.length > 2;
 const minutes = readingMinutes(post.body);
 const words = (post.body ?? '').trim().split(/\s+/).length;
 const path = postPath(post);
@@ -31,7 +32,7 @@ const node = blogPostingNode(Astro.site!, new URL(path, Astro.site), { ...d, wor
 <BaseLayout seo={{ title: `${d.title} | ShopiLens`, description: d.description }} crumbs={crumbs} faq={d.faq} extraNodes={[node]} ogType="article">
   <article class="article">
     <header class="ahead">
-      <div class="container narrow">
+      <div class:list={['container', hasToc ? 'article-head' : 'narrow']}>
         <nav class="breadcrumb" aria-label="Sayfa yolu"><a href="/tr/">Ana sayfa</a><span aria-hidden="true">/</span><a href={b.path}>{b.title}</a></nav>
         <p class="kicker">{d.category}</p>
         <h1>{d.title}</h1>
@@ -44,40 +45,44 @@ const node = blogPostingNode(Astro.site!, new URL(path, Astro.site), { ...d, wor
       </div>
     </header>
 
-    <div class="container narrow">
+    <div class:list={['container', hasToc ? 'article-layout' : 'narrow']}>
       <aside class="tldr" aria-labelledby="kisaca">
         <h2 id="kisaca">Kısaca</h2>
         <p>{d.summary}</p>
         <ul>{d.takeaways.map((t) => <li>{t}</li>)}</ul>
       </aside>
 
-      {toc.length > 2 && (
+      {hasToc && (
         <nav class="toc" aria-labelledby="icindekiler">
           <h2 id="icindekiler">İçindekiler</h2>
           <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
         </nav>
       )}
 
-      <div class="prose"><Content /></div>
+      <div class="article-body">
+        <div class="prose"><Content /></div>
 
-      <section class="afaq" aria-labelledby="sss-baslik">
-        <h2 id="sss-baslik">Sık sorulan sorular</h2>
-        {d.faq.map((f) => (
-          <details>
-            <summary><h3>{f.q}</h3><span class="afaq__icon" aria-hidden="true"></span></summary>
-            <p>{f.a}</p>
-          </details>
-        ))}
-      </section>
-
-      {d.related.length > 0 && (
-        <section class="arelated" aria-labelledby="ilgili-baslik">
-          <h2 id="ilgili-baslik">ShopiLens’te ilgili sayfalar</h2>
-          <ul>{d.related.map((r) => <li><a href={r.href}>{r.label}</a></li>)}</ul>
+        <section class="afaq" aria-labelledby="sss-baslik">
+          <h2 id="sss-baslik">Sık sorulan sorular</h2>
+          <div class="afaq__list">
+            {d.faq.map((f) => (
+              <details>
+                <summary><span class="afaq__q">{f.q}</span><span class="afaq__icon" aria-hidden="true"></span></summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
         </section>
-      )}
 
-      <ul class="tags" aria-label="Etiketler">{d.tags.map((t) => <li>{t}</li>)}</ul>
+        {d.related.length > 0 && (
+          <section class="arelated" aria-labelledby="ilgili-baslik">
+            <h2 id="ilgili-baslik">ShopiLens’te ilgili sayfalar</h2>
+            <ul>{d.related.map((r) => <li><a href={r.href}>{r.label}</a></li>)}</ul>
+          </section>
+        )}
+
+        <ul class="tags" aria-label="Etiketler">{d.tags.map((t) => <li>{t}</li>)}</ul>
+      </div>
     </div>
   </article>
 
@@ -86,8 +91,8 @@ const node = blogPostingNode(Astro.site!, new URL(path, Astro.site), { ...d, wor
       <div class="container">
         <h2 id="diger-baslik">Sıradaki yazılar</h2>
         <ul class="more__grid">
-          {others.map((p) => (
-            <li>
+          {others.map((p, i) => (
+            <li data-reveal style={`--reveal-delay: ${i * 70}ms`}>
               <article class="mcard">
                 <p class="mcard__cat">{p.data.category}</p>
                 <h3><a href={postPath(p)}>{p.data.title}</a></h3>
@@ -103,8 +108,78 @@ const node = blogPostingNode(Astro.site!, new URL(path, Astro.site), { ...d, wor
   <CtaBand title={d.cta.title} />
 </BaseLayout>
 
+<script>
+  const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.toc a[href^="#"]'));
+  if (tocLinks.length > 0) {
+    const linkById = new Map<string, HTMLAnchorElement>();
+    const targets: HTMLElement[] = [];
+    tocLinks.forEach((link) => {
+      const id = decodeURIComponent(link.hash.slice(1));
+      const el = document.getElementById(id);
+      if (el) {
+        linkById.set(id, link);
+        targets.push(el);
+      }
+    });
+
+    const setActive = (id: string) => {
+      tocLinks.forEach((link) => {
+        const active = link === linkById.get(id);
+        link.classList.toggle('is-active', active);
+        if (active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    };
+
+    if (targets.length > 0) {
+      setActive(targets[0].id);
+      const visible = new Set<string>();
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) visible.add(entry.target.id);
+            else visible.delete(entry.target.id);
+          });
+          if (visible.size > 0) {
+            const first = targets.find((t) => visible.has(t.id));
+            if (first) setActive(first.id);
+          } else {
+            const passed = targets.filter((t) => t.getBoundingClientRect().top <= 140);
+            if (passed.length > 0) setActive(passed[passed.length - 1].id);
+          }
+        },
+        { rootMargin: '-12% 0px -70% 0px', threshold: 0 }
+      );
+      targets.forEach((el) => observer.observe(el));
+    }
+  }
+</script>
+
 <style>
-  .narrow { max-width: calc(46rem + 2 * var(--gutter)); }
+  .narrow, .article-head, .article-layout { max-width: calc(46rem + 2 * var(--gutter)); }
+  .article-body { min-width: 0; }
+
+  @media (min-width: 75rem) {
+    .article-head, .article-layout { max-width: calc(66rem + 2 * var(--gutter)); }
+    .article-head > * { max-width: 46rem; }
+    .article-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 46rem) 16rem;
+      column-gap: var(--space-6);
+      align-items: start;
+    }
+    .article-layout > .tldr { grid-column: 1; grid-row: 1; }
+    .article-layout > .article-body { grid-column: 1; grid-row: 2; }
+    .article-layout > .toc {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      position: sticky;
+      top: calc(var(--header-height) + var(--space-5));
+      align-self: start;
+      margin-bottom: 0;
+    }
+  }
+
   .breadcrumb { display: flex; gap: var(--space-2); font-size: var(--text-sm); color: var(--color-muted); margin-bottom: var(--space-4); }
   .breadcrumb a { text-decoration: none; } .breadcrumb a:hover { text-decoration: underline; }
   .kicker { color: var(--color-brand-strong); font-weight: 700; font-size: var(--text-lead); margin-bottom: var(--space-3); }
@@ -113,17 +188,64 @@ const node = blogPostingNode(Astro.site!, new URL(path, Astro.site), { ...d, wor
   .ahead__meta { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; margin: 0; font-size: var(--text-ui); color: var(--color-muted); }
   .ahead__meta span:first-child { font-weight: 700; color: var(--color-text); }
 
-  .tldr { background: var(--color-night); color: #fff; border-radius: var(--radius-lg); padding: clamp(1.25rem, 3vw, 2rem); margin-bottom: var(--space-4); }
+  .tldr {
+    background-color: var(--color-night);
+    background-image: radial-gradient(rgb(255 255 255 / .055) 1px, transparent 1px);
+    background-size: 28px 28px;
+    color: #fff;
+    border: 1px solid rgb(255 255 255 / .08);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.25rem, 3vw, 2rem);
+    margin-bottom: var(--space-4);
+    box-shadow: var(--surface-highlight-dark), var(--shadow-dark);
+  }
   .tldr h2 { font-size: var(--text-ui); line-height: var(--lh-ui); letter-spacing: .08em; text-transform: uppercase; color: #ff8a5c; margin-bottom: var(--space-2); }
   .tldr p { font-size: var(--text-lead); line-height: var(--lh-lead); margin-bottom: var(--space-3); }
   .tldr ul { list-style: none; margin: 0; padding: var(--space-3) 0 0; border-top: 1px solid rgb(255 255 255 / .18); display: grid; gap: .6rem; }
   .tldr li { position: relative; padding-left: 1.75rem; color: #e6e8f0; }
   .tldr li::before { content: ''; position: absolute; left: .1rem; top: .4em; width: .95rem; height: .5rem; border-left: 3px solid var(--color-brand); border-bottom: 3px solid var(--color-brand); transform: rotate(-45deg); }
 
-  .toc { border: 1px solid var(--color-border); border-radius: var(--radius); padding: var(--space-4); margin-bottom: var(--space-5); background: #fff; }
-  .toc h2 { font-size: var(--text-h3); line-height: var(--lh-h3); margin-bottom: var(--space-2); }
-  .toc ol { margin: 0; padding-left: 1.25rem; display: grid; gap: .35rem; }
-  .toc a { text-underline-offset: .25em; }
+  .toc {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4);
+    margin-bottom: var(--space-5);
+    background: var(--color-card);
+    box-shadow: var(--surface-highlight), var(--shadow-card);
+  }
+  .toc h2 {
+    font-size: var(--text-ui);
+    line-height: var(--lh-ui);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin-bottom: var(--space-3);
+  }
+  .toc ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-left: 1px solid var(--color-border);
+    display: grid;
+    gap: .15rem;
+  }
+  .toc a {
+    display: block;
+    margin-left: -1px;
+    padding: .45rem 0 .45rem .85rem;
+    border-left: 2px solid transparent;
+    font-size: var(--text-ui);
+    line-height: var(--lh-ui);
+    color: var(--color-muted);
+    text-decoration: none;
+    transition: color var(--duration-1) var(--ease-out), border-color var(--duration-1) var(--ease-out);
+  }
+  .toc a:hover { color: var(--color-text); }
+  .toc a.is-active {
+    border-left-color: var(--color-brand);
+    color: var(--color-text);
+    font-weight: 700;
+  }
 
   /* Markdown gövdesi */
   .prose { font-size: var(--text-body); line-height: 1.75; }
@@ -139,38 +261,89 @@ const node = blogPostingNode(Astro.site!, new URL(path, Astro.site), { ...d, wor
   .prose :global(code) { font-family: var(--font-mono); font-size: .9em; background: var(--color-surface); padding: .1em .35em; border-radius: .25rem; }
   .prose :global(hr) { border: 0; border-top: 1px solid var(--color-border); margin: var(--space-5) 0; }
   /* Tablolar dar ekranda yatay kayar */
-  .prose :global(table) { display: block; overflow-x: auto; width: 100%; border-collapse: collapse; margin: var(--space-4) 0; font-size: var(--text-ui); line-height: 1.5; background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius); }
+  .prose :global(table) { display: block; overflow-x: auto; width: 100%; border-collapse: collapse; margin: var(--space-4) 0; font-size: var(--text-ui); line-height: 1.5; background: var(--color-card); border: 1px solid var(--color-border); border-radius: var(--radius); }
   .prose :global(th), .prose :global(td) { text-align: left; vertical-align: top; padding: .75rem 1rem; border-bottom: 1px solid var(--color-border); min-width: 9rem; }
   .prose :global(thead th) { background: var(--color-surface); font-weight: 700; white-space: nowrap; }
   .prose :global(tbody tr:last-child td) { border-bottom: 0; }
 
   .afaq { margin-top: var(--space-6); border-top: 1px solid var(--color-text); padding-top: var(--space-4); }
   .afaq h2, .arelated h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); line-height: 1.2; font-weight: 800; letter-spacing: -.025em; }
-  details { border-bottom: 1px solid var(--color-border); }
-  summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-3) 0; }
+  .afaq__list { border-top: 1px solid var(--color-border); transition: border-color var(--duration-1) var(--ease-out); }
+  .afaq__list:has(> details:first-child[open]) { border-top-color: transparent; }
+  details {
+    border-bottom: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding-inline: var(--space-3);
+    margin-inline: calc(-1 * var(--space-3));
+    transition: background-color var(--duration-1) var(--ease-out), box-shadow var(--duration-1) var(--ease-out), border-color var(--duration-1) var(--ease-out);
+  }
+  details:not([open]):hover { background: rgb(255 255 255 / .45); }
+  details[open] {
+    background: var(--color-card);
+    border-bottom-color: transparent;
+    box-shadow: var(--surface-highlight), var(--shadow-card);
+  }
+  summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-3) 0; min-height: 2.75rem; }
   summary::-webkit-details-marker { display: none; }
-  summary h3 { margin: 0; font-size: var(--text-lead); line-height: var(--lh-lead); }
-  .afaq__icon { flex: none; width: 1.25rem; height: 1.25rem; position: relative; }
+  .afaq__q { font-size: var(--text-lead); line-height: var(--lh-lead); font-weight: 700; letter-spacing: -.01em; }
+  .afaq__icon { flex: none; width: 1.25rem; height: 1.25rem; position: relative; transition: color var(--duration-1) var(--ease-out); }
   .afaq__icon::before, .afaq__icon::after { content: ''; position: absolute; left: 0; right: 0; top: calc(50% - 1px); height: 2px; background: currentColor; transition: transform var(--duration-2) var(--ease-out); }
   .afaq__icon::after { transform: rotate(90deg); }
+  summary:hover .afaq__icon,
+  details[open] .afaq__icon { color: var(--color-brand); }
   details[open] .afaq__icon::after { transform: rotate(0); }
-  details p { color: var(--color-muted); padding-bottom: var(--space-3); margin: 0; }
+  details p { color: var(--color-muted); padding-bottom: var(--space-4); margin: 0; }
 
   .arelated { margin-top: var(--space-5); }
   .arelated ul, .tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
-  .arelated a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-pill); text-decoration: none; background: #fff; font-weight: 600; }
-  .arelated a:hover { border-color: var(--color-text); }
+  .arelated a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 var(--space-3);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-pill);
+    text-decoration: none;
+    background: var(--color-card);
+    font-weight: 600;
+    transition: border-color var(--duration-1) var(--ease-out), background-color var(--duration-1) var(--ease-out), box-shadow var(--duration-1) var(--ease-out);
+  }
+  .arelated a:hover {
+    border-color: var(--color-text);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+  }
   .tags { margin: var(--space-5) 0 var(--space-6); }
   .tags li { font-size: var(--text-ui); color: var(--color-muted); background: var(--color-surface); padding: .25rem .75rem; border-radius: var(--radius-pill); }
 
   .more { background: var(--color-surface); padding-block: var(--space-6); }
   .more h2 { font-weight: 800; letter-spacing: -.03em; margin-bottom: var(--space-4); }
   .more__grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--grid-gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
-  .mcard { position: relative; height: 100%; display: grid; align-content: start; gap: var(--space-2); padding: var(--space-4); background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
-  .mcard:hover, .mcard:focus-within { border-color: var(--color-text); box-shadow: var(--shadow-card); }
+  .mcard {
+    position: relative;
+    height: 100%;
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--surface-highlight), var(--shadow-card);
+    transition: border-color var(--duration-1) var(--ease-out), box-shadow var(--duration-2) var(--ease-out), transform var(--duration-2) var(--ease-out);
+  }
+  .mcard:hover, .mcard:focus-within {
+    border-color: var(--color-text);
+    box-shadow: var(--surface-highlight), var(--shadow-elevated);
+    transform: translateY(-2px);
+  }
   .mcard h3 { margin: 0; font-size: var(--text-h3); line-height: var(--lh-h3); }
   .mcard h3 a { text-decoration: none; }
   .mcard h3 a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
   .mcard p { margin: 0; color: var(--color-muted); }
   .mcard__cat { color: var(--color-brand-strong) !important; font-weight: 700; font-size: var(--text-ui); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mcard:hover, .mcard:focus-within { transform: none; }
+  }
 </style>

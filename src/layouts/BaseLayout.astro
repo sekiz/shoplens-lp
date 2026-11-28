@@ -64,7 +64,7 @@ const graph = noindex
     <meta property="og:site_name" content="ShopiLens" />
     <meta property="og:title" content={seo.title} />
     {seo.description && <meta property="og:description" content={seo.description} />}
-    <meta property="og:url" content={canonical} />
+    {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={og} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -84,5 +84,38 @@ const graph = noindex
       <slot />
     </main>
     <Footer />
+    <script>
+      if (
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+        'IntersectionObserver' in window
+      ) {
+        const items = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+        if (items.length) {
+          const vh = window.innerHeight;
+          const pending: HTMLElement[] = [];
+          for (const el of items) {
+            if (el.getBoundingClientRect().top < vh * 0.94) {
+              el.dataset.reveal = 'in';
+            } else {
+              pending.push(el);
+            }
+          }
+          document.documentElement.classList.add('has-reveal');
+          if (pending.length) {
+            const io = new IntersectionObserver(
+              (entries) => {
+                for (const entry of entries) {
+                  if (!entry.isIntersecting) continue;
+                  (entry.target as HTMLElement).dataset.reveal = 'in';
+                  io.unobserve(entry.target);
+                }
+              },
+              { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
+            );
+            pending.forEach((el) => io.observe(el));
+          }
+        }
+      }
+    </script>
   </body>
 </html>

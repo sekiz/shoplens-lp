@@ -1,30 +1,66 @@
 ---
 /**
- * GEÇİCİ amblem: "turuncu çift vitrin" (iki eğik çerçeve) tasarım görselinden yeniden çizildi.
- * Marka dosyasından gelen SVG amblem ve 02 yazı logosu (düz biten L) ile değiştirilecek.
+ * Resmi ShopiLens marka logosu (02 çizimi, düz biten L).
+ * Açık zeminde (Header, Footer) resmi PNG logo kullanılır; koyu zeminlerde veya
+ * yalnız amblem gerektiğinde (MCP çubuğu, panel) keskin turuncu vektör amblem + beyaz yazı kullanılır.
  */
-interface Props { size?: number; wordmark?: boolean; tagline?: string; class?: string }
-const { size = 30, wordmark = true, tagline, class: className } = Astro.props;
+import { Image } from 'astro:assets';
+import shopilensLogo from '@/assets/brand/shopilens-logo.png';
+
+interface Props {
+  size?: number;
+  wordmark?: boolean;
+  tagline?: string;
+  tone?: 'light' | 'dark';
+  class?: string;
+}
+const { size = 30, wordmark = true, tagline, tone = 'light', class: className } = Astro.props;
+const useOfficialImage = wordmark && tone === 'light';
+const imgWidth = Math.round(size * (shopilensLogo.width / shopilensLogo.height));
 ---
-<span class:list={['logo', className]}>
-  <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-    <g fill="none" stroke="#ff460c" stroke-width="3.2" stroke-linejoin="miter">
-      <path d="M13.5 2.8h16.2l-2.6 12.4H10.9z" />
-      <path d="M4.9 16.8h16.2l-2.6 12.4H2.3z" />
-    </g>
-  </svg>
-  {wordmark && (
-    <span class="logo__text">
-      <span class="logo__word">ShopiLens</span>
-      {tagline && <span class="logo__tag">{tagline}</span>}
-    </span>
-  )}
-</span>
+{useOfficialImage ? (
+  <span class:list={['logo logo--img', { 'logo--has-tag': !!tagline }, className]} style={`--logo-h:${size}px`}>
+    <Image
+      src={shopilensLogo}
+      alt=""
+      width={imgWidth}
+      height={size}
+      class="logo__graphic"
+      loading="eager"
+      decoding="async"
+      aria-hidden="true"
+    />
+    {tagline && <span class="logo__tag">{tagline}</span>}
+  </span>
+) : (
+  <span class:list={['logo', { 'logo--dark': tone === 'dark' }, className]}>
+    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <g fill="none" stroke="#ff460c" stroke-width="3.2" stroke-linejoin="miter">
+        <path d="M11.8 4.2l16.2-2.2-1.8 11.4-16.2 2.2z" />
+        <path d="M4.2 18.4l16.2-2.2-1.8 11.4-16.2 2.2z" />
+      </g>
+    </svg>
+    {wordmark && (
+      <span class="logo__text">
+        <span class="logo__word">ShopiLens</span>
+        {tagline && <span class="logo__tag">{tagline}</span>}
+      </span>
+    )}
+  </span>
+)}
 
 <style>
   .logo { display: inline-flex; align-items: center; gap: .45em; color: var(--color-text); }
+  .logo--dark { color: #fff; }
+  .logo--img { display: inline-grid; align-items: start; gap: .45rem; }
+  .logo__graphic { display: block; height: var(--logo-h, 30px); width: auto; max-width: none; }
+  .logo--img .logo__tag {
+    font-size: .9375rem; line-height: 1.3; font-weight: 500;
+    color: var(--color-muted);
+    padding-left: calc(var(--logo-h, 30px) * 1.15);
+  }
   .logo svg { flex: none; }
   .logo__text { display: grid; }
   .logo__word { font-weight: 700; letter-spacing: -.03em; font-size: 1.375rem; line-height: 1.1; }
-  .logo__tag { font-size: .9375rem; color: var(--color-muted); margin-top: .2em; }
+  .logo__tag { font-size: .9375rem; color: var(--color-muted); margin-top: .15em; }
 </style>

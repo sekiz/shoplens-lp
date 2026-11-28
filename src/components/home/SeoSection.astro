@@ -2,21 +2,22 @@
 /** 06 — SEO ve ürün görünürlüğü: başlık/açıklama düzenleme ve canlı arama önizlemesi. */
 import TextLink from '@/components/TextLink.astro';
 import { seoSection as s } from '@/data/pages/home-sections';
-import { store } from '@/data/sample';
+import { coat, store } from '@/data/sample';
 
 const f = s.form;
 const crumbs = f.url.split('/').slice(1);
 const clip = (text: string, max: number) => (text.length > max ? text.slice(0, max - 1).trimEnd() + '…' : text);
+const toneFor = (len: number, max: number) => (len > max ? 'over' : len / max >= 0.85 ? 'warn' : 'ok');
 ---
 <section class="seo section" aria-labelledby={s.id}>
   <div class="container seo__grid">
-    <div class="seo__copy">
+    <div class="seo__copy" data-reveal>
       <h2 id={s.id}>{s.title}</h2>
       <p class="seo__body">{s.body}</p>
       <TextLink cta={s.cta} />
     </div>
 
-    <div class="seo__demo" data-seo-demo data-title-max={f.titleMax} data-desc-max={f.descMax}>
+    <div class="seo__demo" data-seo-demo data-title-max={f.titleMax} data-desc-max={f.descMax} data-reveal style="--reveal-delay: 100ms">
       <form class="card edit" aria-labelledby="seo-form-baslik" data-seo-form>
         <h3 id="seo-form-baslik" class="card__title">{f.heading}</h3>
 
@@ -24,6 +25,13 @@ const clip = (text: string, max: number) => (text.length > max ? text.slice(0, m
           <div class="field__row">
             <label for="seo-title">{f.titleLabel}</label>
             <span class="field__count" id="seo-title-count" data-count="title">{f.titleValue.length}/{f.titleMax}</span>
+          </div>
+          <div class="field__meter" aria-hidden="true">
+            <span
+              data-meter="title"
+              data-tone={toneFor(f.titleValue.length, f.titleMax)}
+              style={`transform: scaleX(${Math.min(1, f.titleValue.length / f.titleMax)})`}
+            ></span>
           </div>
           <input id="seo-title" type="text" value={f.titleValue} aria-describedby="seo-title-count seo-title-warn" data-input="title" />
           <p class="field__warn" id="seo-title-warn" data-warn="title" aria-live="polite"></p>
@@ -33,6 +41,13 @@ const clip = (text: string, max: number) => (text.length > max ? text.slice(0, m
           <div class="field__row">
             <label for="seo-desc">{f.descLabel}</label>
             <span class="field__count" id="seo-desc-count" data-count="desc">{f.descValue.length}/{f.descMax}</span>
+          </div>
+          <div class="field__meter" aria-hidden="true">
+            <span
+              data-meter="desc"
+              data-tone={toneFor(f.descValue.length, f.descMax)}
+              style={`transform: scaleX(${Math.min(1, f.descValue.length / f.descMax)})`}
+            ></span>
           </div>
           <textarea id="seo-desc" rows="4" aria-describedby="seo-desc-count seo-desc-warn" data-input="desc">{f.descValue}</textarea>
           <p class="field__warn" id="seo-desc-warn" data-warn="desc" aria-live="polite"></p>
@@ -47,6 +62,13 @@ const clip = (text: string, max: number) => (text.length > max ? text.slice(0, m
       <div class="card preview" role="group" aria-labelledby="seo-preview-baslik">
         <h3 id="seo-preview-baslik" class="card__title">{s.preview.heading}</h3>
         <div class="serp">
+          <div class="serp__search" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" focusable="false">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <span>{coat.fullName.toLocaleLowerCase('tr')}</span>
+          </div>
           <div class="serp__site">
             <span class="serp__favicon" aria-hidden="true">{store.name.charAt(0)}</span>
             <span>
@@ -80,6 +102,7 @@ const clip = (text: string, max: number) => (text.length > max ? text.slice(0, m
       const count = root.querySelector<HTMLElement>(`[data-count="${key}"]`);
       const warn = root.querySelector<HTMLElement>(`[data-warn="${key}"]`);
       const out = root.querySelector<HTMLElement>(`[data-preview="${key}"]`);
+      const meter = root.querySelector<HTMLElement>(`[data-meter="${key}"]`);
       if (!input || !count || !warn || !out) return;
       const max = limits[key];
 
@@ -87,8 +110,13 @@ const clip = (text: string, max: number) => (text.length > max ? text.slice(0, m
         const v = input.value.replace(/\s+/g, ' ').trim();
         const len = input.value.length;
         const over = len > max;
+        const ratio = Math.min(1, len / max);
         count.textContent = `${len}/${max}`;
         count.classList.toggle('is-over', over);
+        if (meter) {
+          meter.style.transform = `scaleX(${ratio})`;
+          meter.dataset.tone = over ? 'over' : len / max >= 0.85 ? 'warn' : 'ok';
+        }
         const msg = over ? `${len - max} karakter fazla. ${seoSection.form.overLimit}` : '';
         if (warn.textContent !== msg) warn.textContent = msg;
         if (over) input.setAttribute('aria-invalid', 'true');
@@ -96,6 +124,8 @@ const clip = (text: string, max: number) => (text.length > max ? text.slice(0, m
         out.textContent = clip(v, max);
       };
 
+      input.addEventListener('focus', () => out.classList.add('is-focused'));
+      input.addEventListener('blur', () => out.classList.remove('is-focused'));
       input.addEventListener('input', () => {
         update();
         if (!tracked) {
@@ -110,7 +140,7 @@ const clip = (text: string, max: number) => (text.length > max ? text.slice(0, m
 </script>
 
 <style>
-  .seo { background: var(--color-bg); --serp-link: #1f3fbf; }
+  .seo { background: var(--color-bg); border-top: 1px solid var(--color-border); --serp-link: #1f3fbf; }
   .seo__grid { display: grid; gap: var(--space-5); }
   @media (min-width: 75rem) {
     .seo__grid { grid-template-columns: 4fr 8fr; gap: var(--space-6); align-items: center; }
@@ -122,7 +152,8 @@ const clip = (text: string, max: number) => (text.length > max ? text.slice(0, m
   @media (min-width: 75rem) { .seo__demo { grid-template-columns: 1fr 1fr; } }
 
   .card {
-    background: var(--color-card); border-radius: var(--radius-lg); box-shadow: var(--shadow-card);
+    background: var(--color-card); border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-elevated, var(--shadow-card)), var(--surface-highlight, inset 0 1px 0 rgb(255 255 255 / .85));
     padding: var(--space-4); font-size: var(--text-ui); line-height: var(--lh-ui); min-width: 0;
   }
   .card__title {
@@ -136,6 +167,17 @@ const clip = (text: string, max: number) => (text.length > max ? text.slice(0, m
   .field label, .field__label { font-weight: 600; }
   .field__count { color: var(--color-muted); font-variant-numeric: tabular-nums; }
   .field__count.is-over { color: var(--color-brand-strong); font-weight: 700; }
+  .field__meter {
+    height: 3px; border-radius: var(--radius-pill); background: var(--color-surface); overflow: hidden;
+    margin-bottom: .15rem;
+  }
+  .field__meter > span {
+    display: block; height: 100%; width: 100%; transform-origin: left center;
+    background: var(--color-success);
+    transition: transform var(--duration-1) var(--ease-out), background-color var(--duration-1) var(--ease-out);
+  }
+  .field__meter > span[data-tone='warn'] { background: var(--color-brand); }
+  .field__meter > span[data-tone='over'] { background: var(--color-brand-strong); }
   .field input, .field textarea {
     font: inherit; width: 100%; min-height: 2.75rem; padding: .625rem var(--space-3); color: var(--color-text);
     background: var(--color-card); border: 1px solid var(--color-subtle); border-radius: var(--radius-ctl);
@@ -148,6 +190,13 @@ const clip = (text: string, max: number) => (text.length > max ? text.slice(0, m
   .field input.field__url { background: var(--color-surface); border-color: var(--color-border); color: var(--color-muted); }
 
   .serp { border: 1px solid var(--color-border); border-radius: var(--radius); padding: var(--space-3); }
+  .serp__search {
+    display: flex; align-items: center; gap: var(--space-2);
+    padding: .4rem .75rem; margin-bottom: var(--space-3);
+    background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-pill);
+    color: var(--color-muted); font-size: .8125rem; line-height: 1.25rem;
+  }
+  .serp__search svg { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: .75; }
   .serp__site { display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-2); }
   .serp__favicon {
     width: 1.75rem; height: 1.75rem; flex: none; border-radius: 50%; display: grid; place-items: center;
@@ -155,10 +204,19 @@ const clip = (text: string, max: number) => (text.length > max ? text.slice(0, m
   }
   .serp__name { display: block; font-weight: 600; }
   .serp__crumb { display: block; color: var(--color-muted); font-size: .8125rem; line-height: 1.125rem; overflow-wrap: anywhere; }
+  .serp__title, .serp__desc {
+    border-radius: var(--radius-sm); padding: .2rem .45rem; margin-inline: -.45rem;
+    border-left: 2px solid transparent;
+    transition: background-color var(--duration-1) var(--ease-out), border-color var(--duration-1) var(--ease-out);
+  }
   .serp__title {
-    margin: 0 0 var(--space-1); color: var(--serp-link); font-size: 1.25rem; line-height: 1.625rem; font-weight: 400;
+    margin-top: 0; margin-bottom: var(--space-1); color: var(--serp-link); font-size: 1.25rem; line-height: 1.625rem; font-weight: 400;
     overflow-wrap: anywhere;
   }
-  .serp__desc { margin: 0; color: var(--color-muted); overflow-wrap: anywhere; }
+  .serp__desc { margin-top: 0; margin-bottom: 0; color: var(--color-muted); overflow-wrap: anywhere; }
+  .serp__title.is-focused, .serp__desc.is-focused {
+    background: rgb(255 70 12 / .08);
+    border-left-color: var(--color-brand);
+  }
   .preview__note { margin: var(--space-3) 0 0; color: var(--color-subtle); font-size: .8125rem; line-height: 1.125rem; }
 </style>

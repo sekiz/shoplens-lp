@@ -8,15 +8,15 @@ const p = home.plans;
 ---
 <section class="plans section" aria-labelledby="planlar-baslik">
   <div class="container plans__grid">
-    <div class="plans__head">
+    <div class="plans__head" data-reveal>
       <h2 id="planlar-baslik">{p.title}</h2>
       <TextLink cta={p.cta} tone="accent" size="lg" />
       <EditorNote note={p.editorNote} />
     </div>
-    <div class="plans__faq">
+    <div class="plans__faq" data-reveal style="--reveal-delay: 100ms">
       {p.faq.map((f) => (
         <details>
-          <summary><h3>{f.q}</h3><span class="plans__icon" aria-hidden="true"></span></summary>
+          <summary><span class="plans__q">{f.q}</span><span class="plans__icon" aria-hidden="true"></span></summary>
           <div class="plans__answer">
             <p>{f.a}</p>
             <a href={f.link.href}>{f.link.label}<span aria-hidden="true"> →</span></a>
@@ -30,16 +30,35 @@ const p = home.plans;
 <style>
   .plans { background: var(--color-surface); }
   .plans__grid { display: grid; gap: var(--space-5); }
-  @media (min-width: 75rem) { .plans__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); } .plans__head { grid-column: 1 / span 5; } .plans__faq { grid-column: 7 / span 6; } }
+  @media (min-width: 75rem) {
+    .plans__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); }
+    .plans__head { grid-column: 1 / span 5; position: sticky; top: calc(var(--header-height) + var(--space-5)); align-self: start; }
+    .plans__faq { grid-column: 7 / span 6; }
+  }
   .plans__head h2 { margin-bottom: var(--space-4); }
-  .plans__faq { border-top: 1px solid var(--color-text); }
-  details { border-bottom: 1px solid var(--color-border); }
+  .plans__faq { border-top: 1px solid var(--color-border); transition: border-color var(--duration-1) var(--ease-out); }
+  .plans__faq:has(> details:first-child[open]) { border-top-color: transparent; }
+  details {
+    border-bottom: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding-inline: var(--space-3);
+    margin-inline: calc(-1 * var(--space-3));
+    transition: background-color var(--duration-1) var(--ease-out), box-shadow var(--duration-1) var(--ease-out), border-color var(--duration-1) var(--ease-out);
+  }
+  details:not([open]):hover { background: rgb(255 255 255 / .45); }
+  details[open] {
+    background: var(--color-card);
+    border-bottom-color: transparent;
+    box-shadow: var(--shadow-card);
+  }
   summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-4) 0; min-height: 2.75rem; }
   summary::-webkit-details-marker { display: none; }
-  summary h3 { margin: 0; font-size: var(--text-lead); line-height: var(--lh-lead); letter-spacing: -.01em; }
-  .plans__icon { flex: none; width: 1.25rem; height: 1.25rem; position: relative; }
+  .plans__q { font-size: var(--text-lead); line-height: var(--lh-lead); font-weight: 700; letter-spacing: -.01em; }
+  .plans__icon { flex: none; width: 1.25rem; height: 1.25rem; position: relative; transition: color var(--duration-1) var(--ease-out); }
   .plans__icon::before, .plans__icon::after { content: ''; position: absolute; left: 0; right: 0; top: calc(50% - 1px); height: 2px; background: currentColor; transition: transform var(--duration-2) var(--ease-out); }
   .plans__icon::after { transform: rotate(90deg); }
+  summary:hover .plans__icon,
+  details[open] .plans__icon { color: var(--color-brand); }
   details[open] .plans__icon::after { transform: rotate(0); }
   .plans__answer { padding-bottom: var(--space-4); max-width: 40rem; }
   .plans__answer p { color: var(--color-muted); margin-bottom: var(--space-2); }
