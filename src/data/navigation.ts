@@ -22,8 +22,10 @@ const entegrasyonlar: NavGroup = {
     { label: 'Entegrasyon dizini', href: '/tr/entegrasyonlar/' },
     { label: 'Pazaryerleri', href: '/tr/entegrasyonlar/pazaryeri/' },
     { label: 'Kargo', href: '/tr/entegrasyonlar/kargo/' },
-    { label: 'E-fatura', href: '/tr/entegrasyonlar/e-fatura/' },
+    { label: 'E-fatura ve muhasebe', href: '/tr/entegrasyonlar/e-fatura/' },
     { label: 'Ödeme', href: '/tr/entegrasyonlar/odeme/' },
+    { label: 'ERP', href: '/tr/entegrasyonlar/erp/' },
+    { label: 'Yapay zekâ', href: '/tr/entegrasyonlar/yapay-zeka/' },
   ],
 };
 

@@ -1,45 +1,216 @@
 ---
 /**
- * Sağlayıcı detayı. Şablon sırası (brief §6): gerekli hesap → desteklenen işlemler →
- * veri aktarım yönü ve sıklığı → kurulum → paket ve varsa ek ücret → destek.
- * Kapsam verisi ürün ve entegrasyon ekibinden gelene kadar sayfa noindex kalır.
+ * Sağlayıcı detayı (yayındaki bağlantılar için). Şablon sırası (brief §6):
+ * gerekli hesap → desteklenen işlemler → kurulum → ücret notu → destek.
+ * Metin kategoriye göre üretilir; sağlayıcıya özel doğrulanmış işlemler `operations` alanından gelir.
  */
 import type { GetStaticPaths } from 'astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import PageHero from '@/components/PageHero.astro';
 import Button from '@/components/Button.astro';
-import { integrationCategories, providers, type Provider } from '@/data/pages/integrations';
+import CtaBand from '@/components/CtaBand.astro';
+import ProviderLogo from '@/components/integrations/ProviderLogo.astro';
+import ProviderCard from '@/components/integrations/ProviderCard.astro';
+import { categoryOf, categoryPath, connectSteps, liveProviders, providerBlurb, providerPath, providers, type Provider } from '@/data/pages/integrations';
 import { primaryCta } from '@/lib/cta';
 
 export const getStaticPaths = (() =>
-  providers.map((provider) => ({
+  liveProviders.map((provider) => ({
     params: { kategori: provider.category, saglayici: provider.slug },
     props: { provider },
   }))) satisfies GetStaticPaths;
 
-const { provider } = Astro.props as { provider: Provider };
-const category = integrationCategories.find((c) => c.slug === provider.category)!;
+const { provider: x } = Astro.props as { provider: Provider };
+const cat = categoryOf(x);
 const cta = primaryCta();
-const pending = ['Gerekli hesap', 'Veri aktarım yönü ve sıklığı', 'Kurulum', 'Paket ve ek ücret', 'Destek'];
+const path = providerPath(x);
+const bare = x.name.replace(/ \(.*\)$/, '');
+
+const copy: Record<Provider['category'], { about: string; need: string[]; notes: string[] }> = {
+  pazaryeri: {
+    about: `ShopiLens’te ${x.name} bağlantısı, ${bare} satıcı hesabını ShopiLens paneline bağlar. Siparişin hangi kanaldan geldiğini sipariş ekranında görürsün; fatura ve gönderi adımlarını aynı kayıtta takip edersin.`,
+    need: [`Etkin bir ${bare} satıcı hesabı`, `${bare} satıcı panelinden alacağın entegrasyon kimlik bilgileri`, 'ShopiLens panelinde Entegrasyonlar bölümüne erişim'],
+    notes: ['Bağlantıda kullanılabilen işlemler sağlayıcıya göre değişir; bu sayfada yalnız doğrulanmış işlemler listelenir.', `${bare} komisyonları ve satış koşulları ${bare} ile aranızdaki sözleşmeye bağlıdır.`],
+  },
+  odeme: {
+    about: x.kind === 'Ödeme hizmeti'
+      ? `ShopiLens’te ${x.name} bağlantısı, ${bare} üye işyeri hesabını mağazanın ödeme adımına bağlar. Müşterin ödemesini mağazanda tamamlar; ödeme koşulların ${bare} ile yaptığın anlaşmaya göre işler.`
+      : `ShopiLens’te ${x.name} bağlantısı, ${bare} sanal POS’unu mağazanın ödeme adımına bağlar. Müşterin ödemesini mağazanda tamamlar; ödeme koşulların bankayla yaptığın sanal POS anlaşmasına göre işler.`,
+    need: x.kind === 'Ödeme hizmeti'
+      ? [`Onaylanmış bir ${bare} üye işyeri hesabı`, `${bare} panelinden alacağın entegrasyon kimlik bilgileri`, 'ShopiLens panelinde Entegrasyonlar bölümüne erişim']
+      : [`${bare} ile yapılmış sanal POS sözleşmesi`, 'Bankanın verdiği üye işyeri ve sanal POS kimlik bilgileri', 'ShopiLens panelinde Entegrasyonlar bölümüne erişim'],
+    notes: ['Komisyon oranı, taksit seçenekleri ve ödemenin hesabına geçme süresi sağlayıcınla yaptığın anlaşmaya bağlıdır; ShopiLens paket fiyatına dahil değildir.', 'Etkinleştirmeden önce bağlantıyı test adımında dene.'],
+  },
+  'e-fatura': {
+    about: `ShopiLens’te ${x.name} bağlantısı, ${bare} hesabını ShopiLens’e bağlar. Fatura adımını siparişin kaydında takip edersin; sipariş bilgisini iki sisteme ayrı ayrı yazmazsın.`,
+    need: [`Etkin bir ${bare} hesabı`, `${bare} hesabından alacağın entegrasyon kimlik bilgileri`, 'ShopiLens panelinde Entegrasyonlar bölümüne erişim'],
+    notes: ['Hangi belgeyi, hangi koşulda düzenlemen gerektiğini mali müşavirinle netleştir.', 'Bağlantıda kullanılabilen işlemler sağlayıcıya göre değişir.', `${bare} kullanım ücretleri ${bare} hesabına aittir.`],
+  },
+  kargo: {
+    about: `ShopiLens’te ${x.name} bağlantısı, kargo hesabını ShopiLens’e bağlar. Gönderi adımını siparişin kaydında takip edersin.`,
+    need: [`${bare} ile yapılmış kargo anlaşması`, 'Kargo şirketinin verdiği entegrasyon kimlik bilgileri', 'ShopiLens panelinde Entegrasyonlar bölümüne erişim'],
+    notes: ['Gönderi ücretleri kargo şirketiyle yaptığın anlaşmaya bağlıdır.'],
+  },
+  erp: {
+    about: `ShopiLens’te ${x.name} bağlantısı, ${bare} hesabını ShopiLens’e bağlar.`,
+    need: [`Etkin bir ${bare} lisansı`, 'Entegrasyon kimlik bilgileri', 'ShopiLens panelinde Entegrasyonlar bölümüne erişim'],
+    notes: ['Bağlantıda kullanılabilen işlemler sağlayıcıya göre değişir.'],
+  },
+  'yapay-zeka': {
+    about: `ShopiLens’te ${x.name} bağlantısı, kendi ${bare} hesabını ShopiLens’e bağlar. Ürün görsellerin için yapay zekâ ile görsel üretirsin.`,
+    need: [`Etkin bir ${bare} hesabı`, 'Hesabından alacağın API anahtarı', 'ShopiLens panelinde Entegrasyonlar bölümüne erişim'],
+    notes: ['Görsel üretiminin kullanım ücreti sağlayıcındaki hesabına yansır; ShopiLens paket fiyatına dahil değildir.', 'Üretilen görseli yayına almadan önce ürünle uyumunu kontrol et.'],
+  },
+};
+const c = copy[x.category];
+const others = providers.filter((o) => o.category === x.category && o.slug !== x.slug && o.status === 'live').slice(0, 4);
+
+const title = `${x.name} entegrasyonu | ShopiLens`;
+const description = `${providerBlurb(x)} Gerekenleri ve kurulum adımlarını incele, kendi mağazanla görmek için demo talep et.`;
+const faq = [
+  { q: `ShopiLens’te ${x.name} entegrasyonu var mı?`, a: `Evet. ${x.name}, ShopiLens entegrasyon dizininde ${cat.label.toLocaleLowerCase('tr')} kategorisinde yer alır. ${providerBlurb(x)}` },
+  { q: `${x.name} bağlantısını ShopiLens’te nasıl kurarım?`, a: 'ShopiLens panelinde sağlayıcını seçer, sağlayıcındaki hesabının kimlik bilgilerini girer, bağlantıyı test eder ve etkinleştirip ilk senkronu başlatırsın.' },
+  { q: `${x.name} bağlantısı için ne gerekiyor?`, a: `${c.need[0]} ve ${c.need[1].charAt(0).toLocaleLowerCase('tr')}${c.need[1].slice(1)} gerekir.` },
+];
+const crumbs = [
+  { name: 'Ana sayfa', path: '/tr/' },
+  { name: 'Entegrasyonlar', path: '/tr/entegrasyonlar/' },
+  { name: cat.label, path: categoryPath(cat.slug) },
+  { name: x.name, path },
+];
 ---
-<BaseLayout seo={{ title: `${provider.name} entegrasyonu | ShopiLens`, description: '' }} noindex>
-  <PageHero eyebrow={category.label} title={`${provider.name} bağlantısı`} intro="Desteklenen işlemleri ve aktarım yönünü bu sayfada bulacaksın.">
-    <Button href={cta.href}>{cta.label}</Button>
-    <Button href="/tr/entegrasyonlar/" variant="secondary">Tüm entegrasyonlar</Button>
-  </PageHero>
-  <section class="section provider">
+<BaseLayout seo={{ title, description }} crumbs={crumbs} faq={faq}>
+  <section class="phero" aria-labelledby="sayfa-baslik">
     <div class="container">
-      <h2>Desteklenen işlemler</h2>
-      {provider.operations.length
-        ? <ul>{provider.operations.map((o) => <li>{o}</li>)}</ul>
-        : <p class="todo">[Desteklenen işlemler: ürün ve entegrasyon ekibinden]</p>}
-      {import.meta.env.DEV && pending.map((h) => <><h2>{h}</h2><p class="todo">[{h}: ürün ve entegrasyon ekibinden]</p></>)}
+      <nav class="breadcrumb" aria-label="Sayfa yolu">
+        <a href="/tr/">Ana sayfa</a><span aria-hidden="true">/</span><a href="/tr/entegrasyonlar/">Entegrasyonlar</a><span aria-hidden="true">/</span><a href={categoryPath(cat.slug)}>{cat.label}</a>
+      </nav>
+      <div class="phero__grid">
+        <ProviderLogo provider={x} size="lg" eager />
+        <div>
+          <p class="kicker">{x.kind}</p>
+          <h1 id="sayfa-baslik">{x.name} entegrasyonu</h1>
+          <p class="phero__intro">{providerBlurb(x)}</p>
+          <div class="actions">
+            <Button href={cta.href} size="lg" arrow>{cta.label}</Button>
+            <Button href="/tr/entegrasyonlar/" variant="secondary">Tüm entegrasyonlar</Button>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
+
+  <section class="psec" aria-labelledby="ne-yapar">
+    <div class="container split">
+      <h2 id="ne-yapar">{x.name} bağlantısı ne işe yarar?</h2>
+      <div>
+        <p class="lead">{c.about}</p>
+        {x.operations.length > 0 && (
+          <>
+            <h3>Desteklenen işlemler</h3>
+            <ul class="ticks">{x.operations.map((o) => <li>{o}</li>)}</ul>
+          </>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="psec" aria-labelledby="gerekenler">
+    <div class="container split">
+      <h2 id="gerekenler">Bağlamadan önce hazırla</h2>
+      <ul class="ticks">{c.need.map((n) => <li>{n}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="psteps" aria-labelledby="kurulum">
+    <div class="container">
+      <h2 id="kurulum">{x.name} bağlantısı nasıl kurulur?</h2>
+      <ol>
+        {connectSteps.map((s, i) => (
+          <li><span aria-hidden="true">{i + 1}</span><h3>{s.title}</h3><p>{s.body}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="psec" aria-labelledby="notlar">
+    <div class="container split">
+      <h2 id="notlar">Bilmen gerekenler</h2>
+      <ul class="dashes">{c.notes.map((n) => <li>{n}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="psec" aria-labelledby="sss-baslik">
+    <div class="container split">
+      <h2 id="sss-baslik">Sık sorulan sorular</h2>
+      <div class="pfaq">
+        {faq.map((f) => (
+          <details>
+            <summary><h3>{f.q}</h3><span class="pfaq__icon" aria-hidden="true"></span></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {others.length > 0 && (
+    <section class="pothers" aria-labelledby="diger">
+      <div class="container">
+        <div class="pothers__head">
+          <h2 id="diger">Diğer {cat.label.toLocaleLowerCase('tr')} bağlantıları</h2>
+          <a href={categoryPath(cat.slug)}>Tümünü gör<span aria-hidden="true"> →</span></a>
+        </div>
+        <ul>{others.map((o) => <li><ProviderCard provider={o} /></li>)}</ul>
+      </div>
+    </section>
+  )}
+
+  <CtaBand title={`${bare} bağlantını kendi mağazanla görelim.`} />
 </BaseLayout>
 
 <style>
-  .provider { padding-top: 0; }
-  .provider h2 { font-size: var(--text-h3); line-height: var(--lh-h3); margin-top: var(--space-4); }
-  .todo { color: var(--color-muted); }
+  .breadcrumb { display: flex; flex-wrap: wrap; gap: var(--space-2); font-size: var(--text-sm); color: var(--color-muted); margin-bottom: var(--space-5); }
+  .breadcrumb a { text-decoration: none; } .breadcrumb a:hover { text-decoration: underline; }
+  .kicker { color: var(--color-brand-strong); font-weight: 700; font-size: var(--text-lead); margin-bottom: var(--space-2); }
+  h2 { font-weight: 800; letter-spacing: -.03em; margin: 0; }
+  h3 { font-size: var(--text-h3); line-height: var(--lh-h3); margin: var(--space-4) 0 var(--space-2); }
+
+  .phero { padding-block: var(--space-5) var(--space-6); border-bottom: 1px solid var(--color-border); }
+  .phero__grid { display: grid; gap: var(--space-4); align-items: start; }
+  @media (min-width: 48rem) { .phero__grid { grid-template-columns: auto 1fr; gap: var(--space-5); align-items: center; } }
+  h1 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem); line-height: 1.1; font-weight: 800; letter-spacing: -.035em; margin-bottom: var(--space-3); }
+  .phero__intro { font-size: var(--text-lead); line-height: var(--lh-lead); max-width: 38rem; margin: 0; }
+
+  .psec { padding-block: var(--space-6); border-bottom: 1px solid var(--color-border); }
+  .split { display: grid; gap: var(--space-4); }
+  @media (min-width: 64rem) { .split { grid-template-columns: 5fr 7fr; gap: var(--space-6); } }
+  .lead { font-size: var(--text-lead); line-height: var(--lh-lead); max-width: 44rem; margin: 0; color: var(--color-text); }
+  .ticks, .dashes { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; font-size: var(--text-body); }
+  .ticks li, .dashes li { position: relative; padding-left: 2rem; }
+  .ticks li::before { content: ''; position: absolute; left: .1rem; top: .35em; width: 1.1rem; height: .6rem; border-left: 3px solid var(--color-brand); border-bottom: 3px solid var(--color-brand); transform: rotate(-45deg); }
+  .dashes li::before { content: ''; position: absolute; left: .2rem; top: .75em; width: 1rem; height: 3px; background: var(--color-subtle); border-radius: 2px; }
+
+  .psteps { background: var(--color-night); color: #fff; padding-block: var(--space-6); }
+  .psteps h2 { margin-bottom: var(--space-5); }
+  .psteps ol { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--grid-gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+  .psteps li { border-top: 3px solid rgb(255 255 255 / .22); padding-top: var(--space-4); }
+  .psteps li > span { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: #fff; color: var(--color-night); font-weight: 800; }
+  .psteps h3 { margin: var(--space-3) 0 var(--space-2); }
+  .psteps p { margin: 0; color: #d6d9e6; }
+
+  .pfaq { border-top: 1px solid var(--color-text); }
+  details { border-bottom: 1px solid var(--color-border); }
+  summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-4) 0; }
+  summary::-webkit-details-marker { display: none; }
+  summary h3 { margin: 0; font-size: var(--text-lead); line-height: var(--lh-lead); }
+  .pfaq__icon { flex: none; width: 1.25rem; height: 1.25rem; position: relative; }
+  .pfaq__icon::before, .pfaq__icon::after { content: ''; position: absolute; left: 0; right: 0; top: calc(50% - 1px); height: 2px; background: currentColor; transition: transform var(--duration-2) var(--ease-out); }
+  .pfaq__icon::after { transform: rotate(90deg); }
+  details[open] .pfaq__icon::after { transform: rotate(0); }
+  details p { color: var(--color-muted); padding-bottom: var(--space-4); margin: 0; max-width: 42rem; }
+
+  .pothers { background: var(--color-surface); padding-block: var(--space-6); }
+  .pothers__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-3); margin-bottom: var(--space-4); }
+  .pothers__head a { font-weight: 700; color: var(--color-brand-strong); text-underline-offset: .25em; }
+  .pothers ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 14.5rem), 1fr)); }
 </style>

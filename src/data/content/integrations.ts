@@ -440,4 +440,109 @@ export const pages: PageContent[] = [
     editorNote:
       'SEO başlığında "sanal POS" kapsam doğrulanana kadar kullanılmadı; terim yalnız SSS’te genel tanım olarak geçiyor.',
   },
+  {
+    path: '/tr/entegrasyonlar/yapay-zeka/',
+    eyebrow: 'Entegrasyonlar',
+    navLabel: 'Yapay zekâ',
+    parent: { label: 'Entegrasyonlar', href: '/tr/entegrasyonlar/' },
+    seo: {
+      title: 'Yapay zekâ ile ürün görseli üretimi entegrasyonları | ShopiLens',
+      description:
+        'ShopiLens’e yapay zekâ görsel üretim hizmetini bağla: Google Gemini, OpenAI ve Wiro bağlantılarını, kurulum adımlarını ve bilmen gerekenleri incele.',
+    },
+    h1: 'Ürün görsellerin için yapay zekâyı bağla.',
+    intro:
+      'ShopiLens’te yapay zekâ bağlantıları, kendi görsel üretim hesabını panele bağlamanı sağlar. Ürün görsellerin için görsel üretir, yayına almadan önce kendin kontrol edersin.',
+    sections: [
+      {
+        type: 'split',
+        title: 'Yapay zekâ bağlantısı ne işe yarar?',
+        body: 'Yapay zekâ bağlantısı, görsel üretim hizmetindeki hesabını ShopiLens’e bağlar. Görseli ürün kataloğunla aynı yerde üretirsin; hangi hizmeti kullanacağını sen seçersin.',
+        bullets: [
+          'Bağlantı kendi sağlayıcı hesabınla kurulur.',
+          'Üretilen görseli yayına almadan önce ürünle uyumunu sen kontrol edersin.',
+          'Kullanım ücreti sağlayıcındaki hesabına yansır.',
+        ],
+      },
+      {
+        type: 'steps',
+        title: 'Yapay zekâ bağlantısı nasıl kurulur?',
+        items: [
+          { title: 'Sağlayıcını seç', body: 'Panelde Entegrasyonlar bölümünden yeni bağlantı başlat ve görsel üretim hizmetini seç.' },
+          { title: 'Kimlik bilgilerini gir', body: 'Sağlayıcındaki hesabından aldığın API anahtarını gir.' },
+          { title: 'Bağlantıyı test et', body: 'Etkinleştirmeden önce bağlantının çalıştığını test et.' },
+          { title: 'Etkinleştir', body: 'Bağlantıyı etkinleştir ve kullanmaya başla.' },
+        ],
+      },
+      {
+        type: 'scope',
+        title: 'Kapsam ve sınırlar',
+        includedTitle: 'Kapsamda',
+        included: ['Görsel üretim hizmetini panele bağlama', 'Ürün görsellerin için yapay zekâ ile görsel üretme', 'Bağlantı durumunu Entegrasyonlar ekranından izleme'],
+        limitsTitle: 'Bilmen gerekenler',
+        limits: [
+          'Üretim ücretleri ShopiLens paket fiyatına dahil değildir; sağlayıcındaki hesabına yansır.',
+          'Üretilen görselin ürünü doğru yansıttığını yayından önce kontrol etmek senin sorumluluğundadır.',
+          'Görsellerin kullanım koşulları için sağlayıcının hizmet şartlarına bak.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'ShopiLens’te yapay zekâ ile ürün görseli üretebilir miyim?', a: 'Evet. ShopiLens’e Google Gemini, OpenAI veya Wiro görsel üretim hesabını bağlayıp ürün görsellerin için yapay zekâ ile görsel üretebilirsin.' },
+      { q: 'Yapay zekâ görsel üretimi ShopiLens paketine dahil mi?', a: 'Bağlantıyı ShopiLens panelinden kurarsın; üretimin kullanım ücreti sağlayıcındaki kendi hesabına yansır.' },
+      { q: 'Üretilen görseller doğrudan yayına mı girer?', a: 'Hayır. Üretilen görseli ürünle uyumu açısından kontrol edip yayına almak sana kalır.' },
+    ],
+    closingTitle: 'Görsel üretimini kendi kataloğunla deneyelim.',
+    related: [
+      { label: 'Ürün ve katalog', href: '/tr/platform/urun-katalog/' },
+      { label: 'Entegrasyon dizini', href: '/tr/entegrasyonlar/' },
+      { label: 'Özel tema ve MCP', href: '/tr/temalar/ozel-tema/' },
+    ],
+    status: 'ready',
+    openItems: ['Görsel üretiminin panelde hangi ekrandan kullanıldığı ve üretilen görselin kataloğa nasıl eklendiği — ürün ekibi', 'Desteklenen görsel türleri ve sınırlar — ürün ekibi'],
+  },
+  {
+    path: '/tr/entegrasyonlar/erp/',
+    eyebrow: 'Entegrasyonlar',
+    navLabel: 'ERP',
+    parent: { label: 'Entegrasyonlar', href: '/tr/entegrasyonlar/' },
+    seo: {
+      title: 'ERP ve muhasebe yazılımı entegrasyonları | ShopiLens',
+      description:
+        'ShopiLens ERP entegrasyonları hazırlanıyor: DİA, Logo, Mikro ve Netsis. Yayındaki muhasebe bağlantılarını incele, kullandığın yazılımı demo görüşmesinde söyle.',
+    },
+    h1: 'ERP yazılımını mağazanla birlikte kullan.',
+    intro:
+      'ShopiLens’in ERP bağlantıları hazırlanıyor. Bugün ön muhasebe için Paraşüt bağlantısını kullanabilir, kullandığın ERP yazılımını demo görüşmesinde bize söyleyebilirsin.',
+    sections: [
+      {
+        type: 'split',
+        title: 'ERP bağlantısı ne işe yarar?',
+        body: 'ERP bağlantısı, mağazandaki satış kayıtları ile muhasebe ve stok tarafında kullandığın yazılımı aynı veriye bağlar. Hangi bilginin hangi yönde taşındığı sağlayıcıya göre değişir; kapsam her bağlantının kendi sayfasında yazar.',
+        link: { label: 'E-fatura ve muhasebe bağlantılarını incele', href: '/tr/entegrasyonlar/e-fatura/' },
+      },
+      {
+        type: 'cards',
+        title: 'Bağlantı yayına girene kadar ne yapabilirsin?',
+        items: [
+          { title: 'Sipariş kayıtlarını dışa aktar', body: 'Satış ve finans özetlerini incele, sipariş kayıtlarını dışa aktarıp kendi yazılımında kullan.', link: { label: 'Satış raporlarını incele', href: '/tr/platform/raporlar/' } },
+          { title: 'Ön muhasebeni bağla', body: 'Paraşüt hesabını ShopiLens’e bağlayabilirsin.', link: { label: 'Paraşüt bağlantısını incele', href: '/tr/entegrasyonlar/e-fatura/parasut/' } },
+          { title: 'İhtiyacını söyle', body: 'Kullandığın ERP yazılımını ve hangi verinin taşınmasını istediğini demo görüşmesinde anlat.', link: { label: 'Demo talep et', href: '/tr/demo/' } },
+        ],
+      },
+    ],
+    faq: [
+      { q: 'ShopiLens’in Logo veya DİA entegrasyonu var mı?', a: 'ShopiLens’in DİA, Logo, Mikro ve Netsis bağlantıları hazırlanıyor ve entegrasyon dizininde “Yakında” etiketiyle görünüyor. Yayındaki muhasebe bağlantısı Paraşüt’tür.' },
+      { q: 'ERP bağlantısı gelene kadar verimi nasıl aktarırım?', a: 'ShopiLens’te sipariş kayıtlarını dışa aktarabilir ve kullandığın yazılımda çalışmaya devam edebilirsin.' },
+      { q: 'Kullandığım ERP listede yoksa ne yapmalıyım?', a: 'Demo görüşmesinde kullandığın yazılımı söyle; ShopiLens’e yeni bağlantılar ekleniyor.' },
+    ],
+    closingTitle: 'ERP ihtiyacını birlikte konuşalım.',
+    related: [
+      { label: 'E-fatura ve muhasebe', href: '/tr/entegrasyonlar/e-fatura/' },
+      { label: 'Satış raporları', href: '/tr/platform/raporlar/' },
+      { label: 'Entegrasyon dizini', href: '/tr/entegrasyonlar/' },
+    ],
+    status: 'ready',
+    openItems: ['ERP bağlantılarının (DİA, Logo, Mikro, Netsis) yayın sırası ve kapsamı — ürün ekibi', 'Dışa aktarılan sipariş dosyasının biçimi — ürün ekibi'],
+  },
 ];

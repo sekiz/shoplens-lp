@@ -15,6 +15,8 @@ import OrdersSection from '@/components/home/OrdersSection.astro';
 import ChannelsSection from '@/components/home/ChannelsSection.astro';
 import type { PageContent } from '@/data/content/schema';
 import { isExternal, primaryCta } from '@/lib/cta';
+import ProviderCard from '@/components/integrations/ProviderCard.astro';
+import { integrationCategories, integrationsDirectory, providers } from '@/data/pages/integrations';
 
 interface Props { page: PageContent }
 const { page } = Astro.props;
@@ -25,6 +27,12 @@ const crumbs = [
   { name: page.navLabel, path: page.path },
 ];
 const noindex = page.status !== 'ready';
+// Entegrasyon kategori sayfalarında o kategorinin sağlayıcıları girişin hemen altında listelenir.
+const category = integrationCategories.find((c) => page.path === `/tr/entegrasyonlar/${c.slug}/`);
+const categoryProviders = category
+  ? [...providers.filter((x) => x.category === category.slug && x.status === 'live'), ...providers.filter((x) => x.category === category.slug && x.status === 'soon')]
+  : [];
+const liveCount = categoryProviders.filter((x) => x.status === 'live').length;
 const ext = (href: string) => (isExternal(href) ? { rel: 'noopener', target: '_blank' } : {});
 ---
 <BaseLayout seo={page.seo} crumbs={crumbs} faq={page.faq} noindex={noindex} software={page.path.startsWith('/tr/platform/')}>
@@ -48,6 +56,18 @@ const ext = (href: string) => (isExternal(href) ? { rel: 'noopener', target: '_b
       )}
     </div>
   </section>
+
+  {category && categoryProviders.length > 0 && (
+    <section class="csec csec--providers" aria-labelledby="saglayicilar-baslik">
+      <div class="container">
+        <div class="csec__head">
+          <h2 id="saglayicilar-baslik">{category.label} bağlantıları</h2>
+          <p>{liveCount > 0 ? `${liveCount} bağlantı ${integrationsDirectory.liveLabel.toLocaleLowerCase('tr')}.` : 'Bu kategorideki bağlantılar hazırlanıyor.'} Kapsamı görmek için sağlayıcını seç.</p>
+        </div>
+        <ul class="providers">{categoryProviders.map((x) => <li><ProviderCard provider={x} /></li>)}</ul>
+      </div>
+    </section>
+  )}
 
   {page.sections.map((s, i) => {
     const id = `bolum-${i + 1}`;
@@ -253,6 +273,7 @@ const ext = (href: string) => (isExternal(href) ? { rel: 'noopener', target: '_b
   details[open] .faq__icon::after { transform: rotate(0); }
   details p { color: var(--color-muted); padding-bottom: var(--space-4); margin: 0; max-width: 42rem; }
 
+  .providers { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 14.5rem), 1fr)); }
   .csec--related { padding-block: var(--space-5); }
   .related-title { font-size: var(--text-h3); line-height: var(--lh-h3); }
   .related { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }

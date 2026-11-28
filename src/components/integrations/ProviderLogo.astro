@@ -1,0 +1,38 @@
+---
+/**
+ * Sağlayıcı logosu. src/assets/logos/providers/{logo ?? slug}.svg varsa onu,
+ * yoksa markanın baş harflerinden oluşan nötr bir kutu gösterir.
+ * Logo dekoratiftir (alt=""); marka adı her zaman yanında metin olarak yazılır.
+ */
+import type { Provider } from '@/data/pages/integrations';
+
+interface Props { provider: Pick<Provider, 'slug' | 'name' | 'logo'>; size?: 'sm' | 'md' | 'lg'; eager?: boolean }
+const { provider, size = 'md', eager = false } = Astro.props;
+
+const files = import.meta.glob<string>('@/assets/logos/providers/*.svg', { query: '?url', import: 'default', eager: true });
+const byName = Object.fromEntries(Object.entries(files).map(([path, url]) => [path.split('/').pop()!.replace('.svg', ''), url]));
+const src = byName[provider.logo ?? provider.slug];
+const initials = provider.name
+  .replace(/\(.*?\)/g, '')
+  .split(/[\s-]+/)
+  .filter(Boolean)
+  .slice(0, 2)
+  .map((w) => w[0].toLocaleUpperCase('tr'))
+  .join('');
+---
+<span class:list={['plogo', `plogo--${size}`, { 'plogo--mono': !src }]} aria-hidden="true">
+  {src ? <img src={src} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" /> : <span>{initials}</span>}
+</span>
+
+<style>
+  .plogo { display: grid; place-items: center; flex: none; background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-ctl); overflow: hidden; }
+  .plogo--sm { width: 3rem; height: 2rem; padding: .3rem; }
+  .plogo--md { width: 100%; height: 4.5rem; padding: .9rem 1.1rem; }
+  .plogo--lg { width: 11rem; height: 6.5rem; padding: 1.25rem 1.5rem; border-radius: var(--radius); }
+  .plogo img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+  .plogo--sm img, .plogo--md img, .plogo--lg img { width: 100%; height: 100%; }
+  .plogo--mono { background: var(--color-surface); }
+  .plogo--mono span { font-weight: 800; letter-spacing: -.02em; color: var(--color-muted); font-size: 1.25rem; }
+  .plogo--sm.plogo--mono span { font-size: .75rem; }
+  .plogo--lg.plogo--mono span { font-size: 2rem; }
+</style>
