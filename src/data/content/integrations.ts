@@ -332,10 +332,6 @@ export const pages: PageContent[] = [
         q: 'Bir siparişin fatura adımını ShopiLens’te takip edebilir miyim?',
         a: 'Evet. Siparişi açıp ürünlerini, stok durumunu ve fatura ile gönderi adımlarını takip edersin.',
       },
-      {
-        q: 'Pazaryeri siparişlerim için de fatura bağlantısı kullanabilir miyim?',
-        a: 'Kanalda kullanabileceğin işlemler bağlantıya göre değişir. Pazaryeri ve fatura bağlantı sayfalarına birlikte bak, emin değilsen demo görüşmesinde sor.',
-      },
     ],
     closingTitle: 'Fatura akışını kendi siparişlerinle konuşalım.',
     related: [
