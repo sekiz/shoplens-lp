@@ -193,7 +193,7 @@ export const pages: PageContent[] = [
             'Kaybolmaması gereken adresleri birlikte belirleriz. Arama sırası garantisi verilmez.',
           ],
         ],
-        note: 'Tablo yalnız doğrulanmış kapsamı gösterir. "Görüşmede değerlendirilir" yazan satırlar bir taahhüt değildir.',
+        note: 'Tablo yalnız doğrulanmış kapsamı gösterir. Görüşmede değerlendirilir yazan satırlar bir taahhüt değildir.',
       },
       {
         type: 'steps',
