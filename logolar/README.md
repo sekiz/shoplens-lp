@@ -152,12 +152,43 @@ ikas’ın entegrasyon sayfalarındaki görseller (entegrasyonlar, sanal POS, ka
 | `ikas/zapier.png` | Zapier | ikas.com › 2023/10/zapier.webp | — |  |
 | `ikas/zirve-mikrogrup.webp` | Zirve Mikrogrup | ikas.com › 2023/10/zirve-mikrogrup.webp | — |  |
 
+## Şirketlerin kendi sitelerinden alınan logolar (`logolar/resmi-siteler/`)
+
+Her şirketin kendi sitesinin üst bölümündeki logo dosyası, olduğu gibi. Renklere ve biçime dokunulmadı. Dosya adı ShopiLens dizinindeki kısa adla aynıdır.
+
+| Dosya | Alındığı site | Not |
+|---|---|---|
+| `resmi-siteler/ahlpay.svg` | ahlpay.com.tr |  |
+| `resmi-siteler/akbank.svg` | akbank.com |  |
+| `resmi-siteler/albaraka-turk.svg` | albaraka.com.tr |  |
+| `resmi-siteler/alternatif-bank.svg` | alternatifbank.com.tr |  |
+| `resmi-siteler/anadolubank.svg` | anadolubank.com.tr |  |
+| `resmi-siteler/cardplus.png` | cardplus.net | Merchant Services alt yazısıyla |
+| `resmi-siteler/ciceksepeti.png` | ciceksepeti.com |  |
+| `resmi-siteler/garanti-bbva.svg` | garantibbva.com.tr |  |
+| `resmi-siteler/google-gemini.svg` | gemini.google | Yazı kısmı açık renk; açık zeminde yalnız yıldız görünür |
+| `resmi-siteler/halkbank.svg` | halkbank.com.tr |  |
+| `resmi-siteler/is-bankasi.png` | isbank.com.tr | Beyaz sürüm; yalnız koyu zeminde görünür |
+| `resmi-siteler/kuveyt-turk.svg` | kuveytturk.com.tr |  |
+| `resmi-siteler/lidio.svg` | lidio.com | Sayfadaki gömülü SVG’den alındı |
+| `resmi-siteler/param.svg` | param.com.tr |  |
+| `resmi-siteler/payten.png` | payten.com | Açık renkli sürüm; koyu zemin için |
+| `resmi-siteler/qnb-finansbank.png` | qnb.com.tr | Güncel marka adı QNB |
+| `resmi-siteler/qnbpay.webp` | qnbpay.com.tr |  |
+| `resmi-siteler/sekerbank.svg` | sekerbank.com.tr | 73. yıl amblemiyle birlikte |
+| `resmi-siteler/teb.png` | teb.com.tr | Küçük boy (sitenin alt bölümündeki logo) |
+| `resmi-siteler/tosla.svg` | tosla.com |  |
+| `resmi-siteler/turkiye-finans.png` | turkiyefinans.com.tr | Slogan görseliyle birlikte |
+| `resmi-siteler/yapi-kredi.svg` | yapikredi.com.tr |  |
+| `resmi-siteler/ziraat-bankasi.gif` | ziraatbank.com.tr | Hareketli GIF (2 MB); durağan sürüm gerekir |
+| `resmi-siteler/ziraatpay.svg` | ziraatpay.com.tr |  |
+
 ## ShopiLens dizininde olup logosu henüz toplanamayanlar
 
-Shopiverse ve ikas sayfalarında bulunmuyorlar.
+Siteleri robot korumasıyla kapalı, boş dönüyor ya da logoları sayfa içinde dosya olarak bulunmuyor.
 
-- **Pazaryeri:** n11, Çiçeksepeti, Pazarama
-- **Banka sanal POS’ları (17):** Akbank, Albaraka Türk, Alternatif Bank, Anadolubank, Denizbank, Garanti BBVA, Halkbank, ING Bank, İş Bankası, Kuveyt Türk, QNB Finansbank, Şekerbank, TEB, Türkiye Finans, Vakıfbank, Yapı Kredi, Ziraat Bankası
-- **Ödeme hizmetleri (16):** Ahlpay, Cardplus, Hepsipay, iPara, IQmoney, Lidio, ParamPos, Parolapara, PayBull, Payten MSU, PayU, QNBpay, Tosla, VakıfPayS, Vepara, ZiraatPay
-- **Kargo:** PTT Kargo, Sürat Kargo (MNG Kargo yalnız rozet olarak var)
-- **Yapay zekâ:** Google Gemini, OpenAI, Wiro
+- **Bankalar:** Denizbank, ING Bank, Vakıfbank (İş Bankası yalnız beyaz sürümle var)
+- **Ödeme hizmetleri:** Hepsipay, iPara, IQmoney, Parolapara, PayBull, PayU, VakıfPayS, Vepara
+- **Pazaryeri:** n11, Pazarama
+- **Kargo:** PTT Kargo, Sürat Kargo (MNG Kargo sitesi artık DHL eCommerce’e yönleniyor; ikas rozeti dışında MNG logosu yok)
+- **Yapay zekâ:** OpenAI, Wiro
