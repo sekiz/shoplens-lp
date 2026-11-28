@@ -17,7 +17,6 @@ export const pendingPages: PendingPage[] = [
   { path: '/tr/temalar', title: 'Tema galerisi', group: 'Temalar' },
   { path: '/tr/temalar/ozel-tema', title: 'Özel tema ve MCP', group: 'Temalar' },
   { path: '/tr/ajanslar', title: 'Partner programı', group: 'Ajanslar' },
-  { path: '/tr/fiyatlar', title: 'Fiyatlar', group: 'Ticari' },
   { path: '/tr/magaza-tasima', title: 'Mağaza taşıma', group: 'Ticari' },
   { path: '/tr/kaynaklar', title: 'Kaynaklar', group: 'Kaynaklar' },
   { path: '/tr/kaynaklar/baslangic', title: 'Başlangıç rehberi', group: 'Kaynaklar' },

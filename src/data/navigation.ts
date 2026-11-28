@@ -55,6 +55,7 @@ const kaynaklar: NavGroup = {
   href: '/tr/kaynaklar/',
   children: [
     { label: 'Kaynaklar', href: '/tr/kaynaklar/' },
+    { label: 'Blog', href: '/tr/blog/' },
     { label: 'Başlangıç rehberi', href: '/tr/kaynaklar/baslangic/' },
   ],
 };
@@ -100,6 +101,7 @@ export const footerNav: NavGroup[] = [
   {
     label: 'Kaynaklar',
     children: [
+      { label: 'Blog', href: '/tr/blog/' },
       { label: 'Başlangıç rehberi', href: '/tr/kaynaklar/baslangic/' },
       { label: 'Yardım merkezi', href: '/tr/yardim/' },
       { label: 'Geliştirici dokümanları', href: links.devDocs },

@@ -19,9 +19,13 @@ interface Props {
   /** Ürün varlığını (SoftwareApplication) bu sayfada yayınla. */
   software?: boolean;
   ogImage?: string;
+  /** Sayfaya özel ek JSON-LD düğümleri (ör. BlogPosting) */
+  extraNodes?: Record<string, unknown>[];
+  /** og:type; blog yazılarında 'article' */
+  ogType?: 'website' | 'article';
 }
 
-const { seo, noindex = false, crumbs, faq, software = false, ogImage = defaultOgImage } = Astro.props;
+const { seo, noindex = false, crumbs, faq, software = false, ogImage = defaultOgImage, extraNodes = [], ogType = 'website' } = Astro.props;
 const site = Astro.site!;
 const canonical = new URL(Astro.url.pathname, site);
 const og = new URL(ogImage, site);
@@ -37,6 +41,7 @@ const graph = noindex
         ...(software ? [softwareNode(site)] : []),
         ...(crumbs?.length ? [breadcrumbNode(site, canonical, crumbs)] : []),
         ...(faq?.length ? [faqNode(canonical, faq)] : []),
+        ...extraNodes,
       ],
     };
 ---
@@ -54,7 +59,7 @@ const graph = noindex
     {!noindex && <link rel="alternate" hreflang="tr" href={canonical} />}
     {!noindex && <link rel="alternate" hreflang="x-default" href={canonical} />}
     <meta name="theme-color" content="#0b102b" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:locale" content="tr_TR" />
     <meta property="og:site_name" content="ShopiLens" />
     <meta property="og:title" content={seo.title} />
@@ -69,6 +74,7 @@ const graph = noindex
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
+    <link rel="alternate" type="application/rss+xml" title="ShopiLens Blog" href="/tr/blog/rss.xml" />
     {graph && <script type="application/ld+json" set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />}
   </head>
   <body>

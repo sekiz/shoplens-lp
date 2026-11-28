@@ -99,3 +99,37 @@ export function faqNode(url: URL, items: { q: string; a: string }[]) {
     })),
   };
 }
+
+export function blogPostingNode(site: URL, url: URL, post: { title: string; description: string; pubDate: Date; updatedDate?: Date; tags: string[]; category: string; words: number; image: string }) {
+  return {
+    '@type': 'BlogPosting',
+    '@id': `${url.href}#article`,
+    headline: post.title,
+    description: post.description,
+    datePublished: post.pubDate.toISOString(),
+    dateModified: (post.updatedDate ?? post.pubDate).toISOString(),
+    inLanguage: 'tr-TR',
+    articleSection: post.category,
+    keywords: post.tags.join(', '),
+    wordCount: post.words,
+    image: new URL(post.image, site).href,
+    mainEntityOfPage: { '@id': `${url.href}#webpage` },
+    author: { '@id': ids(site).org },
+    publisher: { '@id': ids(site).org },
+    isPartOf: { '@id': new URL('/tr/blog/#blog', site).href },
+  };
+}
+
+export function blogNode(site: URL, name: string, description: string, posts: { title: string; path: string }[]) {
+  const url = new URL('/tr/blog/', site);
+  return {
+    '@type': 'Blog',
+    '@id': `${url.href}#blog`,
+    url: url.href,
+    name,
+    description,
+    inLanguage: 'tr-TR',
+    publisher: { '@id': ids(site).org },
+    blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: new URL(p.path, site).href })),
+  };
+}

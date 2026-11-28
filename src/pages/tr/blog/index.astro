@@ -1,0 +1,117 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import { blogMeta as b, formatDate, getPosts, postPath, readingMinutes, categorySlug } from '@/lib/blog';
+import { blogNode } from '@/lib/schema';
+
+const posts = await getPosts();
+const [lead, ...rest] = posts;
+const categories = [...new Set(posts.map((p) => p.data.category))];
+const crumbs = [{ name: 'Ana sayfa', path: '/tr/' }, { name: b.title, path: b.path }];
+const node = blogNode(Astro.site!, b.seo.title, b.seo.description, posts.map((p) => ({ title: p.data.title, path: postPath(p) })));
+---
+<BaseLayout seo={b.seo} crumbs={crumbs} extraNodes={[node]}>
+  <section class="bhero" aria-labelledby="sayfa-baslik">
+    <div class="container">
+      <p class="kicker">{b.title}</p>
+      <h1 id="sayfa-baslik">{b.h1}</h1>
+      <p class="bhero__intro">{b.intro}</p>
+    </div>
+  </section>
+
+  <section class="blist" aria-label="Yazılar">
+    <div class="container">
+      {posts.length === 0 && <p>Yazılar hazırlanıyor.</p>}
+
+      {categories.length > 1 && (
+        <div class="filters" role="group" aria-label="Kategoriye göre süz">
+          <button type="button" class="chip" data-cat="" aria-pressed="true">Tümü</button>
+          {categories.map((c) => <button type="button" class="chip" data-cat={categorySlug(c)} aria-pressed="false">{c}</button>)}
+        </div>
+      )}
+
+      {lead && (
+        <article class="post post--lead" data-cat={categorySlug(lead.data.category)}>
+          <div class="post__body">
+            <p class="post__meta"><span class="post__cat">{lead.data.category}</span><time datetime={lead.data.pubDate.toISOString()}>{formatDate(lead.data.pubDate)}</time><span>{readingMinutes(lead.body)} dk okuma</span></p>
+            <h2><a href={postPath(lead)}>{lead.data.title}</a></h2>
+            <p class="post__desc">{lead.data.summary}</p>
+            <span class="post__more" aria-hidden="true">Yazıyı oku →</span>
+          </div>
+          <div class="post__art" aria-hidden="true"><span></span><span></span></div>
+        </article>
+      )}
+
+      <ul class="grid">
+        {rest.map((p) => (
+          <li data-cat={categorySlug(p.data.category)}>
+            <article class="post">
+              <p class="post__meta"><span class="post__cat">{p.data.category}</span><span>{readingMinutes(p.body)} dk okuma</span></p>
+              <h2><a href={postPath(p)}>{p.data.title}</a></h2>
+              <p class="post__desc">{p.data.description}</p>
+              <p class="post__date"><time datetime={p.data.pubDate.toISOString()}>{formatDate(p.data.pubDate)}</time></p>
+            </article>
+          </li>
+        ))}
+      </ul>
+      <p class="feed"><a href="/tr/blog/rss.xml">RSS ile takip et</a></p>
+    </div>
+  </section>
+
+  <CtaBand title="Okuduğunu kendi mağazanda görelim." />
+</BaseLayout>
+
+<script>
+  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('.filters .chip'));
+  const items = Array.from(document.querySelectorAll<HTMLElement>('.blist [data-cat]:not(.chip)'));
+  chips.forEach((chip) =>
+    chip.addEventListener('click', () => {
+      const cat = chip.dataset.cat ?? '';
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      items.forEach((el) => (el.hidden = !!cat && el.dataset.cat !== cat));
+    })
+  );
+</script>
+
+<style>
+  .kicker { color: var(--color-brand-strong); font-weight: 700; font-size: var(--text-lead); margin-bottom: var(--space-3); }
+  .bhero { padding-block: var(--space-6) var(--space-4); }
+  h1 { font-size: clamp(2.25rem, 1.5rem + 2.8vw, 3.75rem); line-height: 1.07; font-weight: 800; letter-spacing: -.035em; margin-bottom: var(--space-3); }
+  .bhero__intro { font-size: var(--text-lead); line-height: var(--lh-lead); max-width: 42rem; margin: 0; }
+
+  .blist { padding-block: var(--space-4) var(--space-6); }
+  .filters { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-5); }
+  .chip { cursor: pointer; min-height: 2.75rem; padding: 0 var(--space-3); border: 1px solid #8a8fa3; border-radius: var(--radius-pill); background: #fff; font-weight: 600; }
+  .chip[aria-pressed='true'] { background: var(--color-text); color: #fff; border-color: var(--color-text); }
+  @media (forced-colors: active) { .chip[aria-pressed='true'] { outline: 3px solid CanvasText; outline-offset: 2px; } }
+
+  .post { position: relative; display: grid; align-content: start; gap: var(--space-2); height: 100%; padding: var(--space-4); background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-lg); transition: border-color var(--duration-1), box-shadow var(--duration-1); }
+  .post:hover, .post:focus-within { border-color: var(--color-text); box-shadow: var(--shadow-card); }
+  .post h2 { margin: 0; font-size: var(--text-h3); line-height: var(--lh-h3); letter-spacing: -.02em; }
+  .post h2 a { text-decoration: none; }
+  /* Kartın tamamı tıklanabilir; bağlantı adı başlıktır */
+  .post h2 a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+  .post__meta { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; margin: 0; font-size: var(--text-ui); color: var(--color-muted); }
+  .post__cat { color: var(--color-brand-strong); font-weight: 700; }
+  .post__desc { margin: 0; color: var(--color-muted); }
+  .post__date { margin: var(--space-2) 0 0; font-size: var(--text-ui); color: var(--color-subtle); align-self: end; }
+
+  .post--lead { grid-template-columns: 1fr; padding: 0; overflow: hidden; margin-bottom: var(--space-4); background: var(--color-night); color: #fff; border-color: var(--color-night); }
+  .post--lead[hidden] { display: none; }
+  @media (min-width: 64rem) { .post--lead { grid-template-columns: 7fr 5fr; } }
+  .post--lead .post__body { display: grid; gap: var(--space-3); padding: clamp(1.5rem, 4vw, 3.5rem); align-content: center; }
+  .post--lead h2 { font-size: var(--text-h2); line-height: var(--lh-h2); font-weight: 800; letter-spacing: -.03em; }
+  .post--lead .post__meta, .post--lead .post__desc { color: #d6d9e6; }
+  .post--lead .post__desc { font-size: var(--text-lead); line-height: var(--lh-lead); }
+  .post--lead .post__cat { color: #ff8a5c; }
+  .post__more { font-weight: 700; text-decoration: underline; text-decoration-color: var(--color-brand); text-decoration-thickness: 2px; text-underline-offset: .35em; }
+  .post__art { position: relative; min-height: 10rem; overflow: hidden; }
+  .post__art span { position: absolute; width: 70%; aspect-ratio: 1.7; transform: skewX(-16deg); border: clamp(1rem, 2.2vw, 2rem) solid #ff3d0a; border-radius: .3rem; box-shadow: 0 0 4rem rgb(255 70 12 / .4), inset 0 0 2rem rgb(255 70 12 / .3); }
+  .post__art span:nth-child(1) { right: -8%; top: 8%; }
+  .post__art span:nth-child(2) { right: 18%; top: 46%; }
+
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--grid-gap); grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
+  .grid li[hidden] { display: none; }
+  .feed { margin: var(--space-5) 0 0; }
+  .feed a { font-weight: 700; color: var(--color-brand-strong); text-underline-offset: .25em; }
+</style>

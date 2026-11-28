@@ -3,11 +3,14 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { pendingPaths } from './src/data/pending.ts';
 import { contentPages } from './src/data/content/index.ts';
+import { pricingPublished } from './src/data/pages/pricing.ts';
 
 const norm = (/** @type {string} */ p) => p.replace(/\/$/, '');
 // İçeriği yazılmış ve yayına uygun sayfalar sitemap'e girer; needs-data ve yer tutucular girmez.
 const readyPaths = contentPages.filter((p) => p.status === 'ready').map((p) => norm(p.path));
 const heldPaths = [
+  // Fiyatlar: öneri fiyatlar ticari onay bekliyor (src/data/pages/pricing.ts → pricingPublished)
+  ...(pricingPublished ? [] : ['/tr/fiyatlar']),
   ...contentPages.filter((p) => p.status !== 'ready').map((p) => norm(p.path)),
   ...pendingPaths.map(norm).filter((p) => !readyPaths.includes(p)),
 ];
