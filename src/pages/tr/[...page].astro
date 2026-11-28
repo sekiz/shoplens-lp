@@ -16,11 +16,14 @@ import { primaryCta } from '@/lib/cta';
 export const getStaticPaths = (() => {
   // getStaticPaths ayrı kapsamda çalışır; yardımcı fonksiyon içeride tanımlanmalı.
   const toParam = (path: string) => path.replace(/^\/tr\//, '').replace(/\/$/, '');
+  const customRoutes = new Set(['temalar']);
   const written = new Set(contentPages.map((p) => toParam(p.path)));
   return [
-    ...contentPages.map((content) => ({ params: { page: toParam(content.path) }, props: { content } })),
+    ...contentPages
+      .filter((content) => !customRoutes.has(toParam(content.path)))
+      .map((content) => ({ params: { page: toParam(content.path) }, props: { content } })),
     ...pendingPages
-      .filter((p) => !written.has(toParam(p.path)))
+      .filter((p) => !written.has(toParam(p.path)) && !customRoutes.has(toParam(p.path)))
       .map((pending) => ({ params: { page: toParam(pending.path) }, props: { pending } })),
   ];
 }) satisfies GetStaticPaths;

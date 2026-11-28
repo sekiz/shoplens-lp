@@ -1,0 +1,588 @@
+---
+/**
+ * Tema galerisi (/tr/temalar/) — /tr/entegrasyonlar/ ile ikiz dizin iskeleti:
+ * Turuncu ataşlı editoryal hero → sol yapışkan kategoriler + sağda arama ve örnek vitrin kartları →
+ * ardından src/data/content/themes.ts içindeki tüm onaylı bölümler (MCP demosu, adımlar, kapsam, SSS).
+ */
+import { Image } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import EditorNote from '@/components/EditorNote.astro';
+import ThemesSection from '@/components/home/ThemesSection.astro';
+import { pages as themePages } from '@/data/content/themes';
+import { visuals } from '@/data/visuals';
+import temalarHero from '@/assets/visuals/temalar-hero.jpg';
+import { isExternal, primaryCta } from '@/lib/cta';
+
+const page = themePages.find((p) => p.path === '/tr/temalar/')!;
+const cta = primaryCta();
+const crumbs = [{ name: 'Ana sayfa', path: '/tr/' }, { name: page.navLabel, path: page.path }];
+const noindex = page.status !== 'ready';
+const ext = (href: string) => (isExternal(href) ? { rel: 'noopener', target: '_blank' } : {});
+
+const showcaseThemes = [
+  {
+    id: 'atki',
+    name: 'ATKI',
+    category: 'moda',
+    categoryLabel: 'Moda',
+    nav: ['Kadın', 'Erkek', 'Aksesuar', 'Yeni'],
+    visual: visuals.temalar,
+    href: '#tema-baslik',
+    ctaLabel: 'Önizlemeyi dene',
+  },
+  {
+    id: 'duru',
+    name: 'Duru',
+    category: 'kozmetik',
+    categoryLabel: 'Kozmetik',
+    nav: ['Cilt Bakımı', 'Vücut', 'Saç'],
+    visual: visuals.kozmetik,
+    href: cta.href,
+    ctaLabel: cta.label,
+  },
+  {
+    id: 'demle',
+    name: 'DEMLE',
+    category: 'gida',
+    categoryLabel: 'Gıda ve içecek',
+    nav: ['Kahve', 'Ekipman', 'Aksesuar'],
+    visual: visuals.kahve,
+    href: cta.href,
+    ctaLabel: cta.label,
+  },
+  {
+    id: 'dalga',
+    name: 'Dalga',
+    category: 'elektronik',
+    categoryLabel: 'Elektronik',
+    nav: ['Kulaklık', 'Hoparlör', 'Aksesuar'],
+    visual: visuals.elektronik,
+    href: cta.href,
+    ctaLabel: cta.label,
+  },
+];
+
+const categories = [
+  { slug: '', label: 'Tüm temalar', count: showcaseThemes.length },
+  { slug: 'moda', label: 'Moda', count: showcaseThemes.filter((t) => t.category === 'moda').length },
+  { slug: 'kozmetik', label: 'Kozmetik', count: showcaseThemes.filter((t) => t.category === 'kozmetik').length },
+  { slug: 'gida', label: 'Gıda ve içecek', count: showcaseThemes.filter((t) => t.category === 'gida').length },
+  { slug: 'elektronik', label: 'Elektronik', count: showcaseThemes.filter((t) => t.category === 'elektronik').length },
+];
+
+const searchKey = (s: string) => s.toLocaleLowerCase('tr');
+---
+<BaseLayout seo={page.seo} crumbs={crumbs} faq={page.faq} noindex={noindex}>
+  <section class="thero" aria-labelledby="sayfa-baslik">
+    <div class="thero__bg" aria-hidden="true">
+      <Image
+        src={temalarHero}
+        alt=""
+        widths={[584]}
+        sizes="(min-width: 64rem) 54vw, 100vw"
+        class="thero__img"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="container thero__inner">
+      <h1 id="sayfa-baslik">{page.eyebrow}</h1>
+      <p class="thero__intro">Sektörüne uygun mağaza tasarımını bul. Yayına almadan önce vitrini kendi ürünlerinle önizle.</p>
+      <EditorNote note={page.editorNote} />
+    </div>
+  </section>
+
+  <section class="tdir" aria-labelledby="galeri-baslik" data-theme-directory>
+    <div class="container tdir__layout">
+      <aside class="sidebar" aria-label="Tema kategorileri">
+        <h2 class="sidebar__title">Kategoriler</h2>
+        <div class="sidebar__scroll">
+          <ul class="catlist" role="list">
+            {categories.map((c, i) => (
+              <li>
+                <button
+                  type="button"
+                  class="catbtn"
+                  data-cat={c.slug}
+                  data-label={c.label}
+                  aria-pressed={i === 0 ? 'true' : 'false'}
+                >
+                  <span>{c.label}</span>
+                  <span class="catbtn__n">{c.count}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+
+      <div class="maincol">
+        <header class="maincol__head">
+          <div class="maincol__titles">
+            <h2 id="galeri-baslik" data-heading>Tüm temalar</h2>
+            <span class="maincol__badge">Örnek vitrinler</span>
+          </div>
+          <a class="custom-link" href="/tr/temalar/ozel-tema/">Özel tema ve MCP<span aria-hidden="true"> →</span></a>
+        </header>
+
+        <form class="tsearch" role="search">
+          <label for="tq" class="visually-hidden">Tema ara</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
+          <input id="tq" type="search" placeholder="Tema veya sektör ara" autocomplete="off" enterkeyhint="search" />
+        </form>
+
+        <p class="visually-hidden" role="status" aria-live="polite" data-announce></p>
+
+        <ul class="tgrid">
+          {showcaseThemes.map((t, i) => (
+            <li
+              data-theme-item
+              data-cat={t.category}
+              data-text={searchKey(`${t.name} ${t.categoryLabel} ${t.nav.join(' ')}`)}
+              data-reveal
+              style={`--reveal-delay: ${i * 60}ms`}
+            >
+              <article class="tcard">
+                <div class="tcard__frame">
+                  <div class="tcard__chrome" aria-hidden="true">
+                    <span class="tcard__brand">{t.name}</span>
+                    <span class="tcard__nav">{t.nav.map((n) => <span>{n}</span>)}</span>
+                    <span class="tcard__icons">
+                      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6" /><path d="M19 19l-3-3" /></svg>
+                      <svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7zM9 7a3 3 0 0 1 6 0" /></svg>
+                    </span>
+                  </div>
+                  <div class="tcard__media">
+                    <Image
+                      src={t.visual.src}
+                      alt={t.visual.alt}
+                      widths={[480, 768]}
+                      sizes="(min-width: 64rem) 34vw, 100vw"
+                      loading={i < 2 ? 'eager' : 'lazy'}
+                      class="tcard__img"
+                    />
+                  </div>
+                </div>
+                <div class="tcard__foot">
+                  <h3>
+                    <a href={t.href}>
+                      <strong>{t.name}</strong>
+                      <span class="tcard__sep" aria-hidden="true">|</span>
+                      <span class="tcard__cat">{t.categoryLabel}</span>
+                      <span class="visually-hidden"> — {t.ctaLabel}</span>
+                    </a>
+                  </h3>
+                  <span class="tcard__arrow" aria-hidden="true">→</span>
+                </div>
+              </article>
+            </li>
+          ))}
+        </ul>
+
+        <div class="empty" data-empty hidden>
+          <p class="empty__title">Bu aramayla eşleşen örnek vitrin yok.</p>
+          <p>Farklı bir sektör seçebilir ya da markana özel vitrin için ekiple görüşebilirsin.</p>
+          <div class="empty__actions">
+            <button type="button" class="empty__reset" data-reset>Filtreyi temizle</button>
+            <a href={cta.href}>{cta.label}<span aria-hidden="true"> →</span></a>
+          </div>
+        </div>
+
+        <p class="tdir__foot">
+          <span>Hazır temaları kendi ürünlerinle incelemek ister misin?</span>
+          <a href={cta.href}>{cta.label} <span aria-hidden="true">↗</span></a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {page.sections.map((s, i) => {
+    const id = `bolum-${i + 1}`;
+    if (s.type === 'demo') return s.demo === 'theme' ? <ThemesSection /> : null;
+    return (
+      <section class:list={['csec', `csec--${s.type}`, { 'csec--dark': s.type === 'split' && s.tone === 'dark' }]} aria-labelledby={id}>
+        <div class="container">
+          {s.type === 'split' ? (
+            <div class="split" data-reveal>
+              <h2 id={id}>{s.title}</h2>
+              <div class="split__body">
+                <p>{s.body}</p>
+                {s.bullets && <ul class="ticks">{s.bullets.map((b) => <li>{b}</li>)}</ul>}
+                {s.link && <a class="more" href={s.link.href} {...ext(s.link.href)}>{s.link.label}<span aria-hidden="true"> →</span></a>}
+              </div>
+            </div>
+          ) : (
+            <>
+              <div class="csec__head" data-reveal>
+                <h2 id={id}>{s.title}</h2>
+                {'intro' in s && s.intro && <p>{s.intro}</p>}
+              </div>
+
+              {s.type === 'steps' && (
+                <ol class="steps">
+                  {s.items.map((it, n) => (
+                    <li data-reveal style={`--reveal-delay: ${n * 60}ms`}>
+                      <span class="steps__n" aria-hidden="true">{String(n + 1).padStart(2, '0')}</span>
+                      <h3>{it.title}</h3>
+                      <p>{it.body}</p>
+                    </li>
+                  ))}
+                </ol>
+              )}
+
+              {s.type === 'cards' && (
+                <div class="cards">
+                  {s.items.map((it, n) => (
+                    <article class="card" data-reveal style={`--reveal-delay: ${n * 60}ms`}>
+                      <h3>{it.title}</h3>
+                      <p>{it.body}</p>
+                      {it.link && <a class="more" href={it.link.href} {...ext(it.link.href)}>{it.link.label}<span aria-hidden="true"> →</span></a>}
+                    </article>
+                  ))}
+                </div>
+              )}
+
+              {s.type === 'scope' && (
+                <div class="scope" data-reveal>
+                  <div class="scope__col">
+                    <h3>{s.includedTitle ?? 'Kapsamda'}</h3>
+                    <ul class="ticks">{s.included.map((b) => <li>{b}</li>)}</ul>
+                  </div>
+                  <div class="scope__col scope__col--limits">
+                    <h3>{s.limitsTitle ?? 'Bilmen gerekenler'}</h3>
+                    <ul class="dashes">{s.limits.map((b) => <li>{b}</li>)}</ul>
+                  </div>
+                </div>
+              )}
+            </>
+          )}
+        </div>
+      </section>
+    );
+  })}
+
+  {page.faq?.length && (
+    <section class="csec csec--faq" aria-labelledby="sss-baslik">
+      <div class="container tfaq" data-reveal>
+        <h2 id="sss-baslik">Sık sorulan sorular</h2>
+        <div class="tfaq__list">
+          {page.faq.map((f) => (
+            <details>
+              <summary><span class="tfaq__q">{f.q}</span><span class="tfaq__icon" aria-hidden="true"></span></summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {page.related?.length && (
+    <section class="csec csec--related" aria-labelledby="ilgili-baslik">
+      <div class="container">
+        <h2 id="ilgili-baslik" class="related-title">İlgili sayfalar</h2>
+        <ul class="related">{page.related.map((r) => <li><a href={r.href} {...ext(r.href)}>{r.label}</a></li>)}</ul>
+      </div>
+    </section>
+  )}
+
+  <CtaBand title={page.closingTitle} />
+</BaseLayout>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-theme-directory]');
+  const input = document.querySelector<HTMLInputElement>('#tq');
+  if (root && input) {
+    const catBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('.catbtn'));
+    const items = Array.from(root.querySelectorAll<HTMLElement>('[data-theme-item]'));
+    const heading = root.querySelector<HTMLElement>('[data-heading]')!;
+    const empty = root.querySelector<HTMLElement>('[data-empty]')!;
+    const announce = root.querySelector<HTMLElement>('[data-announce]')!;
+    let category = '';
+    let timer: number | undefined;
+
+    input.form?.addEventListener('submit', (e) => e.preventDefault());
+
+    const apply = () => {
+      const q = input.value.trim().toLocaleLowerCase('tr');
+      let visible = 0;
+      items.forEach((li) => {
+        const ok = (!category || li.dataset.cat === category) && (!q || li.dataset.text!.includes(q));
+        li.hidden = !ok;
+        if (ok) visible++;
+      });
+      empty.hidden = visible > 0;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        announce.textContent = visible
+          ? `${heading.textContent}: ${visible} örnek vitrin gösteriliyor.`
+          : 'Aramanla eşleşen örnek vitrin bulunamadı.';
+      }, 300);
+    };
+
+    catBtns.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        category = btn.dataset.cat ?? '';
+        catBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        heading.textContent = btn.dataset.label ?? 'Tüm temalar';
+        apply();
+      })
+    );
+    input.addEventListener('input', apply);
+    root.querySelector('[data-reset]')?.addEventListener('click', () => {
+      input.value = '';
+      category = '';
+      catBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === 0)));
+      heading.textContent = 'Tüm temalar';
+      apply();
+      input.focus();
+    });
+  }
+</script>
+
+<style>
+  h2 { font-weight: 800; letter-spacing: -.03em; }
+
+  /* Editoryal Hero Banner (/tr/entegrasyonlar/ ile ikiz) */
+  .thero {
+    position: relative; overflow: hidden; isolation: isolate;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+    padding-block: clamp(2.5rem, 5vw, 4.25rem);
+  }
+  .thero__bg {
+    position: absolute; inset: 0; z-index: -1;
+    display: flex; justify-content: flex-end; pointer-events: none;
+  }
+  .thero__bg::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(96deg, var(--color-bg) 0%, var(--color-bg) 44%, rgb(250 245 236 / .58) 64%, rgb(250 245 236 / .06) 100%);
+  }
+  .thero__img { width: 58%; height: 100%; object-fit: cover; object-position: center 45%; }
+  @media (max-width: 63.99rem) {
+    .thero__img { width: 100%; opacity: .24; }
+    .thero__bg::after { background: linear-gradient(180deg, rgb(250 245 236 / .75), var(--color-bg)); }
+  }
+  .thero__inner { position: relative; }
+  h1 {
+    font-size: clamp(2.25rem, 1.5rem + 2.8vw, 3.75rem);
+    line-height: 1.06; font-weight: 800; letter-spacing: -.035em;
+    margin: 0 0 var(--space-3);
+  }
+  .thero__intro {
+    font-size: var(--text-lead); line-height: var(--lh-lead);
+    color: var(--color-muted); max-width: 34rem; margin: 0;
+  }
+
+  /* İki Sütunlu Galeri Düzeni */
+  .tdir { padding-block: var(--space-5) var(--space-6); }
+  .tdir__layout { display: grid; gap: var(--space-5); align-items: start; }
+  @media (min-width: 64rem) {
+    .tdir__layout { grid-template-columns: 16.5rem minmax(0, 1fr); gap: var(--space-6); }
+  }
+
+  .sidebar { min-width: 0; }
+  @media (min-width: 64rem) {
+    .sidebar {
+      position: sticky; top: calc(var(--header-height) + var(--space-4));
+      padding-right: var(--space-4);
+      border-right: 1px solid var(--color-border);
+    }
+  }
+  .sidebar__title { font-size: 1.125rem; line-height: 1.5rem; font-weight: 800; letter-spacing: -.015em; margin: 0 0 var(--space-3); }
+  .catlist { list-style: none; margin: 0; padding: 0; display: grid; gap: .2rem; }
+  .catbtn {
+    width: 100%; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);
+    min-height: 2.75rem; padding: .5rem .85rem;
+    background: transparent; border: 0; border-left: 3px solid transparent; border-radius: 0 var(--radius-ctl) var(--radius-ctl) 0;
+    text-align: left; font-size: 1rem; font-weight: 500; color: var(--color-text);
+    transition: background-color var(--duration-1) var(--ease-out), border-color var(--duration-1) var(--ease-out);
+  }
+  .catbtn:hover { background: rgb(243 236 223 / .7); }
+  .catbtn[aria-pressed='true'] { background: var(--color-surface); border-left-color: var(--color-brand); font-weight: 700; }
+  .catbtn__n { font-size: .875rem; color: var(--color-muted); font-variant-numeric: tabular-nums; font-weight: 600; }
+  .catbtn[aria-pressed='true'] .catbtn__n { color: var(--color-text); font-weight: 700; }
+
+  @media (max-width: 63.99rem) {
+    .sidebar__title { display: none; }
+    .sidebar__scroll { overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
+    .sidebar__scroll::-webkit-scrollbar { display: none; }
+    .catlist { display: flex; gap: var(--space-2); width: max-content; }
+    .catbtn {
+      width: auto; white-space: nowrap; gap: .5rem;
+      border: 1px solid var(--color-border-strong); border-radius: var(--radius-pill);
+      background: var(--color-card); padding: 0 1rem;
+    }
+    .catbtn[aria-pressed='true'] { background: var(--color-text); color: #fff; border-color: var(--color-text); }
+    .catbtn[aria-pressed='true'] .catbtn__n { color: #d6d9e6; }
+  }
+
+  .maincol { min-width: 0; }
+  .maincol__head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: var(--space-2) var(--space-4); margin-bottom: var(--space-3);
+  }
+  .maincol__titles { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .85rem; }
+  .maincol__titles h2 { margin: 0; font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem); line-height: 1.15; }
+  .maincol__badge {
+    font-size: .8125rem; font-weight: 700; color: var(--color-brand-strong);
+    background: var(--color-brand-soft); padding: .2rem .65rem; border-radius: var(--radius-pill);
+  }
+  .custom-link { font-size: var(--text-ui); font-weight: 700; color: var(--color-brand-strong); text-underline-offset: .25em; }
+
+  .tsearch { position: relative; margin-bottom: var(--space-4); }
+  .tsearch svg {
+    position: absolute; left: 1rem; top: 50%; width: 1.2rem; height: 1.2rem;
+    transform: translateY(-50%); fill: none; stroke: var(--color-muted); stroke-width: 2; stroke-linecap: round; pointer-events: none;
+  }
+  .tsearch input {
+    width: 100%; min-height: 3.125rem; padding: 0 1rem 0 2.85rem;
+    font: inherit; font-size: 1rem; color: var(--color-text);
+    background: var(--color-card); border: 1px solid var(--color-border-strong); border-radius: var(--radius-ctl);
+    transition: border-color var(--duration-1);
+  }
+  .tsearch input:hover { border-color: var(--color-text); }
+  .tsearch input::placeholder { color: var(--color-subtle); }
+
+  /* Vitrin Kartları Izgarası */
+  .tgrid {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; gap: var(--space-4);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  }
+  .tgrid li[hidden] { display: none; }
+
+  .tcard { position: relative; display: grid; gap: .65rem; }
+  .tcard__frame {
+    background: var(--color-card); border: 1px solid var(--color-border);
+    border-radius: var(--radius); overflow: hidden;
+    box-shadow: var(--surface-highlight), var(--shadow-card);
+    transition: transform var(--duration-2) var(--ease-out), box-shadow var(--duration-2) var(--ease-out), border-color var(--duration-1);
+  }
+  .tcard:hover .tcard__frame, .tcard:focus-within .tcard__frame {
+    border-color: var(--color-text);
+    transform: translateY(-3px);
+    box-shadow: var(--surface-highlight), var(--shadow-elevated);
+  }
+  .tcard__chrome {
+    display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+    padding: .55rem .85rem; background: #fff; border-bottom: 1px solid var(--color-border);
+    font-size: .75rem; color: var(--color-muted);
+  }
+  .tcard__brand { font-weight: 800; letter-spacing: .04em; color: var(--color-text); font-size: .8125rem; }
+  .tcard__nav { display: flex; gap: .65rem; overflow: hidden; white-space: nowrap; }
+  @media (max-width: 30rem) { .tcard__nav { display: none; } }
+  .tcard__icons { display: flex; gap: .45rem; color: var(--color-text); }
+  .tcard__icons svg { width: .9rem; height: .9rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tcard__media { overflow: hidden; aspect-ratio: 3 / 2; background: var(--color-surface); }
+  .tcard__img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform var(--duration-2) var(--ease-out); }
+  .tcard:hover .tcard__img, .tcard:focus-within .tcard__img { transform: scale(1.03); }
+
+  .tcard__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding-inline: .15rem; }
+  .tcard__foot h3 { margin: 0; font-size: 1rem; line-height: 1.4rem; font-weight: 600; }
+  .tcard__foot a { display: inline-flex; align-items: center; gap: .5rem; text-decoration: none; }
+  .tcard__foot a::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius); cursor: pointer; }
+  .tcard__foot strong { font-weight: 800; color: var(--color-text); }
+  .tcard__sep { color: var(--color-border-strong); font-weight: 400; }
+  .tcard__cat { color: var(--color-muted); font-weight: 500; }
+  .tcard__arrow { font-size: 1.15rem; color: var(--color-text); transition: transform var(--duration-1) var(--ease-out), color var(--duration-1); }
+  .tcard:hover .tcard__arrow { transform: translateX(4px); color: var(--color-brand-strong); }
+
+  .tdir__foot {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .85rem;
+    margin: var(--space-4) 0 0; padding-top: var(--space-3);
+    border-top: 1px solid var(--color-border);
+    font-size: 1rem; color: var(--color-muted);
+  }
+  .tdir__foot a { font-weight: 700; color: var(--color-brand-strong); text-decoration: none; display: inline-flex; align-items: center; gap: .25rem; }
+  .tdir__foot a:hover { text-decoration: underline; text-underline-offset: .25em; }
+
+  .empty { margin-top: var(--space-4); padding: var(--space-5); background: var(--color-card); border: 1px dashed var(--color-border-strong); border-radius: var(--radius-lg); text-align: center; }
+  .empty[hidden] { display: none; }
+  .empty__title { font-size: var(--text-h3); line-height: var(--lh-h3); font-weight: 800; margin-bottom: var(--space-2); }
+  .empty p { color: var(--color-muted); max-width: 36rem; margin-inline: auto; }
+  .empty__actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-3) var(--space-4); margin-top: var(--space-3); }
+  .empty__reset { cursor: pointer; min-height: 2.75rem; padding: 0 1.1rem; border-radius: var(--radius-ctl); border: 2px solid var(--color-text); background: #fff; font-weight: 700; }
+  .empty a { font-weight: 700; color: var(--color-brand-strong); text-underline-offset: .25em; }
+
+  /* Onaylı alt bölümler */
+  .csec { padding-block: var(--space-6); border-top: 1px solid var(--color-border); }
+  .csec--dark {
+    background-color: var(--color-night);
+    background-image: radial-gradient(rgb(255 255 255 / .05) 1px, transparent 1px);
+    background-size: 28px 28px;
+    color: #fff; border-top: 0;
+  }
+  .csec--dark + .csec { border-top: 0; }
+  .csec--cards { background: var(--color-surface); }
+  .csec__head { max-width: 46rem; margin-bottom: var(--space-5); }
+  .csec__head h2 { margin-bottom: var(--space-3); }
+  .csec__head p { font-size: var(--text-lead); line-height: var(--lh-lead); margin: 0; color: var(--color-muted); }
+  h3 { font-size: var(--text-h3); line-height: var(--lh-h3); margin: 0 0 var(--space-2); letter-spacing: -.01em; }
+  .more { display: inline-block; font-weight: 700; color: var(--color-brand-strong); text-underline-offset: .25em; padding-block: .5rem; }
+  .csec--dark .more { color: #fff; text-decoration-color: var(--color-brand); text-decoration-thickness: 2px; }
+
+  .split { display: grid; gap: var(--space-4); }
+  @media (min-width: 64rem) { .split { grid-template-columns: 5fr 7fr; gap: var(--space-6); } }
+  .split h2 { margin: 0; }
+  .split__body p { font-size: var(--text-lead); line-height: var(--lh-lead); max-width: 44rem; color: #e6e9f2; }
+
+  .ticks, .dashes { list-style: none; margin: var(--space-3) 0; padding: 0; display: grid; gap: .7rem; }
+  .ticks li, .dashes li { position: relative; padding-left: 2rem; }
+  .ticks li::before { content: ''; position: absolute; left: .1rem; top: .35em; width: 1.1rem; height: .6rem; border-left: 3px solid var(--color-brand); border-bottom: 3px solid var(--color-brand); transform: rotate(-45deg); }
+  .dashes li::before { content: ''; position: absolute; left: .2rem; top: .75em; width: 1rem; height: 3px; background: var(--color-subtle); border-radius: 2px; }
+
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--grid-gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+  .steps li { border-top: 3px solid var(--color-text); padding-top: var(--space-3); }
+  .steps__n { display: block; font-weight: 800; font-size: 1.125rem; color: var(--color-brand-strong); margin-bottom: var(--space-2); }
+  .steps p, .card p { margin: 0; color: var(--color-muted); }
+
+  .cards { display: grid; gap: var(--grid-gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+  .card { background: var(--color-card); border: 1px solid var(--color-border); border-radius: var(--radius); padding: var(--space-4); display: grid; align-content: start; gap: .25rem; box-shadow: var(--surface-highlight), var(--shadow-card); }
+
+  .scope { display: grid; gap: var(--grid-gap); }
+  @media (min-width: 64rem) { .scope { grid-template-columns: 1fr 1fr; } }
+  .scope__col { background: var(--color-card); border: 1px solid var(--color-border); border-radius: var(--radius); padding: var(--space-4); box-shadow: var(--surface-highlight), var(--shadow-card); }
+  .scope__col--limits { background: var(--color-surface); box-shadow: none; }
+  .scope__col ul { margin-bottom: 0; }
+
+  /* SSS */
+  .tfaq { display: grid; gap: var(--space-4); }
+  @media (min-width: 64rem) {
+    .tfaq { grid-template-columns: 5fr 7fr; gap: var(--space-6); }
+    .tfaq h2 { position: sticky; top: calc(var(--header-height) + var(--space-5)); align-self: start; }
+  }
+  .tfaq h2 { margin: 0; }
+  .tfaq__list { border-top: 1px solid var(--color-border); transition: border-color var(--duration-1) var(--ease-out); }
+  .tfaq__list:has(> details:first-child[open]) { border-top-color: transparent; }
+  details {
+    border-bottom: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding-inline: var(--space-3);
+    margin-inline: calc(-1 * var(--space-3));
+    transition: background-color var(--duration-1) var(--ease-out), box-shadow var(--duration-1) var(--ease-out), border-color var(--duration-1) var(--ease-out);
+  }
+  details:not([open]):hover { background: rgb(255 255 255 / .5); }
+  details[open] { background: var(--color-card); border-bottom-color: transparent; box-shadow: var(--shadow-card); }
+  summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-4) 0; min-height: 2.75rem; }
+  summary::-webkit-details-marker { display: none; }
+  .tfaq__q { font-size: var(--text-lead); line-height: var(--lh-lead); font-weight: 700; letter-spacing: -.01em; }
+  .tfaq__icon { flex: none; width: 1.25rem; height: 1.25rem; position: relative; transition: color var(--duration-1) var(--ease-out); }
+  .tfaq__icon::before, .tfaq__icon::after { content: ''; position: absolute; left: 0; right: 0; top: calc(50% - 1px); height: 2px; background: currentColor; transition: transform var(--duration-2) var(--ease-out); }
+  .tfaq__icon::after { transform: rotate(90deg); }
+  summary:hover .tfaq__icon, details[open] .tfaq__icon { color: var(--color-brand); }
+  details[open] .tfaq__icon::after { transform: rotate(0); }
+  details p { color: var(--color-muted); padding-bottom: var(--space-4); margin: 0; max-width: 42rem; }
+
+  .csec--related { padding-block: var(--space-5); }
+  .related-title { font-size: var(--text-h3); line-height: var(--lh-h3); }
+  .related { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .related a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-pill); text-decoration: none; background: #fff; transition: border-color var(--duration-1), background-color var(--duration-1); }
+  .related a:hover { border-color: var(--color-text); background: var(--color-surface); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tcard:hover .tcard__frame, .tcard:focus-within .tcard__frame,
+    .tcard:hover .tcard__img, .tcard:focus-within .tcard__img { transform: none; }
+  }
+</style>

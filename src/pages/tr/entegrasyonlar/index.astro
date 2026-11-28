@@ -1,112 +1,200 @@
 ---
 /**
- * Entegrasyon dizini. Düzen: arama odaklı giriş → kategori filtreleri → sağlayıcı ızgarası →
- * bağlantı adımları → senkron izleme → eksik sağlayıcı çağrısı → SSS.
- * Veri: src/data/pages/integrations.ts. Arama ve filtre JS'siz de tüm listeyi gösterir.
+ * Entegrasyon dizini — Sol yapışkan kategoriler + sağda arama, Yayında/Hazırlanıyor sekmeleri
+ * ve akıllı hibrit görünüm (≤ 8 öğede ferah satır listesi, > 8 öğede kompakt kart ızgarası + manuel seçici).
+ * Veri: src/data/pages/integrations.ts.
  */
+import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import CtaBand from '@/components/CtaBand.astro';
-import ProviderCard from '@/components/integrations/ProviderCard.astro';
 import ProviderLogo from '@/components/integrations/ProviderLogo.astro';
 import {
-  integrationsDirectory as d, integrationCategories, providers, liveProviders, connectSteps, categoryPath,
+  integrationsDirectory as d,
+  integrationCategories,
+  providers,
+  liveProviders,
+  connectSteps,
+  categoryPath,
+  providerBlurb,
+  providerPath,
 } from '@/data/pages/integrations';
+import entegrasyonHero from '@/assets/visuals/entegrasyon-hero.jpg';
 import { primaryCta } from '@/lib/cta';
 
 const cta = primaryCta();
 const crumbs = [{ name: 'Ana sayfa', path: '/tr/' }, { name: 'Entegrasyonlar', path: d.path }];
 const soonCount = providers.length - liveProviders.length;
+
 const groups = integrationCategories
-  .map((c) => ({
-    ...c,
-    live: providers.filter((x) => x.category === c.slug && x.status === 'live'),
-    soon: providers.filter((x) => x.category === c.slug && x.status === 'soon'),
-  }))
-  .filter((g) => g.live.length + g.soon.length > 0);
-// Girişteki logo mozaiği: her kategoriden tanınan markalar
-const wall = ['trendyol', 'hepsiburada', 'etsy', 'iyzico', 'paytr', 'akbank', 'garanti-bbva', 'is-bankasi', 'yapi-kredi', 'ziraat-bankasi', 'parasut', 'openai']
-  .map((s) => providers.find((x) => x.slug === s)!)
-  .filter(Boolean);
+  .map((c) => {
+    const all = providers.filter((x) => x.category === c.slug);
+    const live = all.filter((x) => x.status === 'live');
+    const soon = all.filter((x) => x.status === 'soon');
+    return { ...c, total: all.length, liveCount: live.length, soonCount: soon.length };
+  })
+  .filter((g) => g.total > 0);
+
+const categoryLabels = Object.fromEntries(integrationCategories.map((c) => [c.slug, c.label]));
+const orderedProviders = [
+  ...providers.filter((x) => x.status === 'live'),
+  ...providers.filter((x) => x.status === 'soon'),
+];
 const searchKey = (s: string) => s.toLocaleLowerCase('tr');
 ---
 <BaseLayout seo={d.seo} crumbs={crumbs} faq={d.faq}>
   <section class="ihero" aria-labelledby="sayfa-baslik">
-    <div class="container ihero__grid">
-      <div>
-        <p class="kicker">{d.eyebrow}</p>
-        <h1 id="sayfa-baslik">{d.h1}</h1>
-        <p class="ihero__intro">{d.intro}</p>
-        <form class="isearch" role="search">
-          <label for="q" class="visually-hidden">{d.search.title}</label>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
-          <input id="q" type="search" placeholder={d.search.placeholder} autocomplete="off" enterkeyhint="search" />
-        </form>
-        <ul class="ihero__stats">
-          <li><strong>{liveProviders.length}</strong> yayında bağlantı</li>
-          <li><strong>{groups.length}</strong> kategori</li>
-          <li><strong>{soonCount}</strong> hazırlanıyor</li>
-        </ul>
-      </div>
-      <ul class="wall" aria-hidden="true">
-        {wall.map((x) => <li><ProviderLogo provider={x} eager /></li>)}
-      </ul>
+    <div class="ihero__bg" aria-hidden="true">
+      <Image
+        src={entegrasyonHero}
+        alt=""
+        widths={[564]}
+        sizes="(min-width: 64rem) 54vw, 100vw"
+        class="ihero__img"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="container ihero__inner">
+      <h1 id="sayfa-baslik">{d.eyebrow}</h1>
+      <p class="ihero__intro">{d.intro}</p>
     </div>
   </section>
 
   <section class="dir" aria-labelledby="dizin-baslik" data-directory>
-    <div class="dir__bar">
-      <div class="container dir__bar-inner">
-        <h2 id="dizin-baslik" class="visually-hidden">Sağlayıcılar</h2>
-        <div class="chips" role="group" aria-label="Kategoriye göre süz">
-          <button type="button" class="chip" data-cat="" aria-pressed="true">{d.search.allLabel} <span>{providers.length}</span></button>
-          {groups.map((g) => (
-            <button type="button" class="chip" data-cat={g.slug} aria-pressed="false">{g.label} <span>{g.live.length + g.soon.length}</span></button>
-          ))}
-        </div>
-        <p class="dir__count" role="status" aria-live="polite" data-count data-template={d.search.resultLabel(0).replace('0', '{n}')}>{d.search.resultLabel(providers.length)}</p>
-      </div>
-    </div>
-
-    <div class="container">
-      {groups.map((g) => (
-        <section class="group" data-group={g.slug} aria-labelledby={`grup-${g.slug}`}>
-          <header class="group__head">
-            <div>
-              <h3 id={`grup-${g.slug}`}>{g.label}</h3>
-              <p>{g.summary}</p>
-            </div>
-            <a class="group__link" href={categoryPath(g.slug)}>{g.label} sayfası<span aria-hidden="true"> →</span></a>
-          </header>
-          <ul class="grid">
-            {[...g.live, ...g.soon].map((x) => (
-              <li data-item data-cat={x.category} data-text={searchKey(`${x.name} ${x.kind} ${g.label}`)}>
-                <ProviderCard provider={x} />
+    <div class="container dir__layout">
+      <aside class="sidebar" aria-label="Entegrasyon kategorileri">
+        <h2 class="sidebar__title">Kategoriler</h2>
+        <div class="sidebar__scroll">
+          <ul class="catlist" role="list">
+            <li>
+              <button
+                type="button"
+                class="catbtn"
+                data-cat=""
+                data-label="Tüm bağlantılar"
+                data-href=""
+                aria-pressed="true"
+              >
+                <span>Tüm bağlantılar</span>
+                <span class="catbtn__n">{providers.length}</span>
+              </button>
+            </li>
+            {groups.map((g) => (
+              <li>
+                <button
+                  type="button"
+                  class="catbtn"
+                  data-cat={g.slug}
+                  data-label={g.label}
+                  data-href={categoryPath(g.slug)}
+                  aria-pressed="false"
+                >
+                  <span>{g.label}</span>
+                  <span class="catbtn__n">{g.total}</span>
+                </button>
               </li>
             ))}
           </ul>
-        </section>
-      ))}
-
-      <div class="empty" data-empty hidden>
-        <p class="empty__title">{d.search.emptyTitle}</p>
-        <p>{d.search.emptyText}</p>
-        <div class="empty__actions">
-          <button type="button" class="empty__reset" data-reset>Aramayı temizle</button>
-          <a href={cta.href}>{cta.label}<span aria-hidden="true"> →</span></a>
         </div>
+      </aside>
+
+      <div class="maincol">
+        <header class="maincol__head">
+          <div class="maincol__titles">
+            <h2 id="dizin-baslik" data-heading>Tüm bağlantılar</h2>
+            <span class="maincol__count" data-total-label>{providers.length} bağlantı</span>
+          </div>
+          <div class="maincol__tools">
+            <a class="catpage-link" href="/tr/entegrasyonlar/pazaryeri/" data-cat-link hidden>
+              <span data-cat-link-text>Kategori sayfası</span><span aria-hidden="true"> →</span>
+            </a>
+            <div class="viewswitch" role="group" aria-label="Görünüm biçimi">
+              <button type="button" class="viewbtn" data-view="list" aria-pressed="false" aria-label="Liste görünümü" title="Liste görünümü">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+              </button>
+              <button type="button" class="viewbtn" data-view="grid" aria-pressed="true" aria-label="Kart görünümü" title="Kart görünümü">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2" /><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2" /><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2" /><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2" /></svg>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <form class="dsearch" role="search">
+          <label for="q" class="visually-hidden">{d.search.title}</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
+          <input id="q" type="search" placeholder="Firma veya hizmet ara" autocomplete="off" enterkeyhint="search" />
+        </form>
+
+        <div class="tabs" role="tablist" aria-label="Bağlantı durumu">
+          <button type="button" role="tab" class="tab" data-status="live" aria-selected="true">
+            {d.liveLabel} (<span data-live-count>{liveProviders.length}</span>)
+          </button>
+          <button type="button" role="tab" class="tab" data-status="soon" aria-selected="false">
+            {d.soonLabel} (<span data-soon-count>{soonCount}</span>)
+          </button>
+        </div>
+
+        <p class="visually-hidden" role="status" aria-live="polite" data-announce></p>
+
+        <ul class="plist" data-plist data-mode="grid">
+          {orderedProviders.map((x) => {
+            const live = x.status === 'live';
+            return (
+              <li
+                data-item
+                data-cat={x.category}
+                data-status={x.status}
+                data-text={searchKey(`${x.name} ${x.kind} ${categoryLabels[x.category] ?? ''} ${providerBlurb(x)}`)}
+                hidden={!live}
+              >
+                <article class:list={['pitem', { 'pitem--soon': !live }]}>
+                  <div class="pitem__logo">
+                    <ProviderLogo provider={x} />
+                  </div>
+                  <div class="pitem__body">
+                    <span class="pitem__kind">{x.kind}</span>
+                    <h3>
+                      {live
+                        ? <a href={providerPath(x)}>{x.name}<span class="visually-hidden"> bağlantısını incele</span></a>
+                        : x.name}
+                    </h3>
+                    <p class="pitem__blurb">{providerBlurb(x)}</p>
+                  </div>
+                  {live
+                    ? <span class="pitem__arrow" aria-hidden="true">→</span>
+                    : <span class="pitem__badge">{d.soonLabel}</span>}
+                </article>
+              </li>
+            );
+          })}
+        </ul>
+
+        <div class="empty" data-empty hidden>
+          <p class="empty__title">{d.search.emptyTitle}</p>
+          <p>{d.search.emptyText}</p>
+          <div class="empty__actions">
+            <button type="button" class="empty__reset" data-reset>Filtreyi temizle</button>
+            <a href={cta.href}>{cta.label}<span aria-hidden="true"> →</span></a>
+          </div>
+        </div>
+
+        <p class="dir__foot">
+          <span>Aradığın bağlantıyı bulamadın mı?</span>
+          <a href={cta.href}>Ekiple görüş <span aria-hidden="true">↗</span></a>
+        </p>
       </div>
     </div>
   </section>
 
   <section class="steps" aria-labelledby="adimlar-baslik">
     <div class="container">
-      <div class="steps__head">
+      <div class="steps__head" data-reveal>
         <h2 id="adimlar-baslik">{d.steps.title}</h2>
         <p>{d.steps.intro}</p>
       </div>
       <ol class="steps__list">
         {connectSteps.map((s, i) => (
-          <li>
+          <li data-reveal style={`--reveal-delay: ${i * 70}ms`}>
             <span class="steps__n" aria-hidden="true">{i + 1}</span>
             <h3>{s.title}</h3>
             <p>{s.body}</p>
@@ -118,11 +206,11 @@ const searchKey = (s: string) => s.toLocaleLowerCase('tr');
 
   <section class="monitor" aria-labelledby="izleme-baslik">
     <div class="container monitor__grid">
-      <div>
+      <div data-reveal>
         <h2 id="izleme-baslik">{d.monitor.title}</h2>
         <p class="monitor__body">{d.monitor.body}</p>
       </div>
-      <figure class="mpanel" role="img" aria-label="ShopiLens panelinde Entegrasyonlar ekranı: aktif bağlantı sayısı, son senkron, hatalı ve dikkat isteyen bağlantılar. Örnek veridir.">
+      <figure class="mpanel" data-reveal style="--reveal-delay: 100ms" role="img" aria-label="ShopiLens panelinde Entegrasyonlar ekranı: aktif bağlantı sayısı, son senkron, hatalı ve dikkat isteyen bağlantılar. Örnek veridir.">
         <div aria-hidden="true">
           <dl class="mpanel__stats">
             {d.monitor.stats.map((s) => <div><dt>{s.label}</dt><dd>{s.value}</dd></div>)}
@@ -141,23 +229,13 @@ const searchKey = (s: string) => s.toLocaleLowerCase('tr');
     </div>
   </section>
 
-  <section class="missing" aria-labelledby="eksik-baslik">
-    <div class="container missing__inner">
-      <div>
-        <h2 id="eksik-baslik">{d.missing.title}</h2>
-        <p>{d.missing.body}</p>
-      </div>
-      <a class="missing__btn" href={cta.href}>{cta.label}<span aria-hidden="true">↗</span></a>
-    </div>
-  </section>
-
   <section class="ifaq" aria-labelledby="sss-baslik">
-    <div class="container ifaq__grid">
+    <div class="container ifaq__grid" data-reveal>
       <h2 id="sss-baslik">Sık sorulan sorular</h2>
       <div class="ifaq__list">
         {d.faq.map((f) => (
           <details>
-            <summary><h3>{f.q}</h3><span class="ifaq__icon" aria-hidden="true"></span></summary>
+            <summary><span class="ifaq__q">{f.q}</span><span class="ifaq__icon" aria-hidden="true"></span></summary>
             <p>{f.a}</p>
           </details>
         ))}
@@ -174,107 +252,366 @@ const searchKey = (s: string) => s.toLocaleLowerCase('tr');
   const root = document.querySelector<HTMLElement>('[data-directory]');
   const input = document.querySelector<HTMLInputElement>('#q');
   if (root && input) {
-    const chips = Array.from(root.querySelectorAll<HTMLButtonElement>('.chip'));
+    const catBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('.catbtn'));
+    const statusTabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const viewBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-view]'));
+    const plist = root.querySelector<HTMLElement>('[data-plist]')!;
     const items = Array.from(root.querySelectorAll<HTMLElement>('[data-item]'));
-    const groups = Array.from(root.querySelectorAll<HTMLElement>('[data-group]'));
     const empty = root.querySelector<HTMLElement>('[data-empty]')!;
-    const count = root.querySelector<HTMLElement>('[data-count]')!;
+    const heading = root.querySelector<HTMLElement>('[data-heading]')!;
+    const totalLabel = root.querySelector<HTMLElement>('[data-total-label]')!;
+    const liveCountEl = root.querySelector<HTMLElement>('[data-live-count]')!;
+    const soonCountEl = root.querySelector<HTMLElement>('[data-soon-count]')!;
+    const catLink = root.querySelector<HTMLAnchorElement>('[data-cat-link]')!;
+    const catLinkText = root.querySelector<HTMLElement>('[data-cat-link-text]')!;
+    const announce = root.querySelector<HTMLElement>('[data-announce]')!;
+
     let category = '';
+    let activeStatus: 'live' | 'soon' = 'live';
+    let manualView: 'list' | 'grid' | null = null;
     let emptyTracked = false;
     let announceTimer: number | undefined;
 
-    // Enter ile sayfa yenilenmesin (satır içi onsubmit yerine dinleyici)
     input.form?.addEventListener('submit', (e) => e.preventDefault());
 
-    const apply = () => {
+    const setMode = (mode: 'list' | 'grid') => {
+      plist.dataset.mode = mode;
+      viewBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === mode)));
+    };
+
+    const apply = (autoSwitchStatus = false) => {
       const q = input.value.trim().toLocaleLowerCase('tr');
+      let liveMatches = 0;
+      let soonMatches = 0;
+
+      const matched = items.filter((li) => {
+        const ok = (!category || li.dataset.cat === category) && (!q || li.dataset.text!.includes(q));
+        if (ok) {
+          if (li.dataset.status === 'live') liveMatches++;
+          else soonMatches++;
+        }
+        return ok;
+      });
+
+      if (autoSwitchStatus) {
+        if (activeStatus === 'live' && liveMatches === 0 && soonMatches > 0) activeStatus = 'soon';
+        else if (activeStatus === 'soon' && soonMatches === 0 && liveMatches > 0) activeStatus = 'live';
+      }
+
+      statusTabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.status === activeStatus)));
+      liveCountEl.textContent = String(liveMatches);
+      soonCountEl.textContent = String(soonMatches);
+      totalLabel.textContent = `${liveMatches + soonMatches} bağlantı`;
+
       let visible = 0;
       items.forEach((li) => {
-        const show = (!category || li.dataset.cat === category) && (!q || li.dataset.text!.includes(q));
+        const show = matched.includes(li) && li.dataset.status === activeStatus;
         li.hidden = !show;
         if (show) visible++;
       });
-      groups.forEach((g) => (g.hidden = !g.querySelector('[data-item]:not([hidden])')));
+
       empty.hidden = visible > 0;
-      // Ekran okuyucu her tuşta değil, yazma durunca duyursun
+
+      // Akıllı hibrit görünüm: ≤ 8 öğede ferah satır listesi, > 8 öğede kompakt kart ızgarası
+      const mode = manualView ?? (visible <= 8 ? 'list' : 'grid');
+      setMode(mode);
+
       window.clearTimeout(announceTimer);
       announceTimer = window.setTimeout(() => {
-        count.textContent = count.dataset.template!.replace('{n}', String(visible));
+        announce.textContent = visible
+          ? `${heading.textContent}: ${visible} bağlantı gösteriliyor.`
+          : 'Aramanla eşleşen bağlantı bulunamadı.';
       }, 300);
-      if (visible === 0 && q && !emptyTracked) { track('integration_search_empty'); emptyTracked = true; }
+
+      if (liveMatches + soonMatches === 0 && q && !emptyTracked) {
+        track('integration_search_empty');
+        emptyTracked = true;
+      }
     };
 
-    input.addEventListener('input', apply);
-    // Arama girişten yapılınca listeye kaydır
-    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') root.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-    chips.forEach((chip) =>
-      chip.addEventListener('click', () => {
-        category = chip.dataset.cat ?? '';
-        chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
-        apply();
-        if (category) track('integration_category_filter', { category });
+    const selectCategory = (btn: HTMLButtonElement) => {
+      category = btn.dataset.cat ?? '';
+      catBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      heading.textContent = btn.dataset.label ?? 'Tüm bağlantılar';
+      if (btn.dataset.href) {
+        catLink.href = btn.dataset.href;
+        catLinkText.textContent = `${btn.dataset.label} sayfası`;
+        catLink.hidden = false;
+      } else {
+        catLink.hidden = true;
+      }
+      activeStatus = 'live';
+      apply(true);
+      if (category) track('integration_category_filter', { category });
+    };
+
+    catBtns.forEach((btn) => btn.addEventListener('click', () => selectCategory(btn)));
+
+    statusTabs.forEach((tab) =>
+      tab.addEventListener('click', () => {
+        activeStatus = tab.dataset.status === 'soon' ? 'soon' : 'live';
+        apply(false);
       })
     );
+
+    viewBtns.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        manualView = btn.dataset.view === 'list' ? 'list' : 'grid';
+        setMode(manualView);
+      })
+    );
+
+    input.addEventListener('input', () => apply(true));
+
     root.querySelector('[data-reset]')?.addEventListener('click', () => {
-      input.value = ''; category = '';
-      chips.forEach((c, i) => c.setAttribute('aria-pressed', String(i === 0)));
-      apply(); input.focus();
+      input.value = '';
+      manualView = null;
+      selectCategory(catBtns[0]);
+      input.focus();
     });
-    // Adres çubuğundaki ?kategori= ile ön seçim
+
     const pre = new URLSearchParams(location.search).get('kategori');
-    if (pre) chips.find((c) => c.dataset.cat === pre)?.click();
+    const preBtn = pre ? catBtns.find((b) => b.dataset.cat === pre) : null;
+    if (preBtn) selectCategory(preBtn);
+    else apply(false);
   }
 </script>
 
 <style>
-  .kicker { color: var(--color-brand-strong); font-weight: 700; font-size: var(--text-lead); margin-bottom: var(--space-3); }
   h2 { font-weight: 800; letter-spacing: -.03em; }
 
-  /* Giriş */
-  .ihero { padding-block: var(--space-6) var(--space-5); overflow: hidden; }
-  .ihero__grid { display: grid; gap: var(--space-5); align-items: center; }
-  @media (min-width: 75rem) { .ihero__grid { grid-template-columns: 6fr 6fr; gap: var(--space-6); } }
-  h1 { font-size: clamp(2.25rem, 1.5rem + 2.8vw, 3.75rem); line-height: 1.07; font-weight: 800; letter-spacing: -.035em; margin-bottom: var(--space-4); }
-  .ihero__intro { font-size: var(--text-lead); line-height: var(--lh-lead); max-width: 36rem; margin: 0 0 var(--space-4); }
-  .isearch { position: relative; max-width: 36rem; }
-  .isearch svg { position: absolute; left: 1.1rem; top: 50%; width: 1.35rem; height: 1.35rem; transform: translateY(-50%); fill: none; stroke: var(--color-muted); stroke-width: 2; stroke-linecap: round; pointer-events: none; }
-  .isearch input { width: 100%; min-height: 3.75rem; padding: 0 1.1rem 0 3.25rem; font: inherit; font-size: 1.0625rem; color: var(--color-text); background: #fff; border: 2px solid var(--color-text); border-radius: var(--radius); box-shadow: var(--shadow-card); }
-  .isearch input::placeholder { color: var(--color-subtle); }
-  .ihero__stats { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; color: var(--color-muted); }
-  .ihero__stats strong { color: var(--color-text); font-size: 1.25rem; font-weight: 800; margin-right: .2rem; }
+  /* Editoryal Hero Banner */
+  .ihero {
+    position: relative; overflow: hidden; isolation: isolate;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+    padding-block: clamp(2.5rem, 5vw, 4.25rem);
+  }
+  .ihero__bg {
+    position: absolute; inset: 0; z-index: -1;
+    display: flex; justify-content: flex-end; pointer-events: none;
+  }
+  .ihero__bg::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(96deg, var(--color-bg) 0%, var(--color-bg) 44%, rgb(250 245 236 / .62) 64%, rgb(250 245 236 / .08) 100%);
+  }
+  .ihero__img { width: 58%; height: 100%; object-fit: cover; object-position: center 48%; }
+  @media (max-width: 63.99rem) {
+    .ihero__img { width: 100%; opacity: .24; }
+    .ihero__bg::after { background: linear-gradient(180deg, rgb(250 245 236 / .75), var(--color-bg)); }
+  }
+  .ihero__inner { position: relative; }
+  h1 {
+    font-size: clamp(2.25rem, 1.5rem + 2.8vw, 3.75rem);
+    line-height: 1.06; font-weight: 800; letter-spacing: -.035em;
+    margin: 0 0 var(--space-3);
+  }
+  .ihero__intro {
+    font-size: var(--text-lead); line-height: var(--lh-lead);
+    color: var(--color-muted); max-width: 34rem; margin: 0;
+  }
 
-  .wall { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); transform: rotate(-3deg); }
-  @media (min-width: 48rem) { .wall { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-  @media (max-width: 74.99rem) { .wall { display: none; } }
-  .wall li { box-shadow: var(--shadow-card); border-radius: var(--radius-ctl); }
-  .wall li:nth-child(4n + 2), .wall li:nth-child(4n + 4) { transform: translateY(1.25rem); }
+  /* İki Sütunlu Dizin Düzeni (Sol Kategoriler + Sağ İçerik) */
+  .dir { padding-block: var(--space-5) var(--space-7); }
+  .dir__layout { display: grid; gap: var(--space-5); align-items: start; }
+  @media (min-width: 64rem) {
+    .dir__layout { grid-template-columns: 16.5rem minmax(0, 1fr); gap: var(--space-6); }
+  }
 
-  /* Filtre çubuğu: kaydırırken üstte kalır */
-  .dir { padding-bottom: var(--space-6); }
-  .dir__bar { position: sticky; top: var(--header-height); z-index: 20; background: rgb(250 245 236 / .94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-block: 1px solid var(--color-border); }
-  .dir__bar-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding-block: .75rem; }
-  .chips { display: flex; gap: var(--space-2); overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); flex: 1; min-width: 0; }
-  .chips::-webkit-scrollbar { display: none; }
-  .chip { flex: none; cursor: pointer; display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--color-border-strong); border-radius: var(--radius-pill); background: #fff; font-weight: 600; white-space: nowrap; transition: background-color var(--duration-1), color var(--duration-1); }
-  .chip span { font-size: .8125rem; color: var(--color-muted); font-weight: 700; }
-  .chip:hover { border-color: var(--color-text); }
-  .chip[aria-pressed='true'] { background: var(--color-text); color: #fff; border-color: var(--color-text); }
-  .chip[aria-pressed='true'] span { color: #d6d9e6; }
-  @media (forced-colors: active) { .chip[aria-pressed='true'] { outline: 3px solid CanvasText; outline-offset: 2px; } }
-  .dir__count { margin: 0; flex: none; font-size: var(--text-ui); color: var(--color-muted); font-weight: 600; }
-  @media (max-width: 47.99rem) { .dir__count { display: none; } }
+  /* Sol Sidebar */
+  .sidebar { min-width: 0; }
+  @media (min-width: 64rem) {
+    .sidebar {
+      position: sticky; top: calc(var(--header-height) + var(--space-4));
+      padding-right: var(--space-4);
+      border-right: 1px solid var(--color-border);
+    }
+  }
+  .sidebar__title {
+    font-size: 1.125rem; line-height: 1.5rem; font-weight: 800;
+    letter-spacing: -.015em; margin: 0 0 var(--space-3);
+  }
+  .catlist { list-style: none; margin: 0; padding: 0; display: grid; gap: .2rem; }
+  .catbtn {
+    width: 100%; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);
+    min-height: 2.75rem; padding: .5rem .85rem;
+    background: transparent; border: 0; border-left: 3px solid transparent; border-radius: 0 var(--radius-ctl) var(--radius-ctl) 0;
+    text-align: left; font-size: 1rem; font-weight: 500; color: var(--color-text);
+    transition: background-color var(--duration-1) var(--ease-out), border-color var(--duration-1) var(--ease-out);
+  }
+  .catbtn:hover { background: rgb(243 236 223 / .7); }
+  .catbtn[aria-pressed='true'] {
+    background: var(--color-surface);
+    border-left-color: var(--color-brand);
+    font-weight: 700;
+  }
+  .catbtn__n { font-size: .875rem; color: var(--color-muted); font-variant-numeric: tabular-nums; font-weight: 600; }
+  .catbtn[aria-pressed='true'] .catbtn__n { color: var(--color-text); font-weight: 700; }
 
-  .group { padding-top: var(--space-5); scroll-margin-top: calc(var(--header-height) + 5rem); }
-  .group[hidden] { display: none; }
-  .group__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-2) var(--space-4); margin-bottom: var(--space-4); }
-  .group__head h3 { margin: 0 0 .25rem; font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); line-height: 1.2; font-weight: 800; letter-spacing: -.025em; }
-  .group__head p { margin: 0; color: var(--color-muted); max-width: 40rem; }
-  .group__link { font-weight: 700; color: var(--color-brand-strong); text-underline-offset: .25em; padding-block: .5rem; }
-  .grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 14.5rem), 1fr)); }
-  .grid li[hidden] { display: none; }
-  @media (max-width: 29.99rem) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); } }
+  @media (max-width: 63.99rem) {
+    .sidebar__title { display: none; }
+    .sidebar__scroll {
+      overflow-x: auto; scrollbar-width: none;
+      margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter);
+    }
+    .sidebar__scroll::-webkit-scrollbar { display: none; }
+    .catlist { display: flex; gap: var(--space-2); width: max-content; }
+    .catbtn {
+      width: auto; white-space: nowrap; gap: .5rem;
+      border: 1px solid var(--color-border-strong); border-radius: var(--radius-pill);
+      background: var(--color-card); padding: 0 1rem;
+    }
+    .catbtn[aria-pressed='true'] {
+      background: var(--color-text); color: #fff; border-color: var(--color-text);
+    }
+    .catbtn[aria-pressed='true'] .catbtn__n { color: #d6d9e6; }
+  }
 
-  .empty { margin-top: var(--space-5); padding: var(--space-5); background: #fff; border: 1px dashed var(--color-border-strong); border-radius: var(--radius-lg); text-align: center; }
+  /* Sağ Ana Kolon */
+  .maincol { min-width: 0; }
+  .maincol__head {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+    gap: var(--space-2) var(--space-4); margin-bottom: var(--space-3);
+  }
+  .maincol__titles { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1rem; }
+  .maincol__titles h2 { margin: 0; font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem); line-height: 1.15; }
+  .maincol__count { font-size: var(--text-body); color: var(--color-muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+  .maincol__tools { display: flex; align-items: center; gap: var(--space-3); }
+  .catpage-link {
+    font-size: var(--text-ui); font-weight: 700; color: var(--color-brand-strong);
+    text-underline-offset: .25em;
+  }
+  .catpage-link[hidden] { display: none; }
+
+  .viewswitch {
+    display: inline-flex; padding: 3px; background: var(--color-surface);
+    border: 1px solid var(--color-border); border-radius: var(--radius-ctl);
+  }
+  .viewbtn {
+    cursor: pointer; display: grid; place-items: center;
+    width: 2.35rem; height: 2.35rem; border: 0; border-radius: var(--radius-sm);
+    background: transparent; color: var(--color-muted);
+    transition: background-color var(--duration-1), color var(--duration-1), box-shadow var(--duration-1);
+  }
+  .viewbtn svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .viewbtn:hover { color: var(--color-text); }
+  .viewbtn[aria-pressed='true'] { background: var(--color-card); color: var(--color-text); box-shadow: 0 1px 3px rgb(11 16 43 / .1); }
+
+  /* Arama Kutusu */
+  .dsearch { position: relative; margin-bottom: var(--space-4); }
+  .dsearch svg {
+    position: absolute; left: 1rem; top: 50%; width: 1.2rem; height: 1.2rem;
+    transform: translateY(-50%); fill: none; stroke: var(--color-muted); stroke-width: 2; stroke-linecap: round; pointer-events: none;
+  }
+  .dsearch input {
+    width: 100%; min-height: 3.125rem; padding: 0 1rem 0 2.85rem;
+    font: inherit; font-size: 1rem; color: var(--color-text);
+    background: var(--color-card); border: 1px solid var(--color-border-strong); border-radius: var(--radius-ctl);
+    transition: border-color var(--duration-1), box-shadow var(--duration-1);
+  }
+  .dsearch input:hover { border-color: var(--color-text); }
+  .dsearch input::placeholder { color: var(--color-subtle); }
+
+  /* Yayında / Hazırlanıyor Sekmeleri */
+  .tabs {
+    display: flex; gap: var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: var(--space-3);
+  }
+  .tab {
+    position: relative; cursor: pointer; background: none; border: 0;
+    min-height: 2.75rem; padding: 0 .15rem .75rem;
+    font-size: 1rem; font-weight: 600; color: var(--color-muted);
+    transition: color var(--duration-1);
+  }
+  .tab:hover { color: var(--color-text); }
+  .tab[aria-selected='true'] { color: var(--color-text); font-weight: 700; }
+  .tab[aria-selected='true']::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: -1px;
+    height: 3px; background: var(--color-brand); border-radius: 3px 3px 0 0;
+  }
+
+  /* Sağlayıcı Listesi — Hibrit: Liste (≤8) ve Kart Izgarası (>8) */
+  .plist { list-style: none; margin: 0; padding: 0; }
+  .plist li[hidden] { display: none; }
+
+  /* LİSTE MODU (Ajans Mockup'ı: Logo | Açıklama | →) */
+  .plist[data-mode='list'] { display: grid; }
+  .plist[data-mode='list'] .pitem {
+    position: relative; display: grid;
+    grid-template-columns: 11.5rem 1fr auto; align-items: center; gap: var(--space-4);
+    padding: 1.35rem 1rem;
+    border-bottom: 1px solid var(--color-border);
+    border-radius: var(--radius-ctl);
+    transition: background-color var(--duration-1) var(--ease-out);
+  }
+  .plist[data-mode='list'] .pitem:not(.pitem--soon):hover,
+  .plist[data-mode='list'] .pitem:focus-within { background: rgb(255 255 255 / .75); }
+  .plist[data-mode='list'] .pitem__logo { padding-right: var(--space-4); border-right: 1px solid var(--color-border); }
+  .plist[data-mode='list'] .pitem__logo :global(.plogo) { background: transparent; border: 0; padding: 0; height: 2.75rem; width: 9.5rem; justify-items: start; }
+  .plist[data-mode='list'] .pitem__logo :global(.plogo img) { max-height: 2.25rem; max-width: 9rem; object-position: left center; }
+  .plist[data-mode='list'] .pitem__kind { display: none; }
+  .plist[data-mode='list'] .pitem__body { display: grid; gap: .15rem; min-width: 0; }
+  .plist[data-mode='list'] h3 { margin: 0; font-size: 1.0625rem; line-height: 1.4rem; font-weight: 700; }
+  .plist[data-mode='list'] .pitem__blurb { margin: 0; font-size: 1rem; color: var(--color-muted); }
+  @media (max-width: 47.99rem) {
+    .plist[data-mode='list'] .pitem { grid-template-columns: 1fr auto; gap: .5rem var(--space-3); padding-inline: .25rem; }
+    .plist[data-mode='list'] .pitem__logo { grid-column: 1 / -1; border-right: 0; padding-right: 0; }
+  }
+
+  /* KART IZGARASI MODU (Çok öğeli kategoriler: Tüm bağlantılar / Ödeme) */
+  .plist[data-mode='grid'] {
+    display: grid; gap: var(--space-3);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14.5rem), 1fr));
+    padding-top: var(--space-2);
+  }
+  .plist[data-mode='grid'] .pitem {
+    position: relative; display: grid; grid-template-rows: auto 1fr; gap: var(--space-3);
+    height: 100%; padding: var(--space-3);
+    background: var(--color-card); border: 1px solid var(--color-border); border-radius: var(--radius);
+    box-shadow: var(--surface-highlight), 0 1px 2px rgb(11 16 43 / .04);
+    transition: border-color var(--duration-1), box-shadow var(--duration-2) var(--ease-out), transform var(--duration-2) var(--ease-out);
+  }
+  .plist[data-mode='grid'] .pitem:not(.pitem--soon):hover,
+  .plist[data-mode='grid'] .pitem:focus-within {
+    border-color: var(--color-text);
+    box-shadow: var(--surface-highlight), var(--shadow-card);
+    transform: translateY(-2px);
+  }
+  .plist[data-mode='grid'] .pitem__body { display: grid; align-content: start; gap: .2rem; padding-right: 1.5rem; }
+  .plist[data-mode='grid'] .pitem__kind { font-size: .8125rem; line-height: 1.25rem; color: var(--color-muted); font-weight: 600; }
+  .plist[data-mode='grid'] h3 { margin: 0; font-size: 1.0625rem; line-height: 1.45rem; letter-spacing: -.01em; }
+  .plist[data-mode='grid'] .pitem__blurb { margin: .1rem 0 0; font-size: var(--text-ui); line-height: 1.375rem; color: var(--color-muted); }
+  .plist[data-mode='grid'] .pitem__arrow { position: absolute; right: var(--space-3); bottom: var(--space-3); }
+  .plist[data-mode='grid'] .pitem--soon { background: transparent; border-style: dashed; box-shadow: none; }
+  .plist[data-mode='grid'] .pitem__badge { position: absolute; right: var(--space-3); top: var(--space-3); }
+  @media (max-width: 29.99rem) {
+    .plist[data-mode='grid'] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+  }
+
+  /* Ortak öğe stilleri */
+  .pitem h3 a { text-decoration: none; }
+  .pitem h3 a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; cursor: pointer; }
+  .pitem__arrow { font-size: 1.25rem; color: var(--color-text); transition: transform var(--duration-1) var(--ease-out), color var(--duration-1); }
+  .pitem:hover .pitem__arrow { transform: translateX(4px); color: var(--color-brand-strong); }
+  .pitem--soon :global(.plogo) { opacity: .72; filter: grayscale(1); }
+  .pitem__badge {
+    background: var(--color-night); color: #fff; font-size: .75rem; font-weight: 700;
+    padding: .2rem .65rem; border-radius: var(--radius-pill); white-space: nowrap;
+  }
+
+  .dir__foot {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .85rem;
+    margin: var(--space-4) 0 0; padding-top: var(--space-3);
+    font-size: 1rem; color: var(--color-muted);
+  }
+  .dir__foot a {
+    font-weight: 700; color: var(--color-brand-strong); text-decoration: none;
+    display: inline-flex; align-items: center; gap: .25rem;
+  }
+  .dir__foot a:hover { text-decoration: underline; text-underline-offset: .25em; }
+
+  .empty { margin-top: var(--space-4); padding: var(--space-5); background: var(--color-card); border: 1px dashed var(--color-border-strong); border-radius: var(--radius-lg); text-align: center; }
   .empty[hidden] { display: none; }
   .empty__title { font-size: var(--text-h3); line-height: var(--lh-h3); font-weight: 800; margin-bottom: var(--space-2); }
   .empty p { color: var(--color-muted); max-width: 36rem; margin-inline: auto; }
@@ -283,7 +620,12 @@ const searchKey = (s: string) => s.toLocaleLowerCase('tr');
   .empty a { font-weight: 700; color: var(--color-brand-strong); text-underline-offset: .25em; }
 
   /* Bağlantı adımları */
-  .steps { background: var(--color-night); color: #fff; padding-block: var(--section-y); }
+  .steps {
+    background-color: var(--color-night);
+    background-image: radial-gradient(rgb(255 255 255 / .05) 1px, transparent 1px);
+    background-size: 28px 28px;
+    color: #fff; padding-block: var(--section-y);
+  }
   .steps__head { max-width: 44rem; margin-bottom: var(--space-5); }
   .steps__head p { font-size: var(--text-lead); line-height: var(--lh-lead); color: #d6d9e6; margin: 0; }
   .steps__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--grid-gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); counter-reset: s; }
@@ -298,7 +640,7 @@ const searchKey = (s: string) => s.toLocaleLowerCase('tr');
   .monitor__grid { display: grid; gap: var(--space-5); align-items: center; }
   @media (min-width: 75rem) { .monitor__grid { grid-template-columns: 5fr 7fr; gap: var(--space-6); } }
   .monitor__body { font-size: var(--text-lead); line-height: var(--lh-lead); max-width: 32rem; margin: 0; }
-  .mpanel { margin: 0; background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: clamp(1rem, 2.5vw, 1.75rem); box-shadow: var(--shadow-float); font-size: var(--text-ui); line-height: var(--lh-ui); }
+  .mpanel { margin: 0; background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: clamp(1rem, 2.5vw, 1.75rem); box-shadow: var(--surface-highlight), var(--shadow-elevated); font-size: var(--text-ui); line-height: var(--lh-ui); }
   .mpanel__stats { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
   @media (min-width: 40rem) { .mpanel__stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .mpanel__stats div { border: 1px solid var(--color-border); border-radius: var(--radius-ctl); padding: .85rem 1rem; }
@@ -311,27 +653,32 @@ const searchKey = (s: string) => s.toLocaleLowerCase('tr');
   .state--warn { background: var(--color-warning-soft); color: var(--color-brand-strong); }
   .mpanel figcaption { margin-top: .9rem; font-size: .8125rem; color: var(--color-muted); text-align: right; }
 
-  /* Eksik sağlayıcı */
-  .missing { background: var(--color-surface); padding-block: var(--space-6); }
-  .missing__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4) var(--space-6); }
-  .missing h2 { margin-bottom: var(--space-2); }
-  .missing p { margin: 0; max-width: 44rem; font-size: var(--text-lead); line-height: var(--lh-lead); color: var(--color-muted); }
-  .missing__btn { flex: none; display: inline-flex; align-items: center; gap: .6rem; min-height: 3.5rem; padding: 0 1.75rem; background: var(--color-primary); color: #fff; border-radius: var(--radius-ctl); font-weight: 700; font-size: 1.125rem; text-decoration: none; }
-  .missing__btn:hover { background: var(--color-primary-hover); }
-
   /* SSS */
-  .ifaq { padding-block: var(--space-6); }
+  .ifaq { padding-block: var(--space-6); border-top: 1px solid var(--color-border); }
   .ifaq__grid { display: grid; gap: var(--space-4); }
-  @media (min-width: 64rem) { .ifaq__grid { grid-template-columns: 5fr 7fr; gap: var(--space-6); } }
+  @media (min-width: 64rem) {
+    .ifaq__grid { grid-template-columns: 5fr 7fr; gap: var(--space-6); }
+    .ifaq h2 { position: sticky; top: calc(var(--header-height) + var(--space-5)); align-self: start; }
+  }
   .ifaq h2 { margin: 0; }
-  .ifaq__list { border-top: 1px solid var(--color-text); }
-  details { border-bottom: 1px solid var(--color-border); }
-  summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-4) 0; }
+  .ifaq__list { border-top: 1px solid var(--color-border); transition: border-color var(--duration-1) var(--ease-out); }
+  .ifaq__list:has(> details:first-child[open]) { border-top-color: transparent; }
+  details {
+    border-bottom: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding-inline: var(--space-3);
+    margin-inline: calc(-1 * var(--space-3));
+    transition: background-color var(--duration-1) var(--ease-out), box-shadow var(--duration-1) var(--ease-out), border-color var(--duration-1) var(--ease-out);
+  }
+  details:not([open]):hover { background: rgb(255 255 255 / .5); }
+  details[open] { background: var(--color-card); border-bottom-color: transparent; box-shadow: var(--shadow-card); }
+  summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-4) 0; min-height: 2.75rem; }
   summary::-webkit-details-marker { display: none; }
-  summary h3 { margin: 0; font-size: var(--text-lead); line-height: var(--lh-lead); }
-  .ifaq__icon { flex: none; width: 1.25rem; height: 1.25rem; position: relative; }
+  .ifaq__q { font-size: var(--text-lead); line-height: var(--lh-lead); font-weight: 700; letter-spacing: -.01em; }
+  .ifaq__icon { flex: none; width: 1.25rem; height: 1.25rem; position: relative; transition: color var(--duration-1) var(--ease-out); }
   .ifaq__icon::before, .ifaq__icon::after { content: ''; position: absolute; left: 0; right: 0; top: calc(50% - 1px); height: 2px; background: currentColor; transition: transform var(--duration-2) var(--ease-out); }
   .ifaq__icon::after { transform: rotate(90deg); }
+  summary:hover .ifaq__icon, details[open] .ifaq__icon { color: var(--color-brand); }
   details[open] .ifaq__icon::after { transform: rotate(0); }
   details p { color: var(--color-muted); padding-bottom: var(--space-4); margin: 0; max-width: 42rem; }
 </style>

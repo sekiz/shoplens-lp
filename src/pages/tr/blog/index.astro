@@ -1,11 +1,14 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import CtaBand from '@/components/CtaBand.astro';
 import { blogMeta as b, formatDate, getPosts, postPath, readingMinutes, categorySlug } from '@/lib/blog';
 import { blogNode } from '@/lib/schema';
+import { blogVisuals } from '@/data/visuals';
 
 const posts = await getPosts();
 const [lead, ...rest] = posts;
+const leadVisual = lead ? blogVisuals[lead.id] : undefined;
 const categories = [...new Set(posts.map((p) => p.data.category))];
 const crumbs = [{ name: 'Ana sayfa', path: '/tr/' }, { name: b.title, path: b.path }];
 const node = blogNode(Astro.site!, b.seo.title, b.seo.description, posts.map((p) => ({ title: p.data.title, path: postPath(p) })));
@@ -43,21 +46,37 @@ const node = blogNode(Astro.site!, b.seo.title, b.seo.description, posts.map((p)
             <p class="post__desc">{lead.data.summary}</p>
             <span class="post__more" aria-hidden="true">Yazıyı oku <span class="post__arrow">→</span></span>
           </div>
-          <div class="post__art" aria-hidden="true"><span></span><span></span></div>
+          <div class="post__art">
+            {leadVisual ? (
+              <Image src={leadVisual.src} alt={leadVisual.alt} widths={[640, 960]} sizes="(min-width: 64rem) 42vw, 100vw" loading="eager" fetchpriority="high" class="post__lead-img" />
+            ) : (
+              <span aria-hidden="true"></span>
+            )}
+          </div>
         </article>
       )}
 
       <ul class="grid">
-        {rest.map((p, i) => (
-          <li data-cat={categorySlug(p.data.category)} data-reveal style={`--reveal-delay: ${Math.min(i, 5) * 60}ms`}>
-            <article class="post">
-              <p class="post__meta"><span class="post__cat">{p.data.category}</span><span>{readingMinutes(p.body)} dk okuma</span></p>
-              <h2><a href={postPath(p)}>{p.data.title}</a></h2>
-              <p class="post__desc">{p.data.description}</p>
-              <p class="post__date"><time datetime={p.data.pubDate.toISOString()}>{formatDate(p.data.pubDate)}</time></p>
-            </article>
-          </li>
-        ))}
+        {rest.map((p, i) => {
+          const vis = blogVisuals[p.id];
+          return (
+            <li data-cat={categorySlug(p.data.category)} data-reveal style={`--reveal-delay: ${Math.min(i, 5) * 60}ms`}>
+              <article class:list={['post', { 'post--media': !!vis }]}>
+                {vis && (
+                  <div class="post__thumb">
+                    <Image src={vis.src} alt={vis.alt} widths={[480, 768]} sizes="(min-width: 64rem) 30vw, 100vw" loading="lazy" class="post__thumb-img" />
+                  </div>
+                )}
+                <div class="post__content">
+                  <p class="post__meta"><span class="post__cat">{p.data.category}</span><span>{readingMinutes(p.body)} dk okuma</span></p>
+                  <h2><a href={postPath(p)}>{p.data.title}</a></h2>
+                  <p class="post__desc">{p.data.description}</p>
+                  <p class="post__date"><time datetime={p.data.pubDate.toISOString()}>{formatDate(p.data.pubDate)}</time></p>
+                </div>
+              </article>
+            </li>
+          );
+        })}
       </ul>
       <p class="feed"><a href="/tr/blog/rss.xml">RSS ile takip et</a></p>
     </div>
@@ -139,6 +158,14 @@ const node = blogNode(Astro.site!, b.seo.title, b.seo.description, posts.map((p)
     box-shadow: var(--surface-highlight), var(--shadow-elevated);
     transform: translateY(-2px);
   }
+  .post--media { padding: 0; overflow: hidden; grid-template-rows: auto 1fr; }
+  .post__thumb { overflow: hidden; aspect-ratio: 3 / 2; background: var(--color-surface); border-bottom: 1px solid var(--color-border); }
+  .post__thumb-img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--duration-2) var(--ease-out); }
+  .post:hover .post__thumb-img, .post:focus-within .post__thumb-img { transform: scale(1.03); }
+  .post__content { display: grid; align-content: start; gap: var(--space-2); padding: var(--space-4); }
+  .post__lead-img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform var(--duration-2) var(--ease-out); }
+  .post--lead:hover .post__lead-img, .post--lead:focus-within .post__lead-img { transform: scale(1.03); }
+
   .post h2 { margin: 0; font-size: var(--text-h3); line-height: var(--lh-h3); letter-spacing: -.02em; }
   .post h2 a { text-decoration: none; }
   /* Kartın tamamı tıklanabilir; bağlantı adı başlıktır */
