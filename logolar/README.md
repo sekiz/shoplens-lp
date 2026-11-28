@@ -83,12 +83,81 @@ Logolar ticari markadır. Kullanımları ilgili markanın logo kullanım koşull
 | `hepsiburada.svg` | Wikimedia Commons › File:Hepsiburada logo official.svg | Hepsiburada (yayında) | Vektör sürüm |
 | `etsy.svg` | Wikimedia Commons › File:Etsy logo.svg | Etsy (yayında) | Vektör sürüm |
 
+## ikas.com kaynaklı logolar (`logolar/ikas/`)
+
+ikas’ın entegrasyon sayfalarındaki görseller (entegrasyonlar, sanal POS, kargo, e-fatura, ön muhasebe, pazaryeri, pazarlama, yönetim). Renklere dokunulmadı.
+Çoğu 360×360 piksel kare görseldir; ilk turda inenler WebP’den PNG’ye çevrildi (pikseller aynı), sonrakiler WebP olarak bırakıldı.
+
+| Dosya | Marka | Kaynak | ShopiLens dizininde | Not |
+|---|---|---|---|---|
+| `ikas/akinsoft-wolvox.png` | Akınsoft Wolvox | ikas.com › 2023/01/wolvox.png | — |  |
+| `ikas/amazon.png` | Amazon | ikas.com › 2024/03/amazon.png | Amazon (yakında) |  |
+| `ikas/amazon-turkiye.png` | Amazon Türkiye | ikas.com › 2024/03/amazon.png | — |  |
+| `ikas/aras-kargo.svg` | Aras Kargo | ikas.com › 2023/09/aras-kargo150x150-01.svg | Aras Kargo (yakında) |  |
+| `ikas/birfatura.svg` | BirFatura | ikas.com › 2023/09/birfatura.svg | — |  |
+| `ikas/bizim-hesap.svg` | Bizim Hesap | ikas.com › 2023/09/bizimhesap.svg | — |  |
+| `ikas/cookieyes-cookie-banner.webp` | CookieYes - Cookie Banner | ikas.com › 2023/01/cookieyes.webp | — |  |
+| `ikas/dhl-ecommerce.webp` | DHL eCommerce | ikas.com › 2025/06/dhl-ecommerce.webp | — |  |
+| `ikas/dia.webp` | DİA | ikas.com › 2023/01/dia-entegrasyonu.webp | DİA (yakında) |  |
+| `ikas/edm-bilisim.webp` | EDM Bilişim | ikas.com › 2023/01/edm.webp | — |  |
+| `ikas/etsy.png` | Etsy | ikas.com › 2024/03/etsy.png | Etsy (yayında) |  |
+| `ikas/euromsg-express.webp` | euromsg express | ikas.com › 2023/01/euromsg_express.webp | — |  |
+| `ikas/gizsoft.png` | GizSoft | ikas.com › 2023/11/gizsoft.png | — |  |
+| `ikas/greenstory.webp` | GreenStory | ikas.com › 2023/01/greenstory.webp | — |  |
+| `ikas/hepsiburada.png` | Hepsiburada | ikas.com › 2023/01/hepsiburada.webp | Hepsiburada (yayında) |  |
+| `ikas/hepsiburada-rozet.png` | HepsiBurada | ikas.com › 2023/01/HepsiBurada.png | — | ikas arayüz rozeti: logo + etiket birlikte |
+| `ikas/hepsijet.png` | HepsiJet | ikas.com › 2024/01/hepsijet.png | HepsiJET (yakında) |  |
+| `ikas/hoppa.png` | Hoppa (powered by Elekse) | ikas.com › 2026/01/3x-1.png | — |  |
+| `ikas/iyzico.webp` | iyzico | ikas.com › 2026/06/iyzico.webp | iyzico (yayında) |  |
+| `ikas/jet-stok.webp` | Jet Stok | ikas.com › 2024/11/Jetstok-2.webp | — |  |
+| `ikas/jivochat.png` | JivoChat | ikas.com › 2023/01/jivochat.webp | — |  |
+| `ikas/jivochat-rozet.png` | JivoChat | ikas.com › 2023/01/JivoChat.png | — | ikas arayüz rozeti: logo + etiket birlikte |
+| `ikas/kolay-gelsin.png` | Kolay Gelsin | ikas.com › 2024/01/kolaygelsin.png | — |  |
+| `ikas/link-bilgisayar.webp` | Link Bilgisayar | ikas.com › 2024/11/Link-Bilgisayar-1.webp | — |  |
+| `ikas/livechat.png` | LiveChat+ | ikas.com › 2023/01/livechat.webp | — |  |
+| `ikas/logo.png` | Logo | ikas.com › 2023/01/logo-1.png | Logo (yakında) |  |
+| `ikas/logo-rozet.png` | Logo | ikas.com › 2023/01/Logo.png | — | ikas arayüz rozeti: logo + etiket birlikte |
+| `ikas/microsoft-dynamics.webp` | Microsoft Dynamics | ikas.com › 2023/10/microsoft-dynamics.webp | — |  |
+| `ikas/mikro-rozet.png` | Mikro | ikas.com › 2023/01/Mikro.png | — | ikas arayüz rozeti: logo + etiket birlikte |
+| `ikas/mikro-yazilim.png` | Mikro Yazılım | ikas.com › 2023/01/mikro-1.png | Mikro (yakında) |  |
+| `ikas/mng-rozet.png` | Mng | ikas.com › 2023/01/Mng.png | MNG Kargo (yakında) | ikas arayüz rozeti: logo + etiket birlikte |
+| `ikas/moka-united.webp` | Moka United | ikas.com › 2025/08/moka-united.webp | Moka (yayında) |  |
+| `ikas/navlungo.png` | Navlungo | ikas.com › 2023/01/navlungo.webp | — |  |
+| `ikas/nebim.svg` | Nebim | ikas.com › 2023/01/nebim-entegrasyonu.svg | — |  |
+| `ikas/netgsm.png` | Netgsm | ikas.com › 2023/01/netgsm.webp | — |  |
+| `ikas/netgsm-netiys.webp` | Netgsm NetIYS | ikas.com › 2023/01/netgsm_iys.webp | — |  |
+| `ikas/netsis.jpg` | Netsis | ikas.com › 2023/10/netsis.webp | Netsis (yakında) | Koyu zeminli sürüm |
+| `ikas/oplog.jpg` | Oplog | ikas.com › 2023/09/oplog_black-01.webp | — | Siyah kare görünüyor; kullanılmamalı |
+| `ikas/parasut.png` | Paraşüt | ikas.com › 2023/01/parasut.webp | Paraşüt (yayında) |  |
+| `ikas/parasut-rozet.png` | Parasut | ikas.com › 2023/01/Parasut.png | — | ikas arayüz rozeti: logo + etiket birlikte |
+| `ikas/paratika.png` | Paratika | ikas.com › 2025/08/paratika.webp | Paratika (yayında) |  |
+| `ikas/paytr.png` | PayTR | ikas.com › 2025/08/paytr.webp | PayTR (yayında) |  |
+| `ikas/pdf-invoices.webp` | PDF Invoices | ikas.com › 2023/01/pdf_invoices.webp | — |  |
+| `ikas/personaclick.webp` | PersonaClick | ikas.com › 2023/01/persona_click.webp | — |  |
+| `ikas/prapazar.webp` | Prapazar | ikas.com › 2024/11/Prepazar-1-1.webp | — |  |
+| `ikas/qnb-esolutions.png` | QNB eSolutions | ikas.com › 2023/01/qnb_e_finans.webp | — |  |
+| `ikas/sendcloud.webp` | Sendcloud | ikas.com › 2023/01/sendcloud.webp | — |  |
+| `ikas/sendcloud-rozet.png` | Sendcloud | ikas.com › 2023/01/Sendcloud.png | — | ikas arayüz rozeti: logo + etiket birlikte |
+| `ikas/sentos.png` | Sentos | ikas.com › 2023/10/sentos.webp | — |  |
+| `ikas/shipentegra.jpg` | ShipEntegra | ikas.com › 2023/09/shipentegra_color-01.webp | — |  |
+| `ikas/sovos.png` | Sovos | ikas.com › 2024/11/Sovos-Logo.webp | — |  |
+| `ikas/tami.png` | Tami | ikas.com › 2025/08/tami.webp | Tami (yayında) |  |
+| `ikas/trendyol.png` | Trendyol | ikas.com › 2023/01/trendyol.webp | Trendyol (yayında) |  |
+| `ikas/trendyol-rozet.png` | Trendyol | ikas.com › 2023/01/Trendyol.png | — | ikas arayüz rozeti: logo + etiket birlikte |
+| `ikas/ups-kargo.webp` | UPS Kargo | ikas.com › 2023/01/ups.webp | — |  |
+| `ikas/ups-rozet.png` | Ups | ikas.com › 2023/01/Ups.png | — | ikas arayüz rozeti: logo + etiket birlikte |
+| `ikas/uyumsoft.png` | Uyumsoft | ikas.com › 2023/01/uyumsoft.png | — |  |
+| `ikas/yurtici-kargo.png` | Yurtiçi Kargo | ikas.com › 2023/01/yurtici.webp | Yurtiçi Kargo (yakında) |  |
+| `ikas/yurtici-rozet.png` | Yurtici | ikas.com › 2023/01/Yurtici.png | — | ikas arayüz rozeti: logo + etiket birlikte |
+| `ikas/zapier.png` | Zapier | ikas.com › 2023/10/zapier.webp | — |  |
+| `ikas/zirve-mikrogrup.webp` | Zirve Mikrogrup | ikas.com › 2023/10/zirve-mikrogrup.webp | — |  |
+
 ## ShopiLens dizininde olup logosu henüz toplanamayanlar
 
-Shopiverse’te bulunmuyorlar. Wikimedia arama servisi bu ortamdan gelen istekleri hız sınırına taktığı için oradan da alınamadı.
+Shopiverse ve ikas sayfalarında bulunmuyorlar.
 
 - **Pazaryeri:** n11, Çiçeksepeti, Pazarama
-- **Banka sanal POS’ları:** Akbank, Albaraka Türk, Alternatif Bank, Anadolubank, Denizbank, Garanti BBVA, Halkbank, ING Bank, İş Bankası, Kuveyt Türk, QNB Finansbank, Şekerbank, TEB, Türkiye Finans, Vakıfbank, Yapı Kredi, Ziraat Bankası
-- **Ödeme hizmetleri:** Ahlpay, Cardplus, Hepsipay, iPara, IQmoney, iyzico, Lidio, Moka, ParamPos, Paratika, Parolapara, PayBull, Payten MSU, PayTR, PayU, QNBpay, Tami, Tosla, VakıfPayS, Vepara, ZiraatPay
-- **Kargo:** Yurtiçi Kargo, MNG Kargo, PTT Kargo, Sürat Kargo, HepsiJET
+- **Banka sanal POS’ları (17):** Akbank, Albaraka Türk, Alternatif Bank, Anadolubank, Denizbank, Garanti BBVA, Halkbank, ING Bank, İş Bankası, Kuveyt Türk, QNB Finansbank, Şekerbank, TEB, Türkiye Finans, Vakıfbank, Yapı Kredi, Ziraat Bankası
+- **Ödeme hizmetleri (16):** Ahlpay, Cardplus, Hepsipay, iPara, IQmoney, Lidio, ParamPos, Parolapara, PayBull, Payten MSU, PayU, QNBpay, Tosla, VakıfPayS, Vepara, ZiraatPay
+- **Kargo:** PTT Kargo, Sürat Kargo (MNG Kargo yalnız rozet olarak var)
 - **Yapay zekâ:** Google Gemini, OpenAI, Wiro
