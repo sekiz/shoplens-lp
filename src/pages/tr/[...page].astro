@@ -13,9 +13,9 @@ import type { PageContent } from '@/data/content/schema';
 import { pendingPages, type PendingPage } from '@/data/pending';
 import { primaryCta } from '@/lib/cta';
 
-const toParam = (path: string) => path.replace(/^\/tr\//, '').replace(/\/$/, '');
-
 export const getStaticPaths = (() => {
+  // getStaticPaths ayrı kapsamda çalışır; yardımcı fonksiyon içeride tanımlanmalı.
+  const toParam = (path: string) => path.replace(/^\/tr\//, '').replace(/\/$/, '');
   const written = new Set(contentPages.map((p) => toParam(p.path)));
   return [
     ...contentPages.map((content) => ({ params: { page: toParam(content.path) }, props: { content } })),
