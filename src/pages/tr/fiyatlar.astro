@@ -21,7 +21,7 @@ const crumbs = [{ name: 'Ana sayfa', path: '/tr/' }, { name: 'Fiyatlar', path: p
       <h1 id="sayfa-baslik">{p.h1}</h1>
       <p class="phero__intro">{p.intro}</p>
       <EditorNote note={`ÖNERİ FİYATLAR — ticari onay bekliyor. ${p.openItems.join(' · ')}`} />
-      <ul class="principles">
+      <ul class="principles" data-reveal>
         {p.principles.map((x) => (
           <li><strong>{x.title}</strong><span>{x.body}</span></li>
         ))}
@@ -33,8 +33,12 @@ const crumbs = [{ name: 'Ana sayfa', path: '/tr/' }, { name: 'Fiyatlar', path: p
     <div class="container">
       <h2 id="paketler-baslik" class="visually-hidden">{p.plansTitle}</h2>
       <ul class="plans__grid">
-        {plans.map((plan) => (
-          <li class:list={['plan', { 'plan--rec': plan.recommended, 'plan--custom': plan.monthly === null }]}>
+        {plans.map((plan, i) => (
+          <li
+            class:list={['plan', { 'plan--rec': plan.recommended, 'plan--custom': plan.monthly === null }]}
+            data-reveal
+            style={`--reveal-delay:${i * 70}ms`}
+          >
             <article aria-labelledby={`paket-${plan.id}`}>
               <header class="plan__head">
                 <h3 id={`paket-${plan.id}`}>{plan.name}</h3>
@@ -78,35 +82,37 @@ const crumbs = [{ name: 'Ana sayfa', path: '/tr/' }, { name: 'Fiyatlar', path: p
       </div>
 
       {compare.map((g, gi) => (
-        <div class="group">
+        <div class="group" data-reveal>
           <div class="group__info">
             <h3 id={`grup-${gi}`}>{g.title}</h3>
             <p>{g.body}</p>
             <a class="more" href={g.href}>{g.linkLabel}<span aria-hidden="true"> →</span></a>
           </div>
-          <div class="group__table" tabindex="0" role="region" aria-labelledby={`grup-${gi}`}>
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col"><span class="visually-hidden">Yetenek</span></th>
-                  {plans.map((pl) => <th scope="col">{pl.name}</th>)}
-                </tr>
-              </thead>
-              <tbody>
-                {g.rows.map((r) => (
+          <div class="group__table-wrap">
+            <div class="group__table" tabindex="0" role="region" aria-labelledby={`grup-${gi}`}>
+              <table>
+                <thead>
                   <tr>
-                    <th scope="row">{r.label}</th>
-                    {r.cells.map((c) => (
-                      <td>
-                        {c === true && <><span class="yes" aria-hidden="true"></span><span class="visually-hidden">{p.included}</span></>}
-                        {c === false && <><span class="no" aria-hidden="true"></span><span class="visually-hidden">{p.notIncluded}</span></>}
-                        {typeof c === 'string' && c}
-                      </td>
-                    ))}
+                    <th scope="col"><span class="visually-hidden">Yetenek</span></th>
+                    {plans.map((pl) => <th scope="col">{pl.name}</th>)}
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {g.rows.map((r) => (
+                    <tr>
+                      <th scope="row">{r.label}</th>
+                      {r.cells.map((c) => (
+                        <td>
+                          {c === true && <><span class="yes" aria-hidden="true"></span><span class="visually-hidden">{p.included}</span></>}
+                          {c === false && <><span class="no" aria-hidden="true"></span><span class="visually-hidden">{p.notIncluded}</span></>}
+                          {typeof c === 'string' && c}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       ))}
@@ -114,19 +120,19 @@ const crumbs = [{ name: 'Ana sayfa', path: '/tr/' }, { name: 'Fiyatlar', path: p
   </section>
 
   <section class="notes" aria-labelledby="notlar-baslik">
-    <div class="container notes__grid">
+    <div class="container notes__grid" data-reveal>
       <h2 id="notlar-baslik">{p.notesTitle}</h2>
       <ul>{p.notes.map((n) => <li>{n}</li>)}</ul>
     </div>
   </section>
 
   <section class="pfaq" aria-labelledby="sss-baslik">
-    <div class="container pfaq__grid">
+    <div class="container pfaq__grid" data-reveal>
       <h2 id="sss-baslik">Sık sorulan sorular</h2>
       <div class="pfaq__list">
         {p.faq.map((f) => (
           <details>
-            <summary><h3>{f.q}</h3><span class="pfaq__icon" aria-hidden="true"></span></summary>
+            <summary><span class="pfaq__q">{f.q}</span><span class="pfaq__icon" aria-hidden="true"></span></summary>
             <p>{f.a}</p>
           </details>
         ))}
@@ -158,16 +164,51 @@ const crumbs = [{ name: 'Ana sayfa', path: '/tr/' }, { name: 'Fiyatlar', path: p
   /* Paket kartları */
   .plans { padding-block: var(--space-4) var(--space-6); }
   .plans__grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr)); align-items: stretch; }
-  .plan { display: grid; background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
+  .plan {
+    display: grid;
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-elevated), var(--surface-highlight);
+    transition: opacity var(--duration-reveal) var(--ease-out), transform var(--duration-2) var(--ease-out), box-shadow var(--duration-2) var(--ease-out), border-color var(--duration-1) var(--ease-out);
+  }
+  .plan:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-float), var(--surface-highlight);
+  }
   .plan article { display: grid; grid-template-rows: auto auto auto auto auto 1fr; align-content: start; padding: var(--space-4); }
-  .plan--rec { border: 2px solid var(--color-brand); box-shadow: 0 1.25rem 3rem rgb(255 70 12 / .16); }
-  .plan--custom { background: var(--color-night); color: #fff; border-color: var(--color-night); }
-  .plan__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: 2rem; }
+  .plan--rec {
+    border-color: transparent;
+    box-shadow: 0 0 0 2px var(--color-brand), 0 1.25rem 3rem rgb(255 70 12 / .16), var(--surface-highlight);
+  }
+  .plan--rec:hover {
+    box-shadow: 0 0 0 2px var(--color-brand), 0 1.75rem 3.5rem rgb(255 70 12 / .22), var(--surface-highlight);
+  }
+  .plan--custom {
+    background-color: var(--color-night);
+    background-image: radial-gradient(rgb(255 255 255 / .055) 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--color-primary-contrast);
+    border-color: var(--color-night);
+    box-shadow: var(--shadow-dark), var(--surface-highlight-dark);
+  }
+  .plan--custom:hover {
+    box-shadow: 0 28px 72px rgb(0 0 0 / .48), 0 4px 12px rgb(0 0 0 / .28), var(--surface-highlight-dark);
+  }
+  .plan__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: 2.25rem; }
   .plan h3 { margin: 0; font-size: 1.75rem; line-height: 2rem; font-weight: 800; letter-spacing: -.03em; }
   .plan__badge { background: var(--color-brand-soft); color: var(--color-brand-strong); font-weight: 700; font-size: var(--text-ui); padding: .2rem .7rem; border-radius: var(--radius-pill); }
   .plan__tag { margin: var(--space-2) 0 0; color: var(--color-muted); min-height: 3.5rem; }
   .plan--custom .plan__tag { color: #c9cddd; }
-  .plan__price { margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--color-border); }
+  .plan__price {
+    margin-top: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-border);
+    min-height: 7rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
   .plan--custom .plan__price { border-color: rgb(255 255 255 / .18); }
   .plan__amount { margin: 0; display: flex; align-items: baseline; gap: .35rem; }
   .plan__num { font-size: clamp(2.25rem, 1.9rem + 1vw, 2.75rem); line-height: 1.1; font-weight: 800; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
@@ -175,12 +216,30 @@ const crumbs = [{ name: 'Ana sayfa', path: '/tr/' }, { name: 'Fiyatlar', path: p
   .plan--custom .plan__per { color: #c9cddd; }
   .plan__year { margin: .35rem 0 0; font-size: var(--text-ui); line-height: var(--lh-ui); color: var(--color-muted); }
   .plan--custom .plan__year { color: #c9cddd; }
-  .plan__cta { margin-top: var(--space-4); display: inline-flex; justify-content: center; align-items: center; min-height: 3rem; padding: 0 1rem; border-radius: var(--radius-ctl); font-weight: 700; text-decoration: none; border: 2px solid var(--color-text); color: var(--color-text); transition: background-color var(--duration-1), color var(--duration-1); }
-  .plan__cta:hover { background: var(--color-text); color: #fff; }
-  .plan__cta--solid { background: var(--color-primary); color: #fff; }
-  .plan__cta--solid:hover { background: var(--color-primary-hover); }
+  .plan__cta {
+    margin-top: var(--space-4);
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 3rem;
+    padding: 0 1rem;
+    border-radius: var(--radius-ctl);
+    font-weight: 700;
+    text-decoration: none;
+    border: 2px solid var(--color-text);
+    color: var(--color-text);
+    transition: background-color var(--duration-1) var(--ease-out), color var(--duration-1) var(--ease-out), border-color var(--duration-1) var(--ease-out), transform var(--duration-1) var(--ease-out), box-shadow var(--duration-1) var(--ease-out);
+  }
+  .plan__cta:hover {
+    background: var(--color-text);
+    color: var(--color-primary-contrast);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-card);
+  }
+  .plan__cta--solid { background: var(--color-primary); color: var(--color-primary-contrast); border-color: var(--color-primary); }
+  .plan__cta--solid:hover { background: var(--color-primary-hover); border-color: var(--color-primary-hover); }
   .plan--custom .plan__cta { background: var(--color-bg); color: var(--color-night); border-color: var(--color-bg); }
-  .plan--custom .plan__cta:hover { background: #fff; }
+  .plan--custom .plan__cta:hover { background: var(--color-card); color: var(--color-night); border-color: var(--color-card); }
   .plan__inherits { margin: var(--space-4) 0 0; font-weight: 700; font-size: var(--text-ui); }
   .plan__list { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: grid; gap: .65rem; align-content: start; font-size: var(--text-ui); line-height: 1.375rem; }
   .plan__inherits + .plan__list { margin-top: var(--space-2); }
@@ -197,13 +256,53 @@ const crumbs = [{ name: 'Ana sayfa', path: '/tr/' }, { name: 'Fiyatlar', path: p
   .group > * { min-width: 0; }
   .group__info h3 { font-size: var(--text-h3); line-height: var(--lh-h3); margin: 0 0 var(--space-2); }
   .group__info p { color: var(--color-muted); margin: 0 0 var(--space-2); max-width: 32rem; }
+  .group__table-wrap { position: relative; }
+  @media (max-width: 47.99rem) {
+    .group__table-wrap::after {
+      content: '';
+      position: absolute;
+      top: 1px;
+      right: 1px;
+      bottom: 1px;
+      width: 2.25rem;
+      border-radius: 0 calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0;
+      background: linear-gradient(to left, var(--color-card), rgb(255 255 255 / 0));
+      pointer-events: none;
+      z-index: 4;
+    }
+  }
   /* position: relative — hücrelerdeki görsel olarak gizli metinler kaydırma alanında kalsın */
-  .group__table { position: relative; overflow-x: auto; background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius); }
-  table { width: 100%; min-width: 34rem; border-collapse: collapse; font-size: var(--text-ui); line-height: var(--lh-ui); }
-  th, td { padding: .8rem .75rem; border-bottom: 1px solid var(--color-border); text-align: center; }
+  .group__table {
+    position: relative;
+    overflow-x: auto;
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    cursor: auto;
+  }
+  table { width: 100%; min-width: 34rem; border-collapse: separate; border-spacing: 0; font-size: var(--text-ui); line-height: var(--lh-ui); }
+  th, td { padding: .8rem .75rem; border-bottom: 1px solid var(--color-border); text-align: center; transition: background-color var(--duration-1) var(--ease-out); }
   thead th { font-weight: 800; font-size: var(--text-body); background: var(--color-bg); }
-  tbody th { text-align: left; font-weight: 600; padding-left: 1.1rem; min-width: 14rem; }
+  thead th:first-child,
+  tbody th {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    box-shadow: inset -1px 0 0 var(--color-border);
+  }
+  thead th:first-child { background: var(--color-bg); z-index: 3; }
+  tbody th { text-align: left; font-weight: 600; padding-left: 1.1rem; min-width: 11rem; background: var(--color-card); }
+  @media (min-width: 48rem) {
+    tbody th { min-width: 14rem; }
+  }
   tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+  @media (hover: hover) {
+    tbody tr:hover th,
+    tbody tr:hover td {
+      background: rgb(243 236 223 / .45);
+      background: color-mix(in srgb, var(--color-surface) 45%, var(--color-card));
+    }
+  }
   td { width: 5.5rem; }
   .yes { display: inline-block; width: 1rem; height: .55rem; border-left: 3px solid var(--color-brand); border-bottom: 3px solid var(--color-brand); transform: rotate(-45deg) translateY(-.15rem); }
   .no { display: inline-block; width: .9rem; height: 2px; background: #b9b3a6; vertical-align: middle; }
@@ -211,7 +310,10 @@ const crumbs = [{ name: 'Ana sayfa', path: '/tr/' }, { name: 'Fiyatlar', path: p
   /* Notlar */
   .notes { padding-block: var(--space-6); }
   .notes__grid, .pfaq__grid { display: grid; gap: var(--space-4); }
-  @media (min-width: 64rem) { .notes__grid, .pfaq__grid { grid-template-columns: 5fr 7fr; gap: var(--space-6); } }
+  @media (min-width: 64rem) {
+    .notes__grid, .pfaq__grid { grid-template-columns: 5fr 7fr; gap: var(--space-6); }
+    .pfaq h2 { position: sticky; top: calc(var(--header-height) + var(--space-5)); align-self: start; }
+  }
   .notes h2, .pfaq h2 { margin: 0; }
   .notes ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
   .notes li { position: relative; padding-left: 1.75rem; }
@@ -219,14 +321,33 @@ const crumbs = [{ name: 'Ana sayfa', path: '/tr/' }, { name: 'Fiyatlar', path: p
 
   /* SSS */
   .pfaq { padding-block: var(--space-6); border-top: 1px solid var(--color-border); }
-  .pfaq__list { border-top: 1px solid var(--color-text); }
-  details { border-bottom: 1px solid var(--color-border); }
-  summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-4) 0; }
+  .pfaq__list { border-top: 1px solid var(--color-border); transition: border-color var(--duration-1) var(--ease-out); }
+  .pfaq__list:has(> details:first-child[open]) { border-top-color: transparent; }
+  details {
+    border-bottom: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding-inline: var(--space-3);
+    margin-inline: calc(-1 * var(--space-3));
+    transition: background-color var(--duration-1) var(--ease-out), box-shadow var(--duration-1) var(--ease-out), border-color var(--duration-1) var(--ease-out);
+  }
+  details:not([open]):hover { background: rgb(255 255 255 / .45); }
+  details[open] {
+    background: var(--color-card);
+    border-bottom-color: transparent;
+    box-shadow: var(--shadow-card);
+  }
+  summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-4) 0; min-height: 2.75rem; }
   summary::-webkit-details-marker { display: none; }
-  summary h3 { margin: 0; font-size: var(--text-lead); line-height: var(--lh-lead); }
-  .pfaq__icon { flex: none; width: 1.25rem; height: 1.25rem; position: relative; }
+  .pfaq__q { font-size: var(--text-lead); line-height: var(--lh-lead); font-weight: 700; letter-spacing: -.01em; }
+  .pfaq__icon { flex: none; width: 1.25rem; height: 1.25rem; position: relative; transition: color var(--duration-1) var(--ease-out); }
   .pfaq__icon::before, .pfaq__icon::after { content: ''; position: absolute; left: 0; right: 0; top: calc(50% - 1px); height: 2px; background: currentColor; transition: transform var(--duration-2) var(--ease-out); }
   .pfaq__icon::after { transform: rotate(90deg); }
+  summary:hover .pfaq__icon,
+  details[open] .pfaq__icon { color: var(--color-brand); }
   details[open] .pfaq__icon::after { transform: rotate(0); }
   details p { color: var(--color-muted); padding-bottom: var(--space-4); margin: 0; max-width: 42rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .plan:hover, .plan__cta:hover { transform: none; }
+  }
 </style>
