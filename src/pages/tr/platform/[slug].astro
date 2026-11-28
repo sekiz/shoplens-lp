@@ -5,7 +5,8 @@ import { platformPages, type PlatformPage } from '@/data/pages/platform';
 
 export const getStaticPaths = (() =>
   platformPages
-    .filter((p) => p.slug)
+    // siparis-stok kendi tasarım sayfasına sahip (siparis-stok.astro)
+    .filter((p) => p.slug && p.slug !== 'siparis-stok')
     .map((page) => ({ params: { slug: page.slug }, props: { page } }))) satisfies GetStaticPaths;
 
 const { page } = Astro.props as { page: PlatformPage };

@@ -108,6 +108,7 @@ export const footerNav: NavGroup[] = [
   {
     label: 'Şirket',
     children: [
+      { label: 'Hakkımızda', href: '/tr/hakkimizda/' },
       { label: 'Ajanslar', href: '/tr/ajanslar/' },
       { label: 'İletişim', href: '/tr/iletisim/' },
     ],

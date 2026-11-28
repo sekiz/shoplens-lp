@@ -22,6 +22,8 @@ export const coat = {
   price: 3250,
   stockBefore: 18,
   stockAfter: 23,
+  /** #1048 siparişinden önceki stok (satışla 24 → 23) */
+  stockBeforeOrder: 24,
   slug: 'kahverengi-yun-palto',
   imageAlt: 'Kahverengi kemerli yün palto',
 };
