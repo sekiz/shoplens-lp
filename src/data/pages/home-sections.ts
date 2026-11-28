@@ -23,6 +23,7 @@ export const importSection = {
     pending: 'Aktarım için eksik fiyatı tamamla.',
     done: 'Önizleme güncellendi.',
     fixButton: 'Satırı düzelt',
+    resetButton: 'Baştan dene',
   },
   fixForm: {
     label: 'Fiyat (₺)',

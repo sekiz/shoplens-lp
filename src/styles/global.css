@@ -12,6 +12,10 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-height) + 1rem); }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+::selection { background: var(--color-brand-soft); color: var(--color-text); }
 body {
   margin: 0;
   background: var(--color-bg);
@@ -47,6 +51,19 @@ button { font: inherit; color: inherit; }
 .skip-link { position: absolute; left: var(--space-3); top: -3rem; z-index: 100; background: var(--color-text); color: #fff; padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); }
 .skip-link:focus { top: var(--space-2); }
 
+/* İlerlemeli geliştirme ile görünüm koreografisi: JS yoksa veya .has-reveal eklenmediyse tüm öğeler görünür kalır */
+.has-reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(var(--motion-distance));
+  transition: opacity var(--duration-reveal) var(--ease-out), transform var(--duration-reveal) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.has-reveal [data-reveal='in'] {
+  opacity: 1;
+  transform: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .has-reveal [data-reveal] { opacity: 1; transform: none; }
 }

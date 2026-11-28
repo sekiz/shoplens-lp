@@ -11,7 +11,7 @@ const categoryLabel = Object.fromEntries(integrationCategories.map((c) => [c.slu
   <section class="section directory" aria-labelledby="ara">
     <div class="container">
       <h2 id="ara">{d.search.title}</h2>
-      <form class="search" role="search" onsubmit="return false">
+      <form class="search" role="search">
         <label for="q" class="visually-hidden">{d.search.hint}</label>
         <input id="q" type="search" placeholder={d.search.hint} autocomplete="off" />
       </form>
@@ -22,6 +22,8 @@ const categoryLabel = Object.fromEntries(integrationCategories.map((c) => [c.slu
           <button type="button" class="chip" data-category={c.slug} aria-pressed="false">{c.label}</button>
         ))}
       </div>
+
+      <p class="visually-hidden" role="status" aria-live="polite" id="sonuc-durumu"></p>
 
       <ul class="providers">
         {providers.map((p) => (
@@ -34,7 +36,7 @@ const categoryLabel = Object.fromEntries(integrationCategories.map((c) => [c.slu
           </li>
         ))}
       </ul>
-      <p class="empty" role="status" aria-live="polite" hidden={providers.length > 0}>{d.search.emptyText}</p>
+      <p class="empty" hidden={providers.length > 0}>{d.search.emptyText}</p>
 
       <nav class="categories" aria-label="Kategoriler">
         {integrationCategories.map((c) => <a href={`/tr/entegrasyonlar/${c.slug}/`}>{c.label}</a>)}
@@ -44,11 +46,25 @@ const categoryLabel = Object.fromEntries(integrationCategories.map((c) => [c.slu
 </BaseLayout>
 
 <script>
+  const form = document.querySelector<HTMLFormElement>('.search')!;
   const input = document.querySelector<HTMLInputElement>('#q')!;
   const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('.chip'));
   const items = Array.from(document.querySelectorAll<HTMLLIElement>('.providers li'));
   const empty = document.querySelector<HTMLElement>('.empty')!;
+  const status = document.querySelector<HTMLElement>('#sonuc-durumu')!;
   let category = '';
+  let announceTimer: number | undefined;
+
+  form.addEventListener('submit', (e) => e.preventDefault());
+
+  function announce(visible: number) {
+    window.clearTimeout(announceTimer);
+    announceTimer = window.setTimeout(() => {
+      status.textContent = visible === 0
+        ? (empty.textContent ?? 'Eşleşen entegrasyon bulunamadı.')
+        : `${visible} entegrasyon listeleniyor.`;
+    }, 300);
+  }
 
   function apply() {
     const q = input.value.trim().toLocaleLowerCase('tr');
@@ -59,6 +75,7 @@ const categoryLabel = Object.fromEntries(integrationCategories.map((c) => [c.slu
       if (show) visible++;
     });
     empty.hidden = visible > 0;
+    announce(visible);
   }
 
   input.addEventListener('input', apply);
@@ -76,12 +93,12 @@ const categoryLabel = Object.fromEntries(integrationCategories.map((c) => [c.slu
   .directory h2 { font-size: var(--text-h3); }
   .search input {
     width: 100%; max-width: 36rem; min-height: 3rem; padding: 0 var(--space-3);
-    font: inherit; border: 1px solid #8a8f9c; border-radius: var(--radius);
+    font: inherit; border: 1px solid var(--color-border-strong); border-radius: var(--radius);
   }
   .chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-block: var(--space-4); }
   .chip {
-    font: inherit; cursor: pointer; min-height: 2.5rem; padding: 0 var(--space-3);
-    border: 1px solid var(--color-border); border-radius: var(--radius-pill); background: var(--color-bg);
+    font: inherit; cursor: pointer; min-height: 2.75rem; padding: 0 var(--space-3);
+    border: 1px solid var(--color-border-strong); border-radius: var(--radius-pill); background: var(--color-bg);
   }
   .chip[aria-pressed='true'] { background: var(--color-text); color: var(--color-bg); border-color: var(--color-text); }
   @media (forced-colors: active) { .chip[aria-pressed='true'] { outline: 3px solid CanvasText; outline-offset: 2px; } }

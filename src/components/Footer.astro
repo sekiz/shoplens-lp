@@ -3,6 +3,8 @@ import { footerNav, legalNav } from '@/data/navigation';
 import { isExternal, isLive } from '@/lib/cta';
 import Logo from './brand/Logo.astro';
 
+const norm = (p: string) => p.replace(/\/$/, '');
+const current = norm(Astro.url.pathname);
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
@@ -14,7 +16,7 @@ const year = new Date().getFullYear();
           <h2 class="site-footer__title">{group.label}</h2>
           <ul>
             {group.children.filter(isLive).map((l) => (
-              <li><a href={l.href} {...(isExternal(l.href) ? { rel: 'noopener' } : {})}>{l.label}</a></li>
+              <li><a href={l.href} {...(isExternal(l.href) ? { rel: 'noopener' } : { 'aria-current': current === norm(l.href) ? 'page' : undefined })}>{l.label}</a></li>
             ))}
           </ul>
         </nav>
@@ -23,7 +25,7 @@ const year = new Date().getFullYear();
     <div class="site-footer__bottom">
       <p>© {year} ShopiLens</p>
       <ul aria-label="Yasal">
-        {legalNav.filter(isLive).map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        {legalNav.filter(isLive).map((l) => <li><a href={l.href} {...(isExternal(l.href) ? { rel: 'noopener' } : { 'aria-current': current === norm(l.href) ? 'page' : undefined })}>{l.label}</a></li>)}
       </ul>
     </div>
   </div>
@@ -37,9 +39,14 @@ const year = new Date().getFullYear();
   @media (min-width: 48rem) { .site-footer__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   @media (min-width: 75rem) { .site-footer__grid { grid-template-columns: 3.4fr 2fr 2.5fr 2.9fr 1.4fr; } .home-link { grid-column: auto; align-self: start; } }
   .site-footer__title { font-size: var(--text-lead); line-height: var(--lh-lead); font-weight: 800; letter-spacing: -.01em; margin-bottom: var(--space-3); }
-  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
-  a { text-decoration: none; display: inline-block; padding-block: .3rem; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+  a { text-decoration: none; display: inline-flex; align-items: center; min-height: 2.75rem; padding-block: .3rem; }
   a:hover { text-decoration: underline; text-underline-offset: .25em; }
+  a[aria-current='page'] { color: var(--color-brand-strong); font-weight: 600; text-decoration: underline; text-underline-offset: .25em; }
+  @media (min-width: 64rem) {
+    ul { gap: .35rem; }
+    a { min-height: auto; }
+  }
   .site-footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3) var(--space-5); margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid #b9b3a6; font-size: var(--text-body); }
   .site-footer__bottom p { margin: 0; padding-block: .3rem; }
   .site-footer__bottom ul { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }

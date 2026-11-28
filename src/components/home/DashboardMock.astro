@@ -19,7 +19,7 @@ const icons: Record<string, string> = {
 };
 ---
 <div class="dash-wrap">
-  <figure class="dash" role="img" aria-label="ShopiLens paneli: örnek bir tekstil mağazasının genel bakış ekranı — ciro, sipariş, kanallara göre ciro ve sipariş durumları.">
+  <figure class="dash" role="img" data-sp-open aria-label="ShopiLens paneli: örnek bir tekstil mağazasının genel bakış ekranı — ciro, sipariş, kanallara göre ciro ve sipariş durumları.">
     <div class="dash__frame" aria-hidden="true">
       <aside class="dash__side">
         <div class="dash__brand"><Logo size={14} /></div>
@@ -125,19 +125,34 @@ const icons: Record<string, string> = {
       <span><strong>{d.toasts.order.title}</strong><small>{d.toasts.order.body}</small><em>{d.toasts.order.amount}</em></span>
     </div>
   </figure>
-  <p class="dash__sample">{d.label}</p>
+  <button type="button" class="dash__sample" data-sp-open aria-haspopup="dialog" aria-controls="ornek-panel">
+    <span>{d.label}</span>
+    <span class="dash__sample-arrow" aria-hidden="true">↗</span>
+  </button>
 </div>
 
 <style>
   .dash-wrap { container-type: inline-size; position: relative; }
   /* 1em = kapsayıcı genişliğinin 1/82'si → tasarımdaki ~820px genişlikte 10px */
-  .dash { position: relative; margin: 0; font-size: calc(100cqw / 82); padding: 3.2em 2.4em 4.6em 0; }
+  .dash { position: relative; margin: 0; font-size: calc(100cqw / 82); padding: 4.6em 2.4em 4.6em 0; cursor: pointer; }
   .dash * { box-sizing: border-box; }
   .dash__frame {
     display: grid; grid-template-columns: 15em 1fr; font-size: 1em;
     background: #fff; border-radius: 1.2em; overflow: hidden;
-    box-shadow: 0 2em 6em rgb(11 16 43 / .25), 0 0 0 1px rgb(11 16 43 / .06);
+    box-shadow:
+      0 2.4em 6.5em rgb(11 16 43 / .24),
+      0 0.6em 1.8em rgb(11 16 43 / .1),
+      0 0 0 1px rgb(11 16 43 / .08),
+      inset 0 1px 0 rgb(255 255 255 / .8);
     line-height: 1.3; color: #0b102b;
+    transition: box-shadow var(--duration-2) var(--ease-out);
+  }
+  .dash:hover .dash__frame {
+    box-shadow:
+      0 2.8em 7.2em rgb(11 16 43 / .28),
+      0 0.7em 2em rgb(11 16 43 / .12),
+      0 0 0 1px rgb(11 16 43 / .12),
+      inset 0 1px 0 rgb(255 255 255 / .9);
   }
   svg { width: 1.3em; height: 1.3em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
@@ -186,10 +201,9 @@ const icons: Record<string, string> = {
 
   .bars { display: grid; grid-template-columns: auto 1fr; gap: .8em; height: 13em; }
   .bars__axis { display: flex; flex-direction: column; justify-content: space-between; font-size: .7em; color: #7a8091; padding-bottom: 2.6em; }
-  .bars__plot { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4em; align-items: end; border-left: 1px solid #ececec; padding-left: 1em;
-    }
-  .bars__col { display: grid; grid-template-rows: 1fr 1.5em; justify-items: center; height: 100%; gap: .7em; }
-  .bars__track { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 100%; }
+  .bars__plot { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4em; align-items: stretch; border-left: 1px solid #ececec; padding-left: 1em; height: 100%; }
+  .bars__col { display: grid; grid-template-rows: 1fr 1.5em; justify-items: center; height: 100%; min-height: 0; gap: .7em; }
+  .bars__track { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 100%; min-height: 0; }
   .bars__bar { display: block; width: 70%; height: var(--h); background: #ff460c; border-radius: .3em .3em 0 0;
     transform-origin: bottom; animation: grow var(--duration-3) var(--ease-out) both; animation-delay: calc(300ms + var(--i) * 90ms); }
   .bars__label { font-size: .7em; color: #5b6275; white-space: nowrap; height: 1.5em; }
@@ -203,7 +217,7 @@ const icons: Record<string, string> = {
   .status__track span { display: block; height: 100%; width: var(--w); background: #ff460c; border-radius: 1em;
     transform-origin: left; animation: growX var(--duration-3) var(--ease-out) both; animation-delay: calc(400ms + var(--i) * 90ms); }
 
-  .toast { position: absolute; display: flex; align-items: center; gap: 1em; background: #fff; border-radius: 1em; padding: 1.1em 1.4em; box-shadow: var(--shadow-float); color: #0b102b;
+  .toast { position: absolute; display: flex; align-items: center; gap: 1em; background: #fff; border-radius: 1em; padding: 1.1em 1.4em; box-shadow: var(--shadow-float); color: #0b102b; line-height: 1.3;
     animation: float 7s ease-in-out infinite; }
   .toast strong { display: block; font-size: 1.5em; font-weight: 700; letter-spacing: -.01em; }
   .toast small { display: block; font-size: 1.2em; color: #4a5164; }
@@ -213,14 +227,29 @@ const icons: Record<string, string> = {
   .toast__icon svg { width: 2em; height: 2em; }
   .toast--order { bottom: 1.6em; left: -1.6em; animation-delay: -3s; }
   .toast__thumb { width: 6em; height: 6em; border-radius: .6em; flex: none; object-fit: cover; }
-  .dash__sample { position: absolute; right: 2em; bottom: 0; margin: 0; padding: .5em 1.2em; background: rgb(255 255 255 / .92); border-radius: 999px; font-size: .875rem; color: var(--color-text); box-shadow: var(--shadow-card); }
+  .dash__sample {
+    position: absolute; right: 2em; bottom: 0; margin: 0;
+    display: inline-flex; align-items: center; gap: .45rem;
+    min-height: 2.75rem; padding: 0 1.1rem;
+    background: rgb(255 255 255 / .94); border: 1px solid var(--color-border); border-radius: var(--radius-pill);
+    font-size: var(--text-ui); font-weight: 600; color: var(--color-text); cursor: pointer;
+    box-shadow: var(--shadow-card), var(--surface-highlight, inset 0 1px 0 rgb(255 255 255 / .85));
+    transition: background-color var(--duration-1), border-color var(--duration-1), color var(--duration-1), transform var(--duration-1) var(--ease-out), box-shadow var(--duration-1) var(--ease-out);
+  }
+  .dash__sample:hover {
+    background: var(--color-primary); border-color: var(--color-primary); color: var(--color-primary-contrast);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-float);
+  }
+  .dash__sample-arrow { transition: transform var(--duration-1) var(--ease-out); }
+  .dash__sample:hover .dash__sample-arrow { transform: translate(2px, -2px); }
 
   /* Sipariş kartından stok kartına ilerleyen kısa turuncu iz (7 sn'lik döngü) */
   .trail { position: absolute; inset: 0; pointer-events: none; }
   .trail__dot { position: absolute; left: 6%; bottom: 14%; width: 5em; height: .35em; border-radius: 1em;
     background: linear-gradient(90deg, transparent, #ff460c); opacity: 0; transform: rotate(-38deg);
     animation: trail 7s var(--ease-out) infinite; }
-  @keyframes trail { 0%, 55% { left: 6%; bottom: 14%; opacity: 0; } 60% { opacity: 1; } 78% { opacity: 1; } 84%, 100% { left: 74%; bottom: 84%; opacity: 0; } }
+  @keyframes trail { 0%, 55% { left: 6%; bottom: 14%; opacity: 0; } 60% { opacity: 1; } 78% { opacity: 1; } 84%, 100% { left: 74%; bottom: 88%; opacity: 0; } }
   .toast--stock { animation: float 7s ease-in-out infinite, ping 7s ease-out infinite; }
   @keyframes ping { 0%, 82% { box-shadow: var(--shadow-float); } 86% { box-shadow: var(--shadow-float), 0 0 0 .5em rgb(255 70 12 / .35); } 100% { box-shadow: var(--shadow-float), 0 0 0 1.4em rgb(255 70 12 / 0); } }
   @keyframes grow { from { transform: scaleY(0); } }
