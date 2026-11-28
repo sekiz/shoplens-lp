@@ -46,7 +46,9 @@ Yalnız bu listedekileri olgu olarak yaz. Listede olmayan hiçbir özelliği, sa
 **Entegrasyonlar**
 - Kategoriler: pazaryeri, kargo, e-fatura, ödeme. Entegrasyon dizininde sağlayıcı aranır; her sağlayıcı sayfası desteklenen işlemleri ve aktarım yönünü gösterir.
 - Doğrulanmış pazaryerleri: **Trendyol** (paket durumlarını panelden takip), **Hepsiburada**, **Etsy** (ikisinin işlem kapsamı henüz gelmedi — genel konuş).
-- Kargo, e-fatura ve ödeme için **doğrulanmış sağlayıcı adı YOK**: firma adı yazma.
+- **Güncelleme (28.11.2026):** Sağlayıcı listesi artık panelden doğrulandı ve tek kaynağı `src/data/pages/integrations.ts` dosyasıdır: banka sanal POS’ları ve ödeme hizmetleri, e-fatura ve muhasebe (Paraşüt, Trendyol E-Faturam, Hepsiburada e-Faturam), yapay zekâ görsel üretimi (Google Gemini, OpenAI, Wiro). Yalnız o dosyada `status: 'live'` olan adları yaz; `soon` olanlar için "hazırlanıyor" de. Kargo sağlayıcıları henüz yayında değil.
+- Bağlantı dört adımda kurulur (panel akışı): sağlayıcıyı seç → kimlik bilgilerini gir → bağlantıyı test et → etkinleştir ve ilk senkronu başlat. Entegrasyonlar ekranında etkin bağlantılar, son senkron ve dikkat isteyen bağlantılar izlenir.
+- Sağlayıcıya özel işlem (taksit, iade, stok eşitleme vb.) yazma; yalnız `operations` alanında olanlar doğrulanmıştır.
 
 **Ticari**
 - Fiyat, paket adı, limit, ücretsiz kullanım, deneme süresi, açık kayıt **teyit edilmedi**: yazma. "Paket ve fiyat bilgisini demo görüşmesinde paylaşıyoruz" demek serbest.

@@ -43,7 +43,8 @@ Okuma sırası:
 - **Metni var ama arama motorlarına kapalı (`status: 'needs-data'`):** iletişim, tema galerisi.
 - **Fiyatlar (`/tr/fiyatlar/`):** kendi tasarım sayfası var; paket adları ve bedeller **öneridir**, ticari onay bekliyor. Onay gelince `src/data/pages/pricing.ts` içinde `pricingPublished = true` yapılır. Rakip referansı ve hesap: `docs/icerik/fiyat-onerisi.md`.
 - **Yer tutucu (metin yok):** gizlilik, çerezler, kullanım koşulları — hukuk metni bekliyor (`src/data/pending.ts`).
-- **Arama motorlarına kapalı sağlayıcı sayfaları:** Trendyol, Hepsiburada, Etsy — işlem kapsamı gelince açılır.
+- **Entegrasyon dizini ve sağlayıcı sayfaları:** 64 sağlayıcı (50 yayında, 14 "Yakında"), yayındaki 50'sinin kendi sayfası var ve sitemap'te. Veri: `src/data/pages/integrations.ts` (kaynak: panel ekran görüntüleri). "Yakında" listesi öneridir; ürün ekibi teyit etmeli.
+- **Sağlayıcı logoları eksik:** yalnız Trendyol, Hepsiburada ve Etsy var; diğerleri baş harfli kutuyla görünür. `src/assets/logos/providers/{slug}.svg` dosyası eklenince kendiliğinden görünür (dosya adları için `integrations.ts` içindeki `slug` / `logo` alanına bak).
 
 ## 3. Mimari kararlar
 
