@@ -39,7 +39,8 @@ Okuma sırası:
 
 ### Sayfa durumu
 - **Yayına uygun (sitemap'te, 21 sayfa):** ana sayfa, demo, hakkımızda, entegrasyon dizini, 7 platform sayfası, 4 entegrasyon kategorisi, özel tema, ajanslar, mağaza taşıma, kaynaklar, başlangıç rehberi, yardım.
-- **Metni var ama arama motorlarına kapalı (`status: 'needs-data'`):** fiyatlar, iletişim, tema galerisi.
+- **Metni var ama arama motorlarına kapalı (`status: 'needs-data'`):** iletişim, tema galerisi.
+- **Fiyatlar (`/tr/fiyatlar/`):** kendi tasarım sayfası var; paket adları ve bedeller **öneridir**, ticari onay bekliyor. Onay gelince `src/data/pages/pricing.ts` içinde `pricingPublished = true` yapılır. Rakip referansı ve hesap: `docs/icerik/fiyat-onerisi.md`.
 - **Yer tutucu (metin yok):** gizlilik, çerezler, kullanım koşulları — hukuk metni bekliyor (`src/data/pending.ts`).
 - **Arama motorlarına kapalı sağlayıcı sayfaları:** Trendyol, Hepsiburada, Etsy — işlem kapsamı gelince açılır.
 
