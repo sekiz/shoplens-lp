@@ -12,13 +12,13 @@ export const links = {
   /** Anonim örnek ürün dosyası (CSV/XLSX) */
   sampleImportFile: null as string | null,
   helpCenter: null as string | null,
-  devDocs: null as string | null,
+  devDocs: 'https://dev.shopilens.com/tr/' as string | null,
   /** DOC-IMPORT: Aktarım rehberi */
   docImport: null as string | null,
   /** DOC-SEO: SEO rehberi */
   docSeo: null as string | null,
   /** Geliştirici rehberi: Tema motoru */
-  themeEngineGuide: null as string | null,
+  themeEngineGuide: 'https://dev.shopilens.com/tr/' as string | null,
 };
 
 /**

@@ -2,9 +2,11 @@
  * İlk ekrandaki panel görseli için ÖRNEK veriler (tasarım ajansının ekranından).
  * Kurgusal mağaza verisidir; görselde "Örnek mağaza verileri" etiketiyle gösterilir.
  */
+import { coat, order, period, pct, store, tl } from './sample';
+
 export const demoPanel = {
   label: 'Örnek mağaza verileri',
-  store: { name: 'ATKI', type: 'Tekstil mağazası' },
+  store: { name: store.name, type: store.type },
   workspaceLabel: 'Mağaza alanı',
   menu: [
     { label: 'Genel Bakış', icon: 'grid', active: true },
@@ -20,12 +22,12 @@ export const demoPanel = {
   description:
     'Seçtiğin dönemde satışlarını, siparişlerini, iadelerini, stok uyarılarını ve müşteri sorularını tek bakışta gör.',
   periods: ['Bugün', '7 gün', '30 gün'],
-  activePeriod: '7 gün',
+  activePeriod: period.label,
   kpis: [
-    { label: 'Brüt ciro', value: '₺192.000', trend: '↑ %24,6', note: 'önceki 7 güne göre', up: true },
-    { label: 'Sipariş', value: '128', trend: '↑ %27,3', note: 'önceki 7 güne göre', up: true },
-    { label: 'Ortalama sepet', value: '₺1.500', trend: '↑ %7,8', note: 'önceki 7 güne göre', up: true },
-    { label: 'İade/iptal oranı', value: '%3,1', trend: '— Değişim yok', note: '4 iptal · 0 iade', up: false },
+    { label: 'Brüt ciro', value: tl(period.gross), trend: '↑ %24,6', note: 'önceki 7 güne göre', up: true },
+    { label: 'Sipariş', value: String(period.orders), trend: '↑ %27,3', note: 'önceki 7 güne göre', up: true },
+    { label: 'Ortalama sepet', value: tl(period.avgBasket), trend: '↑ %7,8', note: 'önceki 7 güne göre', up: true },
+    { label: 'İade/iptal oranı', value: pct(period.cancelRate), trend: '— Değişim yok', note: `${period.cancels} iptal · ${period.returns} iade`, up: false },
   ],
   queues: [
     { label: 'Bekleyen sevkiyat', value: '28', note: 'Gecikme yok' },
@@ -56,7 +58,7 @@ export const demoPanel = {
     ],
   },
   toasts: {
-    stock: { title: 'Stok güncellendi', body: 'Yün palto · 23 adet' },
-    order: { title: 'Yeni sipariş', body: 'ATKI · #1048', amount: '₺3.250' },
+    stock: { title: 'Stok güncellendi', body: `${coat.name} · ${coat.stockAfter} adet` },
+    order: { title: 'Yeni sipariş', body: `${store.name} · ${order.number}`, amount: tl(order.total) },
   },
 };
