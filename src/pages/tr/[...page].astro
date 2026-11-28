@@ -1,0 +1,40 @@
+---
+/**
+ * İçerik sayfaları (src/data/content) ve metni henüz olmayan yer tutucular (src/data/pending.ts).
+ * Kendi tasarım dosyası olan sayfalar (ana sayfa, sipariş-stok, demo, hakkımızda, entegrasyon dizini) bu rotadan önce gelir.
+ */
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Button from '@/components/Button.astro';
+import ContentPage from '@/components/ContentPage.astro';
+import { contentPages } from '@/data/content';
+import type { PageContent } from '@/data/content/schema';
+import { pendingPages, type PendingPage } from '@/data/pending';
+import { primaryCta } from '@/lib/cta';
+
+const toParam = (path: string) => path.replace(/^\/tr\//, '').replace(/\/$/, '');
+
+export const getStaticPaths = (() => {
+  const written = new Set(contentPages.map((p) => toParam(p.path)));
+  return [
+    ...contentPages.map((content) => ({ params: { page: toParam(content.path) }, props: { content } })),
+    ...pendingPages
+      .filter((p) => !written.has(toParam(p.path)))
+      .map((pending) => ({ params: { page: toParam(pending.path) }, props: { pending } })),
+  ];
+}) satisfies GetStaticPaths;
+
+const { content, pending } = Astro.props as { content?: PageContent; pending?: PendingPage };
+const cta = primaryCta();
+---
+{content ? (
+  <ContentPage page={content} />
+) : (
+  <BaseLayout seo={{ title: `${pending!.title} | ShopiLens`, description: '' }} noindex>
+    <PageHero eyebrow={pending!.group} title={pending!.title} intro="Bu sayfa hazırlanıyor.">
+      <Button href={cta.href}>{cta.label}</Button>
+      <Button href="/tr/" variant="secondary">Ana sayfa</Button>
+    </PageHero>
+  </BaseLayout>
+)}
