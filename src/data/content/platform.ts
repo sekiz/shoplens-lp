@@ -20,7 +20,7 @@ export const pages: PageContent[] = [
     sections: [
       {
         type: 'cards',
-        title: 'ShopiLens ile hangi işleri yaparsın?',
+        title: 'ShopiLens e-ticaret yazılımıyla hangi işleri yaparsın?',
         intro:
           'ShopiLens, satıcıların kendi e-ticaret sitesini kurup pazaryeri, kargo, e-fatura ve ödeme bağlantılarıyla siparişlerini, stoklarını ve satış raporlarını yönettiği Türkçe e-ticaret platformudur.',
         items: [
@@ -36,7 +36,7 @@ export const pages: PageContent[] = [
           },
           {
             title: 'Excel ve CSV ile aktarım',
-            body: 'CSV veya XLSX dosyanı önizle, sütunları eşleştir. Yeni ürünler pasif eklenir; yayına alma kararı sende.',
+            body: 'CSV veya XLSX dosyanı önizle, sütunları eşleştir. Yeni ürünler pasif eklenir; yayına alma ayrı adımdır.',
             link: { label: 'Excel ile ürün aktarımını incele', href: '/tr/platform/urun-aktarimi/' },
           },
           {
@@ -76,9 +76,9 @@ export const pages: PageContent[] = [
       },
       {
         type: 'steps',
-        title: 'Örnek: ATKI bir günde hangi ekranları kullanır?',
+        title: 'Örnek: ATKI’de işler nasıl birbirine bağlanır?',
         intro:
-          'ATKI, platformu anlatmak için kullandığımız kurgusal bir tekstil mağazasıdır; gerçek bir müşteri değildir. Kahverengi yün palto (ATK-104, M beden, ₺3.250) üzerinden işler şöyle birbirine bağlanır.',
+          'ATKI, platformu anlatmak için kullandığımız kurgusal bir tekstil mağazasıdır; gerçek bir müşteri değildir. Örnek ürün kahverengi yün paltodur (ATK-104, M beden, ₺3.250).',
         items: [
           {
             title: 'Vitrin',
@@ -121,19 +121,19 @@ export const pages: PageContent[] = [
     faq: [
       {
         q: 'ShopiLens ile neler yapabilirim?',
-        a: 'Kendi e-ticaret siteni bir temayla açar, ürünlerini CSV veya XLSX dosyasından aktarır, pazaryeri, kargo, e-fatura ve ödeme hizmetlerini bağlarsın. Siparişlerini, stoklarını, satış ve finans özetlerini ShopiLens üzerinden izlersin.',
+        a: 'ShopiLens ile kendi e-ticaret siteni bir temayla açar, ürünlerini CSV veya XLSX dosyasından aktarır, pazaryeri, kargo, e-fatura ve ödeme hizmetlerini bağlarsın. Siparişlerini, stoklarını, satış ve finans özetlerini ShopiLens üzerinden izlersin.',
       },
       {
         q: 'Zaten pazaryerinde satış yapıyorum. Nereden başlamalıyım?',
-        a: 'Önce kullandığın pazaryeri, kargo ve fatura hizmetlerini entegrasyon dizininde kontrol et. Ardından ürün dosyanın aktarım kapsamına bak.',
+        a: 'Önce kullandığın pazaryeri, kargo ve fatura hizmetlerini ShopiLens entegrasyon dizininde kontrol et. Ardından ürün dosyanı önizleyerek aktarım kapsamına bak.',
       },
       {
         q: 'İlk kez mağaza açıyorum. Ne yapmam gerekiyor?',
-        a: 'Hazır temaları gez ve birini seç. Ürünlerini ve koleksiyonlarını yerleştirerek vitrininin müşteriye nasıl görüneceğini önizle.',
+        a: 'ShopiLens’te hazır temaları gez ve birini seç. Ürünlerini ve koleksiyonlarını yerleştirerek vitrininin müşteriye nasıl görüneceğini önizle.',
       },
       {
         q: 'ShopiLens’in fiyatı nedir?',
-        a: 'Paket ve fiyat bilgisini demo görüşmesinde paylaşıyoruz. Demo talep et; kapsamı kendi ürünlerin ve satış kanalların üzerinden birlikte konuşalım.',
+        a: 'ShopiLens paket ve fiyat bilgisini demo görüşmesinde paylaşıyoruz. Demo talep et; kapsamı kendi ürünlerin ve satış kanalların üzerinden birlikte konuşalım.',
       },
     ],
     closingTitle: 'Kendi ürünlerin ve kanallarınla görelim.',
@@ -173,24 +173,24 @@ export const pages: PageContent[] = [
       {
         type: 'split',
         title: 'Vitrinini oluştur',
-        body: 'ShopiLens’te e-ticaret sitesi kurma işi bir tema seçmekle başlar. Yerleşik bir temayla başla. Bölüm ve bloklarla ana sayfanın içeriğini mağazana göre düzenle. Ürünlerin, fotoğrafların ve koleksiyonların pazaryeri sayfasında değil, kendi adınla açtığın vitrinde durur.',
+        body: 'ShopiLens’te e-ticaret sitesi kurma işi bir tema seçmekle başlar. Yerleşik bir temayla başla. Bölüm ve bloklarla ana sayfanın içeriğini mağazana göre düzenle. Ürünlerin, fotoğrafların ve koleksiyonların kendi vitrininde durur.',
         bullets: [
           'Tema: hazır temalardan birini seçersin.',
           'Ana sayfa: içeriği bölüm ve bloklarla düzenlersin.',
-          'Ürünler: elle eklersin veya CSV ya da XLSX dosyasından aktarırsın.',
+          'Ürünler: CSV veya XLSX dosyasından aktarırsın.',
         ],
         link: { label: 'E-ticaret temalarını keşfet', href: '/tr/temalar/' },
       },
       {
         type: 'split',
         title: 'Yayından önce gez',
-        body: 'Mağazanı yayına almadan önce müşterinin göreceği hâliyle gezebilirsin. Ana sayfadan koleksiyona, oradan ürün sayfasına ilerle. Mağazanı gerçek ürünlerinle önizle. Örnek mağazamız ATKI’de bu yol şöyle işler: ana sayfadan kış koleksiyonuna geçilir, oradan kahverengi yün paltonun (ATK-104, M beden, ₺3.250) ürün sayfası açılır. Fotoğrafın, fiyatın ve beden bilgisinin yerinde olup olmadığı yayından önce görülür. ATKI kurgusal bir örnektir; gerçek bir müşteri değildir.',
+        body: 'ShopiLens’te mağazanı yayından önce gerçek ürünlerinle gezersin. Ana sayfadan koleksiyona, oradan ürün sayfasına ilerle. Mağazanı gerçek ürünlerinle önizle. Kurgusal örnek mağazamız ATKI’de bu yol şöyle işler: ana sayfadan kış koleksiyonuna geçilir, oradan kahverengi yün paltonun (ATK-104, M beden, ₺3.250) ürün sayfası açılır. Fotoğrafın, fiyatın ve beden bilgisinin yerinde olup olmadığı yayından önce görülür.',
         tone: 'dark',
       },
       {
         type: 'steps',
         title: 'E-ticaret sitesi kurma adımları',
-        intro: 'Bir e-ticaret sitesini ShopiLens’te beş adımda yayına hazırlarsın.',
+        intro: 'E-ticaret siteni ShopiLens’te şu sırayla yayına hazırlarsın.',
         items: [
           {
             title: 'Temanı seç',
@@ -202,7 +202,7 @@ export const pages: PageContent[] = [
           },
           {
             title: 'Ürünlerini ve koleksiyonlarını yerleştir',
-            body: 'Ürünlerini ekle veya Excel dosyandan aktar. Dosyadan gelen yeni ürünler pasif eklenir.',
+            body: 'Ürünlerini Excel dosyandan aktar, koleksiyonlarını vitrine yerleştir. Dosyadan gelen yeni ürünler pasif eklenir.',
           },
           {
             title: 'Mağazanı önizle',
@@ -248,19 +248,19 @@ export const pages: PageContent[] = [
     faq: [
       {
         q: 'ShopiLens ile kendi markamla e-ticaret sitesi kurabilir miyim?',
-        a: 'Evet. Yerleşik bir temayla başlar, ürünlerini, fotoğraflarını ve koleksiyonlarını kendi vitrininde sunarsın. Ziyaretçin mağazana geldiğinde senin markanı görür.',
+        a: 'Evet. ShopiLens’te yerleşik bir temayla başlar, ürünlerini, fotoğraflarını ve koleksiyonlarını kendi vitrininde sunarsın. Ziyaretçin mağazana geldiğinde senin markanı görür.',
       },
       {
         q: 'Mağazamın ana sayfasını nasıl düzenlerim?',
-        a: 'Ana sayfanın içeriğini bölüm ve bloklarla mağazana göre düzenlersin. Daha fazlası gerekirse ajansın temana özel bir bölüm hazırlayabilir.',
+        a: 'ShopiLens’te ana sayfanın içeriğini bölüm ve bloklarla mağazana göre düzenlersin. Daha fazlası gerekirse ajansın temana özel bir bölüm geliştirebilir.',
       },
       {
         q: 'Mağazamı yayına almadan önce görebilir miyim?',
-        a: 'Evet. Ana sayfadan koleksiyona, oradan ürün sayfasına ilerleyerek mağazanı gerçek ürünlerinle önizlersin.',
+        a: 'Evet. ShopiLens’te ana sayfadan koleksiyona, oradan ürün sayfasına ilerleyerek mağazanı gerçek ürünlerinle önizlersin.',
       },
       {
         q: 'Hazır tema bana yetmezse ne yaparım?',
-        a: 'Özel tema geliştirilebilir. Ajans veya geliştirici, MCP ve CLI araçlarıyla bir geliştirme kopyası üzerinde çalışır; değişiklik gerçek ürünlerle önizlenir ve yayınlama ayrı bir onay gerektirir.',
+        a: 'ShopiLens’te özel tema geliştirilebilir. Ajans veya geliştirici, MCP ve CLI araçlarıyla bir geliştirme kopyası üzerinde çalışır; değişiklik gerçek ürünlerle önizlenir ve yayınlama ayrı bir onay gerektirir.',
       },
     ],
     closingTitle: 'Kendi vitrininle görelim.',
@@ -300,7 +300,7 @@ export const pages: PageContent[] = [
       {
         type: 'split',
         title: 'Eksik bilgileri bul',
-        body: 'ShopiLens’te ürün katalog yönetimi, hangi ürünün neyinin eksik olduğunu görmekle başlar. İçe aktardığın grupta hangi ürünlerin kategori, açıklama veya SEO bilgisine ihtiyaç duyduğunu gör. Böylece yüzlerce satırı tek tek açmadan, tamamlanması gereken ürünlere odaklanırsın.',
+        body: 'ShopiLens’te ürün katalog yönetimi, hangi ürünün neyinin eksik olduğunu görmekle başlar. İçe aktardığın grupta hangi ürünlerin kategori, açıklama veya SEO bilgisine ihtiyaç duyduğunu gör. Böylece tamamlanması gereken ürünlere odaklanırsın.',
         bullets: [
           'Açıklaması eksik ürünler',
           'Özelliği eksik ürünler',
@@ -327,11 +327,11 @@ export const pages: PageContent[] = [
       {
         type: 'steps',
         title: 'Kataloğunu tamamlama adımları',
-        intro: 'Bir ürün grubunu dört adımda satışa hazırlarsın.',
+        intro: 'Bir ürün grubunu şu sırayla satışa hazırlarsın.',
         items: [
           {
-            title: 'Ürünlerini ekle veya aktar',
-            body: 'Ürün, varyant ve kategorilerini panelden düzenle ya da CSV veya XLSX dosyandan içe al.',
+            title: 'Ürünlerini aktar ve düzenle',
+            body: 'Ürünlerini CSV veya XLSX dosyandan içe al. Ürün, varyant ve kategorilerini düzenle.',
           },
           {
             title: 'Eksikleri gör',
@@ -359,9 +359,8 @@ export const pages: PageContent[] = [
         ],
         limitsTitle: 'Sınırlar ve bağımlılıklar',
         limits: [
-          'Eksik alanın içeriğini sen yazarsın; ShopiLens eksik olanı gösterir, ürün bilgisinin doğruluğu sende kalır.',
-          'Önerilen değişiklikleri uygulamadan önce incelersin; neyin değişeceğine sen karar verirsin.',
-          'Dosyadan aktarılan yeni ürünler pasif eklenir; yayına alma ayrı bir adımdır.',
+          'ShopiLens eksik alanı gösterir; ürün bilgisinin doğruluğunu sen kontrol edersin.',
+                    'Dosyadan aktarılan yeni ürünler pasif eklenir; yayına alma ayrı bir adımdır.',
           'Bir pazaryerine ürün gönderimi bağlantının desteklediği işlemlere bağlıdır; kapsamı sağlayıcı sayfasından kontrol et.',
         ],
       },
@@ -379,19 +378,19 @@ export const pages: PageContent[] = [
     faq: [
       {
         q: 'ShopiLens’te varyantlı ürünleri yönetebilir miyim?',
-        a: 'Evet. Ürün, varyant ve kategorilerini düzenleyebilirsin. Örneğin kahverengi yün paltonun M bedeni bir varyanttır.',
+        a: 'Evet. ShopiLens’te ürün, varyant ve kategorilerini düzenlersin. Örnek ürünümüz kahverengi yün paltonun M bedeni bir varyanttır.',
       },
       {
         q: 'Açıklaması veya görseli eksik ürünleri nasıl bulurum?',
-        a: 'İçe aktardığın grupta hangi ürünlerin kategori, açıklama veya SEO bilgisine ihtiyaç duyduğunu görürsün. Eksik açıklama, özellik ve görselleri belirleyerek kataloğunu tamamlarsın.',
+        a: 'ShopiLens, eksik açıklama, özellik, görsel, kategori ve SEO bilgisi olan ürünleri gösterir. İçe aktardığın grupta hangi ürünlerin tamamlanması gerektiğini görür, kataloğunu buna göre tamamlarsın.',
       },
       {
         q: 'Hangi ürünlerin yayına hazır olduğunu nasıl anlarım?',
-        a: 'Önerilen değişiklikleri incele. Yayına alınabilecek ürünleri ve tamamlanması gereken alanları ayrı ayrı görürsün.',
+        a: 'ShopiLens’te önerilen değişiklikleri incelersin. Yayına alınabilecek ürünler ile tamamlanması gereken alanlar ayrılır.',
       },
       {
         q: 'Aktarım sırasında yeni kategori ve özellikler oluşur mu?',
-        a: 'Oluşabilir. Aktarımı onaylamadan önce yeni oluşacak kategori ve özellikleri gözden geçirirsin.',
+        a: 'Oluşabilir. ShopiLens’te dosya aktarımını onaylamadan önce yeni oluşacak kategori ve özellikleri gözden geçirirsin.',
       },
     ],
     closingTitle: 'Kendi kataloğunla görelim.',
@@ -431,7 +430,7 @@ export const pages: PageContent[] = [
       {
         type: 'split',
         title: 'Dosyan mağazana yazılmadan önce ne görürsün?',
-        body: 'ShopiLens’te Excel ile toplu ürün yükleme bir önizlemeyle başlar: dosyandaki hiçbir satır, sen onaylamadan mağazana yazılmaz. Önizleme, satırları üç gruba ayırır.',
+        body: 'ShopiLens’te Excel ile toplu ürün yükleme bir önizlemeyle başlar: CSV veya XLSX dosyandaki satırları mağazana yazılmadan önce görürsün. Önizleme, satırları üç gruba ayırır.',
         bullets: [
           'Eklenecek yeni ürünler',
           'Güncellenecek mevcut SKU’lar',
@@ -443,22 +442,22 @@ export const pages: PageContent[] = [
         title: 'Örnek: ATKI kış koleksiyonu dosyası',
         intro:
           'Kurgusal örnek mağazamız ATKI, kış koleksiyonunu bir XLSX dosyasıyla yüklüyor. Önizlemede üç satır üç farklı durumda görünür.',
-        columns: ['Satır', 'Önizlemedeki durum', 'Onaydan sonra'],
+        columns: ['Satır', 'Önizlemedeki durum', 'Sonraki adım'],
         rows: [
-          ['Kahverengi yün palto (ATK-104)', 'Mevcut SKU: stok 18’den 23’e güncellenecek', 'Kayıt güncellenir'],
+          ['Kahverengi yün palto (ATK-104)', 'Mevcut SKU: stok 18’den 23’e güncellenecek', 'Değişikliği incele ve onayla'],
           ['Mağazada olmayan bir SKU', 'Yeni ürün', 'Pasif olarak eklenir'],
-          ['Fiyatı boş bir satır', 'Hatalı satır: fiyat eksik', 'Hata giderilmeden aktarılmaz'],
+          ['Fiyatı boş bir satır', 'Hatalı satır: fiyat eksik', 'Doğrulama hatasını gider'],
         ],
         note: 'Örnek veri. Aynı dosyayı aşağıdaki etkileşimli önizlemede deneyebilirsin.',
       },
       {
         type: 'steps',
         title: 'Excel’den ürün aktarma adımları',
-        intro: 'Bir ürün dosyasını beş adımda içe alırsın.',
+        intro: 'Bir ürün dosyasını şu sırayla içe alırsın.',
         items: [
           {
             title: 'Dosyanı yükle',
-            body: 'CSV veya XLSX dosyanı seç. Bu adımda mağazana henüz bir şey yazılmaz.',
+            body: 'CSV veya XLSX dosyanı seç. Önce önizleme açılır.',
           },
           {
             title: 'Sütunları eşleştir',
@@ -488,12 +487,12 @@ export const pages: PageContent[] = [
           'Mağazaya yazmadan önce önizleme: yeni ürünler, mevcut SKU’lar, hatalı satırlar',
           'Sütunları ürün adı, SKU, fiyat ve stok gibi alanlara eşleştirme',
           'Yeni oluşacak kategori ve özellikleri gözden geçirme',
-          'Doğrulama hatalarını aktarım tamamlanmadan giderme',
+          'Doğrulama hatalarını giderme',
         ],
         limitsTitle: 'Sınırlar ve bağımlılıklar',
         limits: [
-          'Yeni ürünler pasif eklenir; aktarım bir ürünü kendiliğinden satışa açmaz.',
-          'Mevcut kayıtlar SKU üzerinden tanınır; SKU’su hatalı veya eksik satırlar düzeltme ister.',
+          'Yeni ürünler pasif eklenir; yayına alma ayrı bir adımdır.',
+          'Mevcut SKU’lar önizlemede güncellenecek kayıt olarak gösterilir; onaylamadan önce bu satırları incele.',
           'Açıklama, görsel veya SEO bilgisi dosyanda yoksa bu alanları aktarımdan sonra katalogda tamamlarsın.',
           'Başka bir platformdan taşınıyorsan dosyanın kapsamını geçiş görüşmesinde birlikte ele alırız.',
         ],
@@ -501,7 +500,7 @@ export const pages: PageContent[] = [
       {
         type: 'links',
         title: 'Aktarımdan sonra',
-        intro: 'Aktarım bittiğinde ürünlerin pasif durur; sıradaki iş eksikleri tamamlayıp yayına almaktır.',
+        intro: 'Aktarım bittiğinde yeni ürünlerin pasiftir; sıradaki iş eksikleri tamamlayıp uygun ürünleri yayına almaktır.',
         items: [
           { label: 'Eksik ürün bilgilerini tamamla', href: '/tr/platform/urun-katalog/', description: 'Açıklama, özellik, görsel ve kategori' },
           { label: 'Mağazanı başka platformdan taşı', href: '/tr/magaza-tasima/', description: 'Ürün dosyası, kanallar ve korunacak kayıtlar' },
@@ -512,23 +511,23 @@ export const pages: PageContent[] = [
     faq: [
       {
         q: 'ShopiLens’e ürünleri hangi dosya türleriyle aktarabilirim?',
-        a: 'CSV veya XLSX dosyasıyla aktarabilirsin. Dosyanı önizler, onayından sonra aktarırsın.',
+        a: 'ShopiLens’e ürünlerini CSV veya XLSX dosyasıyla aktarırsın. Dosyanı önizler, alanları eşleştirir ve onayından sonra aktarırsın.',
       },
       {
         q: 'Dosyamdaki sütun adları farklıysa ne olur?',
-        a: 'Dosyandaki başlıkları ürün adı, SKU, fiyat ve stok gibi alanlara kendin eşleştirirsin. Eşleştirmeyi aktarımı onaylamadan önce yaparsın.',
+        a: 'ShopiLens’te dosyandaki başlıkları ürün adı, SKU, fiyat ve stok gibi alanlara kendin eşleştirirsin. Eşleştirmeyi aktarımı onaylamadan önce yaparsın.',
       },
       {
         q: 'Aktarım var olan ürünlerimin üzerine yazar mı?',
-        a: 'Mağazana yazmadan önce yeni ürünleri, var olan SKU’ları ve hatalı satırları önizlemede görürsün. Hangi kayıtların güncelleneceğini inceleyip onaylarsın.',
+        a: 'ShopiLens, dosyan mağazana yazılmadan önce yeni ürünleri, güncellenecek mevcut SKU’ları ve hatalı satırları önizlemede gösterir. Hangi kayıtların güncelleneceğini inceleyip onaylarsın.',
       },
       {
         q: 'Aktardığım ürünler hemen satışa açılır mı?',
-        a: 'Hayır. Yeni ürünler pasif olarak eklenir. Eksik alanları tamamladıktan sonra uygun ürünleri yayına alırsın.',
+        a: 'Hayır. ShopiLens’te dosyadan aktarılan yeni ürünler pasif olarak eklenir. Eksik alanları tamamladıktan sonra uygun ürünleri yayına alırsın.',
       },
       {
-        q: 'Hatalı satırlar ne olur?',
-        a: 'Doğrulama hataları önizlemede gösterilir. Hataları giderip aktarımı tamamlarsın.',
+        q: 'Dosyamdaki hatalı satırlar ne olur?',
+        a: 'ShopiLens, düzeltilmesi gereken hatalı satırları önizlemede gösterir. Doğrulama hatalarını giderip aktarımı tamamlarsın.',
       },
     ],
     closingTitle: 'Kendi ürün dosyanla görelim.',
@@ -543,7 +542,7 @@ export const pages: PageContent[] = [
       'Ürün ekibi: DOC-IMPORT aktarım rehberi bağlantısı (gelene kadar ikinci eylem başlangıç rehberine gidiyor).',
       'Ürün ekibi: anonim örnek ürün dosyası (links.sampleImportFile); gelince “Örnek dosyayı indir” eylemi eklenecek.',
       'Ürün ekibi: dosya boyutu ve satır sınırı; zorunlu sütunlar; CSV ayırıcı ve karakter kodlaması gereksinimleri.',
-      'Ürün ekibi: mevcut kayıtların SKU üzerinden eşlendiğinin, hatalı satırların düzeltilmeden aktarılmadığının ve hata düzeltmenin dosyada mı ekranda mı yapıldığının teyidi.',
+      'Ürün ekibi: mevcut kayıtların SKU üzerinden eşlendiğinin, hatalı satırların düzeltilmeden aktarılıp aktarılmadığının, onaydan önce mağazaya hiçbir şey yazılmadığının ve hata düzeltmenin dosyada mı ekranda mı yapıldığının teyidi (teyit gelene kadar bu ifadeler metinden çıkarıldı).',
       'Ürün ekibi: varyantların, görsel adreslerinin ve kategori hiyerarşisinin dosyada nasıl temsil edildiği.',
     ],
     editorNote:
@@ -571,25 +570,25 @@ export const pages: PageContent[] = [
         body: 'ShopiLens’te e-ticaret satış raporları iki işe yarar: dönemin özetini görmek ve ayrıntısına inmek istediğin siparişleri seçmek. Satış özetine bakarak incelemek istediğin siparişleri belirle. Finans özetini de inceleyerek hangi kayıtlara yakından bakman gerektiğine karar verirsin.',
         bullets: [
           'Satış özeti: dönemin satışlarına genel bakış',
-          'Finans özeti: aynı dönemin finans tarafı',
+          'Finans özeti: dönemin finans özeti',
           'Sipariş kayıtları: dışa aktarılabilen ayrıntı',
         ],
       },
       {
         type: 'split',
         title: 'Siparişlerle çalış',
-        body: 'Özetin yetmediği yerde sipariş kayıtlarını dışa aktarırsın. Dışa aktardığın kayıtlarla ekibinin kullandığı raporlama dosyasında çalışmaya devam et. Kurgusal örnek mağazamız ATKI’de bu şöyle görünür: ekip haftanın satış özetine bakar, kahverengi yün paltonun (ATK-104) satıldığı #1048 numaralı ₺3.250’lik sipariş gibi kayıtları dışa aktarır ve kendi dosyasında ürün ya da kanal bazında inceler. ATKI gerçek bir müşteri değildir; rakam ve sipariş numarası örnektir.',
+        body: 'Özetin yetmediği yerde sipariş kayıtlarını dışa aktarırsın. Dışa aktardığın kayıtlarla ekibinin kullandığı raporlama dosyasında çalışmaya devam et. Kurgusal örnek mağazamız ATKI’de bu şöyle görünür: ekip dönemin satış özetine bakar, kahverengi yün paltonun (ATK-104) satıldığı #1048 numaralı ₺3.250’lik sipariş gibi kayıtları dışa aktarır ve kendi raporlama dosyasında inceler. Rakam ve sipariş numarası örnektir.',
         link: { label: 'Bir siparişin ayrıntısını gör', href: '/tr/platform/siparis-stok/' },
         tone: 'dark',
       },
       {
         type: 'steps',
         title: 'Satış raporuyla çalışma adımları',
-        intro: 'Bir dönemi dört adımda incelersin.',
+        intro: 'Bir dönemi şu sırayla incelersin.',
         items: [
           {
             title: 'Satış özetini aç',
-            body: 'Dönemin satış özetine bak ve dikkatini çeken noktaları not et.',
+            body: 'Dönemin satış özetine bak.',
           },
           {
             title: 'Finans özetiyle karşılaştır',
@@ -617,10 +616,10 @@ export const pages: PageContent[] = [
         ],
         limitsTitle: 'Sınırlar ve bağımlılıklar',
         limits: [
-          'Özetler ShopiLens’e ulaşan sipariş kayıtlarına dayanır; bir kanaldan hangi verinin geldiği bağlantıya göre değişir.',
-          'Finans özeti bir muhasebe kaydı veya resmî beyan değildir; mali işlemlerin için mali müşavirinle çalışmaya devam et.',
+          'Bir kanalda kullanılabilen işlemler bağlantıya göre değişir; kapsamı sağlayıcı sayfasından kontrol et.',
+          'Bu sayfa muhasebe veya vergi danışmanlığı değildir; mali işlemlerin için mali müşavirine danış.',
           'Kendi hesaplamaların ve özel kırılımların için dışa aktardığın kayıtları kullanırsın.',
-          'Rapor alanlarını ve tarih kapsamını demo görüşmesinde kendi verine yakın bir örnekle gösteriyoruz.',
+          'Rapor alanlarını, tarih kapsamını ve dışa aktarma dosyasının biçimini bu sayfada belirtmiyoruz; demo görüşmesinde sor.',
         ],
       },
       {
@@ -637,19 +636,19 @@ export const pages: PageContent[] = [
     faq: [
       {
         q: 'ShopiLens’te hangi raporlar var?',
-        a: 'Satış ve finans özetlerini incelersin. Ayrıntılı çalışma için sipariş kayıtlarını dışa aktarırsın.',
+        a: 'ShopiLens’te satış ve finans özetlerini incelersin. Ayrıntılı çalışma için sipariş kayıtlarını dışa aktarırsın.',
       },
       {
         q: 'Siparişlerimi kendi raporlama dosyama alabilir miyim?',
-        a: 'Evet. Sipariş kayıtlarını dışa aktarıp ekibinin kullandığı raporlama dosyasında çalışmaya devam edebilirsin.',
+        a: 'Evet. ShopiLens’te sipariş kayıtlarını dışa aktarıp ekibinin kullandığı raporlama dosyasında çalışmaya devam edersin.',
       },
       {
         q: 'Belirli bir dönemin satışlarını inceleyebilir miyim?',
-        a: 'Satış özetine bakarak incelemek istediğin siparişleri belirlersin. Tarih kapsamını demo görüşmesinde birlikte gösteriyoruz.',
+        a: 'ShopiLens’te satış özetine bakarak incelemek istediğin siparişleri belirlersin. Tarih kapsamını demo görüşmesinde sorabilirsin.',
       },
       {
         q: 'Raporları satın almadan önce görebilir miyim?',
-        a: 'Evet. Demo talep et; raporları demo görüşmesinde birlikte inceleyelim.',
+        a: 'Evet. Demo talep et; ShopiLens raporlarını demo görüşmesinde birlikte inceleyelim.',
       },
     ],
     closingTitle: 'Raporları kendi satışlarınla görelim.',
@@ -680,7 +679,7 @@ export const pages: PageContent[] = [
     seo: {
       title: 'E-ticaret SEO araçları ve ölçümleme | ShopiLens',
       description:
-        'Ürün başlık ve açıklamalarını tamamla. Site haritası, canonical ve yapısal veri platformda; tema SEO denetimi eksik başlık ve alt metinleri gösterir.',
+        'Ürün başlık ve açıklamalarını tamamla. Site haritası, canonical ve yapısal veriyi platform yönetir; tema SEO denetiminin gösterdiği eksikleri önizlemede düzelt.',
     },
     h1: 'Mağazanı arama için hazırla.',
     intro:
@@ -692,49 +691,49 @@ export const pages: PageContent[] = [
         title: 'E-ticaret SEO’sunda hangi iş kimde?',
         intro:
           'ShopiLens’te e-ticaret SEO işi üçe bölünür: teknik alanları platform yönetir, içeriği sen yazarsın, tema eksiklerini denetim gösterir.',
-        columns: ['İş', 'Kim yapar', 'Senin payın'],
+        columns: ['İş', 'Kim yönetir', 'Senin payın'],
         rows: [
-          ['Site haritası', 'Platform', 'Ayar gerekmez'],
-          ['Canonical adresleri', 'Platform', 'Ayar gerekmez'],
-          ['Yapısal veri', 'Platform', 'Ürün bilgilerini eksiksiz gir'],
+          ['Site haritası', 'Platform', 'Yönetimi platformda'],
+          ['Canonical adresleri', 'Platform', 'Yönetimi platformda'],
+          ['Yapısal veri', 'Platform', 'Yönetimi platformda'],
           ['Ürün başlık ve açıklamaları', 'Sen', 'Her ürün için yaz ve gözden geçir'],
           ['Başlık sırası, alternatif metin, bağlantı adları', 'Tema SEO denetimi gösterir', 'Düzelt ve önizlemede kontrol et'],
-          ['Ölçüm etiketleri', 'Google Tag Manager desteği', 'Kendi kapsayıcını ve etiketlerini kur'],
+          ['Ölçüm kurulumu', 'Google Tag Manager desteği', 'Ölçüm planını sen belirlersin'],
         ],
       },
       {
         type: 'split',
         title: 'Platformun hazırladığı alanlar',
-        body: 'Teknik SEO alanlarını elle kurman gerekmez. Site haritası, canonical adresleri ve yapısal veri platform tarafından yönetilir. Google Tag Manager desteği ölçüm kurulumuna temel sağlar. Sana kalan iş içeriktir: her ürünün başlığını ve açıklamasını, müşterinin arayacağı sözcüklerle ve ürünü doğru anlatacak biçimde tamamlarsın.',
+        body: 'ShopiLens’te site haritası, canonical adresleri ve yapısal veri platform tarafından yönetilir. Google Tag Manager desteği ölçüm kurulumuna temel sağlar. Sana kalan iş içeriktir: her ürünün başlığını ve açıklamasını ürünü doğru anlatacak biçimde tamamlarsın.',
         link: { label: 'Ürün başlık ve açıklamalarını düzenle', href: '/tr/platform/urun-katalog/' },
       },
       {
         type: 'split',
         title: 'Temanın kontrolü',
-        body: 'Temada yapılan bir değişiklik sayfanın arama için önemli yapısını bozabilir; denetim bunu yayından önce gösterir. SEO denetimi, başlık sırası, alternatif metin ve bağlantı adları gibi eksikleri gösterir. Düzeltmeyi önizlemede kontrol et. Kurgusal örnek mağazamız ATKI’de kahverengi yün paltonun (ATK-104) fotoğrafına alternatif metin girilmemişse denetim bunu eksik olarak listeler. Metin “Kahverengi kemerli yün palto” olarak eklenir ve sonuç önizlemede kontrol edilir.',
+        body: 'Tema SEO denetimi, başlık sırası, alternatif metin ve bağlantı adları gibi eksikleri gösterir. Düzeltmeyi önizlemede kontrol et. Örnek: kurgusal mağazamız ATKI’de kahverengi yün paltonun (ATK-104) fotoğrafında alternatif metin yoksa denetim bunu eksik olarak gösterir. Metin “Kahverengi kemerli yün palto” olarak eklenir ve sonuç önizlemede kontrol edilir.',
         tone: 'dark',
       },
       { type: 'demo', demo: 'seo' },
       {
         type: 'steps',
         title: 'Mağazanı arama için hazırlama adımları',
-        intro: 'Arama hazırlığını dört adımda tamamlarsın.',
+        intro: 'Arama hazırlığını şu sırayla yaparsın.',
         items: [
           {
             title: 'Ürün başlık ve açıklamalarını tamamla',
             body: 'SEO bilgisi eksik ürünleri katalogda gör ve alanları doldur.',
           },
           {
-            title: 'Tema SEO denetimini çalıştır',
-            body: 'Başlık sırası, alternatif metin ve bağlantı adlarındaki eksikleri listele.',
+            title: 'Tema SEO denetiminin gösterdiği eksiklere bak',
+            body: 'Denetim başlık sırası, alternatif metin ve bağlantı adları gibi eksikleri gösterir.',
           },
           {
             title: 'Düzelt ve önizle',
             body: 'Eksikleri gider; düzeltmenin sayfadaki sonucunu önizlemede kontrol et.',
           },
           {
-            title: 'Ölçümü kur',
-            body: 'Google Tag Manager kapsayıcını bağla; etiketlerini kendi ölçüm planına göre yönet.',
+            title: 'Ölçümü planla',
+            body: 'ShopiLens’te Google Tag Manager desteği vardır; ölçüm kurulumunu bunun üzerine planla.',
           },
         ],
       },
@@ -747,13 +746,13 @@ export const pages: PageContent[] = [
           'Platformun yönettiği alanlar: site haritası, canonical adresleri, yapısal veri',
           'Google Tag Manager desteği',
           'Tema SEO denetimi: başlık sırası, alternatif metin, bağlantı adları',
-          'Düzeltmeyi yayından önce önizlemede kontrol etme',
+          'Düzeltmeyi önizlemede kontrol etme',
         ],
         limitsTitle: 'Sınırlar ve bağımlılıklar',
         limits: [
           'Arama sırası garantisi verilmez; sıralama içeriğine, rekabete ve arama motorunun kararına bağlıdır.',
           'Denetim eksikleri gösterir; metni yazmak ve düzeltmeyi yapmak sana veya temanı geliştiren ajansa kalır.',
-          'Google Tag Manager içindeki etiketleri ve ölçüm araçlarını sen kurar ve yönetirsin.',
+          'Google Tag Manager’daki etiketleri ve ölçüm planını sen yönetirsin.',
           'Özel tema değişikliklerinde yayınlama ayrı bir onay ve yetki gerektirir.',
         ],
       },
@@ -761,19 +760,19 @@ export const pages: PageContent[] = [
     faq: [
       {
         q: 'Site haritası ve canonical adresleri kendim mi ayarlamalıyım?',
-        a: 'Hayır. ShopiLens’te site haritası, canonical adresler ve yapısal veri platform tarafından yönetilir. Sen ürün başlıklarını ve açıklamalarını tamamlamaya odaklanırsın.',
+        a: 'Hayır. ShopiLens’te site haritası, canonical adresleri ve yapısal veri platform tarafından yönetilir. Sen ürün başlıklarını ve açıklamalarını tamamlarsın.',
       },
       {
-        q: 'Tema SEO denetimi neyi kontrol eder?',
-        a: 'Başlık sırası, görsel alternatif metinleri ve bağlantı adları gibi eksikleri gösterir. Düzeltmeyi önizlemede kontrol edersin.',
+        q: 'ShopiLens tema SEO denetimi neyi gösterir?',
+        a: 'ShopiLens tema SEO denetimi başlık sırası, görsel alternatif metinleri ve bağlantı adları gibi eksikleri gösterir. Düzeltmeyi önizlemede kontrol edersin.',
       },
       {
-        q: 'Google Tag Manager kullanabilir miyim?',
-        a: 'Evet. ShopiLens Google Tag Manager’ı destekler; bu, ölçüm kurulumuna temel sağlar. Etiketlerini kendi kapsayıcından yönetirsin.',
+        q: 'ShopiLens’te Google Tag Manager kullanabilir miyim?',
+        a: 'Evet. ShopiLens’te Google Tag Manager desteği vardır; bu, ölçüm kurulumuna temel sağlar.',
       },
       {
         q: 'ShopiLens Google’da üst sıralara çıkmamı garanti eder mi?',
-        a: 'Hayır. Arama sırası pek çok etkene bağlıdır ve hiçbir platform garanti veremez. ShopiLens teknik alanları yönetir ve temandaki eksikleri gösterir; içeriği tamamlamak sana kalır.',
+        a: 'Hayır. ShopiLens arama sırası garantisi vermez. Site haritası, canonical adresleri ve yapısal veri platform tarafından yönetilir, tema SEO denetimi eksikleri gösterir; içeriği tamamlamak sana kalır.',
       },
     ],
     closingTitle: 'Kendi ürün sayfalarınla görelim.',
@@ -787,8 +786,8 @@ export const pages: PageContent[] = [
     openItems: [
       'Ürün ekibi: DOC-SEO rehber bağlantısı (gelene kadar ikinci eylem özel tema sayfasına gidiyor).',
       'Ürün ekibi: desteklenen yapısal veri (şema) türleri; teyit gelene kadar “Hangi yapısal veri türleri ekleniyor?” SSS’si yayınlanmadı.',
-      'Ürün ekibi: hazır ölçüm entegrasyonları (ör. GA4) ve Google Tag Manager kapsayıcısının panelde nasıl bağlandığı.',
-      'Ürün ekibi: tema SEO denetiminin nerede çalıştığı (panel, CLI veya MCP) ve kontrol ettiği kuralların tam listesi; hazır temalarda da kullanılabilir olup olmadığı.',
+      'Ürün ekibi: hazır ölçüm entegrasyonları (ör. GA4) ve Google Tag Manager kapsayıcısının panelde nasıl bağlandığı; satıcının kendi kapsayıcısını bağlayıp bağlayamadığı (teyit gelene kadar “kapsayıcını bağla” ifadesi çıkarıldı).',
+      'Ürün ekibi: tema SEO denetiminin nerede ve nasıl çalıştırıldığı (panel, CLI veya MCP), yayından önce çalışıp çalışmadığı ve kontrol ettiği kuralların tam listesi; hazır temalarda da kullanılabilir olup olmadığı.',
       'Ürün ekibi: ürün URL’si, yönlendirme ve robots ayarlarının satıcı tarafından düzenlenip düzenlenemediği.',
       'Tasarım/ürün: örnek denetim çıktısı ve düzeltme ekran görüntüsü.',
     ],
