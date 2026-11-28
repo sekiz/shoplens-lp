@@ -6,6 +6,7 @@ import { integrationsDirectory, integrationCategories, providers } from '@/data/
 import { contentPages } from '@/data/content';
 import type { PageContent, Section } from '@/data/content/schema';
 import { organization } from '@/data/seo';
+import { postPath, type Post } from '@/lib/blog';
 
 /**
  * llms.txt (https://llmstxt.org) — AI asistanlarına sitenin özetini ve kanonik sayfalarını verir.
@@ -22,7 +23,7 @@ const groups: [string, (p: PageContent) => boolean][] = [
   ['Kaynaklar', (p) => p.path.startsWith('/tr/kaynaklar/') || ['/tr/yardim/', '/tr/iletisim/'].includes(p.path)],
 ];
 
-export function llmsIndex(site: URL) {
+export function llmsIndex(site: URL, posts: Post[] = []) {
   const u = (p: string) => new URL(p, site).href;
   const line = (p: { navLabel: string; path: string; intro: string }) => `- [${p.navLabel}](${u(p.path)}): ${p.intro}`;
   const sections = groups
@@ -43,7 +44,7 @@ ShopiLens Türkiye'deki satıcılar için Türkçe bir e-ticaret platformudur. B
 
 ${sections}
 
-## Sık sorulan sorular
+${posts.length ? `## Blog\n\n${posts.map((p) => `- [${p.data.title}](${u(postPath(p))}): ${p.data.summary}`).join('\n')}\n\n` : ''}## Sık sorulan sorular
 
 ${home.plans.faq.map((f) => `- ${f.q} ${f.a}`).join('\n')}
 
@@ -74,7 +75,7 @@ function sectionText(s: Section): string {
   }
 }
 
-export function llmsFull(site: URL) {
+export function llmsFull(site: URL, posts: Post[] = []) {
   const u = (p: string) => new URL(p, site).href;
   const parts: string[] = [];
   parts.push(`# ShopiLens\n\n> ${organization.description}\n\nKaynak: ${u('/tr/')}`);
@@ -110,5 +111,11 @@ export function llmsFull(site: URL) {
       providers.map((pr) => `- ${pr.name} (${pr.category})${pr.operations.length ? ': ' + pr.operations.join(', ') : ''}`).join('\n'),
   );
   parts.push(`## Hakkımızda: ${about.hero.title}\n\nURL: ${u(about.path)}\n\n${about.hero.body}\n\n### ${about.why.title}\n\n${about.why.body}\n\n### ${about.tech.title}\n\n${about.tech.body}`);
+  for (const p of posts) {
+    parts.push(
+      `## Blog: ${p.data.title}\n\nURL: ${u(postPath(p))}\nTarih: ${p.data.pubDate.toISOString().slice(0, 10)}\n\nKısaca: ${p.data.summary}\n\n${(p.body ?? '').trim()}\n\n### Sık sorulan sorular\n\n` +
+        p.data.faq.map((f) => `**${f.q}**\n${f.a}`).join('\n\n'),
+    );
+  }
   return parts.join('\n\n---\n\n') + '\n';
 }
