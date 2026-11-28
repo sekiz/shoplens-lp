@@ -367,7 +367,7 @@ export const pages: PageContent[] = [
       {
         type: 'links',
         title: 'Kataloğunla ilgili diğer işler',
-        intro: 'Katalog işi çoğu zaman bir dosya aktarımıyla başlar ve arama hazırlığıyla biter.',
+        intro: 'Kataloğunu tamamlarken şu sayfalar da işine yarar.',
         items: [
           { label: 'Excel ile toplu ürün aktarımı', href: '/tr/platform/urun-aktarimi/', description: 'Dosyanı önizle, sütunları eşleştir' },
           { label: 'Ürün SEO alanlarını tamamla', href: '/tr/platform/seo/', description: 'Başlık, açıklama ve tema SEO denetimi' },

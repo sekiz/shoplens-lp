@@ -13,7 +13,7 @@ export const pages: PageContent[] = [
     seo: {
       title: 'E-ticaret temaları ve tema galerisi | ShopiLens',
       description:
-        'Mağazana uygun e-ticaret temasını seç, ana sayfanı bölüm ve bloklarla düzenle. Yayından önce vitrinini kendi ürünlerinle önizle; temaları demoda gör.',
+        'Mağazana uygun e-ticaret temasını seç, ana sayfanı bölüm ve bloklarla düzenle. Yayından önce ana sayfa, koleksiyon ve ürün sayfasını gerçek ürünlerinle önizle.',
     },
     h1: 'E-ticaret temaları: vitrinini kendi ürünlerinle gör.',
     intro:
@@ -23,12 +23,12 @@ export const pages: PageContent[] = [
       { type: 'demo', demo: 'theme' },
       {
         type: 'cards',
-        title: 'Bir temayla neler yaparsın.',
-        intro: 'Tema, mağazanın ana sayfasını, koleksiyonlarını ve ürün sayfalarını belirler. İçeriği sen yönetirsin.',
+        title: 'Bir temayla neler yaparsın?',
+        intro: 'ShopiLens’te hazır bir temayla mağazanı kurar, ana sayfanı düzenler ve yayından önce önizlersin.',
         items: [
           {
             title: 'Mağazanı hazır temayla kur',
-            body: 'Hazır bir temayla başlarsın; sıfırdan tasarım yaptırman gerekmez. Ürünlerin ve koleksiyonların temanın sayfalarına yerleşir.',
+            body: 'Hazır bir temayla başlarsın. Ürünlerini ve koleksiyonlarını yerleştirerek vitrininin müşteriye nasıl görüneceğini incelersin.',
             link: { label: 'E-ticaret sitesi kurmayı incele', href: '/tr/platform/e-ticaret-sitesi/' },
           },
           {
@@ -48,31 +48,8 @@ export const pages: PageContent[] = [
       },
       {
         type: 'steps',
-        title: 'Bir tema sayfasında ne göreceksin.',
-        intro: 'Her tema sayfası aynı sırayı izler; böylece temaları aynı ölçütlerle karşılaştırırsın.',
-        items: [
-          {
-            title: 'Masaüstü ve mobil önizleme',
-            body: 'Temanın geniş ekranda ve telefonda nasıl göründüğünü yan yana görürsün.',
-          },
-          {
-            title: 'Ana sayfa, koleksiyon ve ürün sayfası',
-            body: 'Bir müşterinin izlediği yolu takip edersin: vitrin, ürün listesi ve tek ürünün sayfası.',
-          },
-          {
-            title: 'Düzenlenebilir alanlar',
-            body: 'Hangi bölüm ve blokları kendin düzenleyebileceğini, hangi alanların temaya ait olduğunu görürsün.',
-          },
-          {
-            title: 'Çalışan demo',
-            body: 'Temayı ekran görüntüsünden değil, gezebildiğin bir örnek üzerinden değerlendirirsin.',
-          },
-        ],
-      },
-      {
-        type: 'steps',
-        title: 'Yayından önce kendi ürünlerinle önizle.',
-        intro: 'Temayı örnek görsellerle değil, kendi kataloğunla değerlendirirsin. Önizleme yayındaki mağazanı değiştirmez.',
+        title: 'Yayından önce gerçek ürünlerinle önizle.',
+        intro: 'Temayı örnek görsellerle değil, gerçek ürünlerinle değerlendirirsin.',
         items: [
           {
             title: 'Ana sayfayı aç',
@@ -94,7 +71,7 @@ export const pages: PageContent[] = [
       },
       {
         type: 'scope',
-        title: 'Kapsam ve sınırlar.',
+        title: 'Kapsam ve sınırlar',
         includedTitle: 'Temayla yapabildiklerin',
         included: [
           'Hazır temayla kendi e-ticaret siteni kurmak',
@@ -104,7 +81,7 @@ export const pages: PageContent[] = [
         ],
         limitsTitle: 'Bilmen gerekenler',
         limits: [
-          'Tema adları ve tema sayfaları bu galeriye eklenecek; o zamana kadar temaları demo görüşmesinde gösteriyoruz.',
+          'Tema adlarını ve tema sayfalarını bu galeride henüz yayımlamadık; hazır temaları demo görüşmesinde sor.',
           'Hazır temanın sunmadığı bir bölüm gerekiyorsa bu iş özel tema geliştirme kapsamına girer.',
           'Paket ve fiyat bilgisini demo görüşmesinde paylaşıyoruz.',
         ],
@@ -113,11 +90,11 @@ export const pages: PageContent[] = [
         type: 'split',
         tone: 'dark',
         title: 'Hazır tema yetmiyorsa özel tema geliştir.',
-        body: 'Markana özel bir bölüm ya da baştan tasarlanmış bir vitrin istiyorsan ajansın veya geliştiricin özel tema hazırlayabilir. Çalışma bir geliştirme kopyasında yapılır, gerçek ürünlerinle önizlenir ve yayınlama ayrı bir onay gerektirir.',
+        body: 'Markana özel bir bölüm ya da baştan tasarlanmış bir vitrin istiyorsan ajansın veya geliştiricin ShopiLens’te özel tema geliştirebilir.',
         bullets: [
           'Hazır projeden veya boş şablondan başlanır',
-          'MCP ve CLI araçlarıyla geliştirilir',
-          'Yayındaki mağazan, onay verilene kadar değişmez',
+          'MCP ve CLI araçlarıyla geliştirme kopyası üzerinde çalışılır',
+          'Değişiklik gerçek ürünlerle önizlenir; yayınlama ayrı bir onay gerektirir',
         ],
         link: { label: 'Özel tema ve MCP’yi incele', href: '/tr/temalar/ozel-tema/' },
       },
@@ -128,16 +105,16 @@ export const pages: PageContent[] = [
         a: 'Evet. ShopiLens’te mağazanı hazır bir temayla kurar, ana sayfa içeriğini bölüm ve bloklarla düzenlersin.',
       },
       {
-        q: 'Temayı yayınlamadan önce kendi ürünlerimle görebilir miyim?',
-        a: 'Evet. Mağazanı yayına almadan önce gerçek ürünlerinle önizlersin; ana sayfadan koleksiyona, oradan ürün sayfasına geçerek kontrol edersin.',
+        q: 'Temayı yayına almadan önce kendi ürünlerimle görebilir miyim?',
+        a: 'Evet. ShopiLens’te mağazanı yayına almadan önce gerçek ürünlerinle önizlersin; ana sayfadan koleksiyona, oradan ürün sayfasına geçerek kontrol edersin.',
       },
       {
         q: 'Temada neleri kendim değiştirebilirim?',
-        a: 'Ana sayfanın içeriğini bölüm ve bloklarla kendin düzenlersin. Hazır temanın sunmadığı bir bölüm gerektiğinde ajansın veya geliştiricin özel tema geliştirebilir.',
+        a: 'ShopiLens’te ana sayfanın içeriğini bölüm ve bloklarla kendin düzenlersin. Hazır temanın sunmadığı bir bölüm gerektiğinde ajansın veya geliştiricin özel tema geliştirebilir.',
       },
       {
         q: 'Kendi temamı geliştirebilir miyim?',
-        a: 'Evet. Hazır projeden veya boş şablondan başlayabilir, MCP ve CLI araçlarıyla geliştirme kopyası üzerinde çalışabilirsin.',
+        a: 'Evet. ShopiLens’te hazır projeden veya boş şablondan başlayabilir, MCP ve CLI araçlarıyla geliştirme kopyası üzerinde çalışabilirsin.',
       },
     ],
     closingTitle: 'Vitrinini kendi ürünlerinle görelim.',
@@ -168,12 +145,13 @@ export const pages: PageContent[] = [
       'Ürün ekibi: yayınlanacak temaların adları, sayısı ve her temanın uygun olduğu satıcı türü. Gelmeden sayfa galeri işlevi görmüyor; bu yüzden needs-data (noindex).',
       'Ürün ekibi: her tema için masaüstü ve mobil önizleme görselleri ile çalışan demo bağlantısı (links.demoStore).',
       'Ürün ekibi: temalarda düzenlenebilen bölüm ve blokların listesi; tema ayarlarının (renk, yazı tipi vb.) kapsamı teyit edilmedi, metinde yer almıyor.',
-      'Ürün ekibi: mobil önizlemenin panelde nasıl sunulduğu; "masaüstü ve mobil önizleme" yalnız tema sayfası şablonunun adımı olarak yazıldı.',
-      'Ürün ekibi: "temaları demo görüşmesinde gösteriyoruz" cümlesinin satış ekibiyle teyidi.',
+      'Ürün ekibi: mobil önizlemenin panelde nasıl sunulduğu; teyit gelene kadar "masaüstü ve mobil önizleme" metinde yer almıyor.',
+      'Satış ekibi: hazır temaların demo görüşmesinde gösterilip gösterilmediği (teyit gelene kadar "temaları demoda gösteriyoruz" yerine "demo görüşmesinde sor" yazıldı).',
+      'Ürün ekibi: önizlemenin yayındaki mağazayı değiştirmediğinin teyidi (cümle metinden çıkarıldı).',
       'SEO: strateji belgesindeki açıklama önerisi "örnek mağazada gez" içeriyordu; örnek mağaza bağlantısı olmadığı için çıkarıldı. Bağlantı gelince açıklama güncellenebilir.',
     ],
     editorNote:
-      'Metin, tema listesi olmadan da okunabilir biçimde yazıldı. Tema adları ve demo bağlantıları gelince "Bir tema sayfasında ne göreceksin" bölümünün üstüne tema kartları eklenip status ready yapılabilir. Demo bileşeni ATKI örnek mağazasını kullanır.',
+      'Metin, tema listesi olmadan da okunabilir biçimde yazıldı. Tema adları ve demo bağlantıları gelince tema kartları ile "Bir tema sayfasında ne göreceksin" bölümü (masaüstü ve mobil önizleme, düzenlenebilir alanlar, çalışan demo; denetimde teyitsiz olduğu için çıkarıldı) eklenip status ready yapılabilir. Demo bileşeni ATKI örnek mağazasını kullanır.',
   },
 
   /* ------------------------------------------------------------------ */
@@ -191,12 +169,12 @@ export const pages: PageContent[] = [
     },
     h1: 'Özel e-ticaret teması: MCP ve CLI ile geliştir, yayından önce gör.',
     intro:
-      'ShopiLens’te özel tema, yayındaki mağazana dokunmadan bir geliştirme kopyasında hazırlanır. Ajansın veya geliştiricin MCP ve CLI araçlarıyla çalışır, sen değişikliği gerçek ürünlerinle önizlersin. Yayınlama ayrı bir onay gerektirir.',
+      'ShopiLens’te özel tema bir geliştirme kopyasında hazırlanır. Ajansın veya geliştiricin MCP ve CLI araçlarıyla çalışır, sen değişikliği gerçek ürünlerinle önizlersin. Yayınlama ayrı bir onay gerektirir.',
     secondaryCta: { label: 'Geliştirici dokümanlarını aç', href: DEV_DOCS },
     sections: [
       {
         type: 'scope',
-        title: 'Özel tema neyi kapsar.',
+        title: 'Özel tema neyi kapsar?',
         includedTitle: 'Kapsamda',
         included: [
           'Hazır projeden veya boş şablondan başlayan özel tema',
@@ -207,39 +185,39 @@ export const pages: PageContent[] = [
         ],
         limitsTitle: 'Sınırlar',
         limits: [
-          'Geliştirme kopyasındaki değişiklik yayındaki mağazaya kendiliğinden geçmez; yayınlama ayrı bir onay ve yetki gerektirir.',
+          'Değişiklik geliştirme kopyasında yapılır; yayınlama ayrı bir onay ve yetki gerektirir.',
           'Kurulum adımları, komutlar ve sürüm bilgisi bu sayfada değil, geliştirici dokümanlarında yer alır.',
-          'Önizleme bir yayın değildir; müşterilerin yalnız yayınlanan temayı görür.',
+          'Paket ve fiyat bilgisini demo görüşmesinde paylaşıyoruz.',
         ],
       },
       {
         type: 'split',
-        title: 'MCP ve CLI ne işe yarar.',
-        body: 'MCP (Model Context Protocol), yapay zekâ destekli bir geliştirme aracının ShopiLens tema araçlarına bağlanmasını sağlayan açık bir protokoldür. CLI ise aynı işleri komut satırından yürüten geliştirici aracıdır. İkisi de geliştirme kopyası üzerinde çalışır; hangi aracın kullanılacağına ajansın veya geliştiricin karar verir.',
+        title: 'MCP ve CLI ne işe yarar?',
+        body: 'MCP (Model Context Protocol), yapay zekâ destekli bir geliştirme aracının ShopiLens tema araçlarına bağlanmasını sağlayan açık bir protokoldür. CLI ise tema projesinde komut satırından çalışılan geliştirici aracıdır. ShopiLens’te bu araçlarla geliştirme kopyası üzerinde çalışılır.',
         bullets: [
           'MCP: geliştirme aracını ShopiLens’e bağlar, temaya özel bölümler hazırlanır',
           'CLI: tema projesi komut satırından yönetilir',
-          'Geliştirme kopyası: temanın yayındaki mağazayı etkilemeden çalışılan kopyası',
+          'Geliştirme kopyası: değişikliğin yapıldığı ve gerçek ürünlerle önizlendiği kopya',
         ],
         link: { label: 'Geliştirici dokümanlarını aç', href: DEV_DOCS },
       },
       { type: 'demo', demo: 'theme' },
       {
         type: 'steps',
-        title: 'Özel tema nasıl geliştirilir.',
-        intro: 'Süreç beş adımdır. İlk dördü geliştirme kopyasında geçer; yayındaki mağazan yalnız son adımda değişir.',
+        title: 'Özel tema nasıl geliştirilir?',
+        intro: 'İlk dört adım geliştirme kopyasında geçer; yayınlama ayrı bir onay gerektirir.',
         items: [
           {
             title: 'Başlangıcı seç',
-            body: 'Hazır projeden veya boş şablondan başlanır. Hazır proje mevcut bir yapıyı uyarlamak, boş şablon baştan kurmak içindir.',
+            body: 'Hazır projeden veya boş şablondan başlanır.',
           },
           {
             title: 'Geliştirme kopyasında çalış',
-            body: 'Ajansın veya geliştiricin MCP ve CLI araçlarıyla geliştirme kopyasına bağlanır. Örneğin “Kış koleksiyonunu öne çıkar.” gibi bir istek, ana sayfa için yeni bir bölüme dönüşür.',
+            body: 'Ajansın veya geliştiricin MCP ve CLI araçlarıyla geliştirme kopyasına bağlanır. Örnek istek: “Kış koleksiyonunu öne çıkar.”',
           },
           {
             title: 'Gerçek ürünlerle önizle',
-            body: 'Değişikliği kendi ürünlerinle görürsün: ana sayfa, koleksiyon ve ürün sayfası. Örnek veriye değil, kataloğuna göre karar verirsin.',
+            body: 'Değişikliği gerçek ürünlerinle görürsün: ana sayfa, koleksiyon ve ürün sayfası.',
           },
           {
             title: 'Doğrula',
@@ -247,19 +225,19 @@ export const pages: PageContent[] = [
           },
           {
             title: 'Onayla ve yayınla',
-            body: 'Yayınlama ayrı bir onay gerektirir. Onay verilmeden geliştirme kopyasındaki hiçbir değişiklik müşterilerine görünmez.',
+            body: 'Yayınlama ayrı bir onay ve yetki gerektirir.',
           },
         ],
       },
       {
         type: 'table',
-        title: 'Yayın yetkisi: kim ne yapar.',
+        title: 'Geliştirme ile yayınlama nasıl ayrılır?',
         intro: 'Geliştirmek ile yayınlamak ayrı işlerdir. Ajansla çalışıyorsan bu ayrımı işin başında konuş.',
-        columns: ['Aşama', 'Nerede yapılır', 'Yayındaki mağazaya etkisi'],
+        columns: ['Aşama', 'Nerede yapılır', 'Ne gerekir'],
         rows: [
-          ['Geliştirme', 'Geliştirme kopyası', 'Yok'],
-          ['Önizleme ve doğrulama', 'Geliştirme kopyası, gerçek ürünlerle', 'Yok'],
-          ['Yayınlama', 'Ayrı onay ve yetkiyle', 'Yeni tema müşterilere görünür'],
+          ['Geliştirme', 'Geliştirme kopyası', 'MCP ve CLI araçları'],
+          ['Önizleme ve doğrulama', 'Geliştirme kopyası', 'Gerçek ürünlerin'],
+          ['Yayınlama', 'Ayrı bir adım', 'Ayrı onay ve yetki'],
         ],
         note: 'Yayın onayını kimin vereceğini ajansınla önceden netleştir.',
       },
@@ -274,15 +252,15 @@ export const pages: PageContent[] = [
     faq: [
       {
         q: 'Ajansım ShopiLens için özel tema geliştirebilir mi?',
-        a: 'Evet. Hazır projeden veya boş şablondan başlayıp MCP ve CLI araçlarıyla bir geliştirme kopyası üzerinde çalışabilir.',
+        a: 'Evet. Ajansın ShopiLens’te hazır projeden veya boş şablondan başlayıp MCP ve CLI araçlarıyla bir geliştirme kopyası üzerinde çalışır.',
       },
       {
-        q: 'MCP nedir, tema geliştirmede ne işe yarar?',
-        a: 'MCP (Model Context Protocol), yapay zekâ destekli geliştirme araçlarının dış sistemlere standart bir yolla bağlanmasını sağlayan açık protokoldür. ShopiLens’te ajansın veya geliştiricin geliştirme aracını MCP ile bağlar ve temana özel bölümler hazırlar.',
+        q: 'ShopiLens MCP destekliyor mu?',
+        a: 'Evet. ShopiLens’te özel tema MCP ve CLI araçlarıyla geliştirilir. MCP (Model Context Protocol), yapay zekâ destekli geliştirme araçlarının dış sistemlere standart bir yolla bağlanmasını sağlayan açık protokoldür; ajansın veya geliştiricin geliştirme aracını MCP ile bağlayıp temana özel bölümler geliştirir.',
       },
       {
-        q: 'Tema değişikliğini canlı mağazayı etkilemeden görebilir miyim?',
-        a: 'Evet. Değişiklik bir geliştirme kopyasında yapılır ve gerçek ürünlerinle önizlenir. Yayınlama ayrı bir onay gerektirir.',
+        q: 'Tema değişikliğini yayınlamadan önce gerçek ürünlerimle görebilir miyim?',
+        a: 'Evet. ShopiLens’te değişiklik bir geliştirme kopyasında yapılır ve gerçek ürünlerinle önizlenir. Yayınlama ayrı bir onay gerektirir.',
       },
       {
         q: 'ShopiLens temaları hangi teknolojiyle çalışır?',
@@ -290,7 +268,7 @@ export const pages: PageContent[] = [
       },
       {
         q: 'Geliştirici değilim, bu sayfa beni ilgilendirir mi?',
-        a: 'Evet, ajansla çalışacaksan süreci bilmen işini kolaylaştırır. Senin payına düşen, değişikliği kendi ürünlerinle önizlemek ve yayın onayının kimde olacağına karar vermektir.',
+        a: 'Ajansla çalışacaksan evet. Senin payına düşen, değişikliği gerçek ürünlerinle önizlemek ve yayın onayını kimin vereceğini ajansınla netleştirmektir.',
       },
     ],
     closingTitle: 'Temanı kendi ürünlerinle konuşalım.',
@@ -321,7 +299,7 @@ export const pages: PageContent[] = [
       'Geliştirici dokümanları ekibi: MCP sunucusu ve CLI için kurulum adımları, sürüm numarası ve doğrudan rehber bağlantıları (şu an yalnız dev.shopilens.com/tr ana adresi veriliyor).',
       'Geliştirici dokümanları ekibi: tema şablon dili ve tema motoru rehberinin adresi (links.themeEngineGuide).',
       'Ürün ekibi: MCP ile çalıştığı doğrulanmış geliştirme araçlarının listesi; teyit gelmeden araç adı yazılmadı.',
-      'Ürün ekibi: yayın onayını panelde kimin verdiği (mağaza sahibi, yetkili kullanıcı, rol adları) ve geri alma imkânı; metin yalnız "ayrı onay ve yetki" diyor.',
+      'Ürün ekibi: yayın onayını panelde kimin verdiği (mağaza sahibi, yetkili kullanıcı, rol adları) ve geri alma imkânı; metin yalnız "ayrı onay ve yetki" diyor. Geliştirme kopyasındaki değişikliğin ve önizlemenin yayındaki mağazayı etkilemediğinin teyidi (bu ifadeler denetimde çıkarıldı).',
       'Ürün ekibi: "doğrulama" adımının SEO denetimi dışında neleri kontrol ettiği.',
       'Ürün ekibi: Rust tema motoru için ölçülebilir performans verisi; gelmeden hız veya maliyet ifadesi eklenmeyecek.',
       'Geliştirme: strateji belgesindeki /tr/gelistiriciler/ sayfası açılırsa bu sayfadan iç bağlantı eklenecek.',
@@ -349,8 +327,8 @@ export const pages: PageContent[] = [
     sections: [
       {
         type: 'cards',
-        title: 'Partner olarak neler yaparsın.',
-        intro: 'Program, ajansının müşteri mağazalarında yürüttüğü üç işi kapsar.',
+        title: 'Partner olarak neler yaparsın?',
+        intro: 'Ajans veya geliştirici olarak ShopiLens’te müşterin için şu işleri yaparsın.',
         items: [
           {
             title: 'Özel tema geliştir',
@@ -359,7 +337,7 @@ export const pages: PageContent[] = [
           },
           {
             title: 'Müşterinin ürünleriyle göster',
-            body: 'Çalışmanı örnek veriyle değil, müşterinin gerçek ürünleriyle önizletirsin. Karar, yayından önce verilir.',
+            body: 'Değişikliği müşterinin gerçek ürünleriyle önizlersin. Yayınlama ayrı bir onay gerektirir.',
           },
           {
             title: 'Mevcut mağazanın geçişini planla',
@@ -371,15 +349,15 @@ export const pages: PageContent[] = [
       {
         type: 'steps',
         title: 'Müşteri projesinde çalışma sırası.',
-        intro: 'Bir tema işi dört aşamada ilerler. Yayındaki mağaza yalnız son aşamada değişir.',
+        intro: 'Bir tema işi dört aşamada ilerler. Yayınlama son aşamadır ve ayrı bir onay gerektirir.',
         items: [
           {
             title: 'Geliştirme kopyasını kullan',
-            body: 'Temayı yayındaki mağazada değil, geliştirme kopyasında geliştirirsin. Müşterinin satışı sürerken sen çalışırsın.',
+            body: 'Temayı geliştirme kopyasında geliştirirsin; değişiklik burada yapılır ve önizlenir.',
           },
           {
             title: 'Araçlarını bağla',
-            body: 'MCP, yapay zekâ destekli geliştirme aracını ShopiLens tema araçlarına bağlayan açık protokoldür; CLI aynı işi komut satırından yürütür. İkisi de geliştirme kopyasında çalışır.',
+            body: 'MCP, yapay zekâ destekli geliştirme aracını ShopiLens tema araçlarına bağlayan açık protokoldür; CLI komut satırından çalışılan geliştirici aracıdır. Bu araçlarla geliştirme kopyası üzerinde çalışırsın.',
           },
           {
             title: 'Doğrula ve önizle',
@@ -387,23 +365,23 @@ export const pages: PageContent[] = [
           },
           {
             title: 'Yayın için onay al',
-            body: 'Yayınlama ayrı bir onay ve yetki gerektirir. Onay verilene kadar müşterinin vitrini olduğu gibi kalır.',
+            body: 'Yayınlama ayrı bir onay ve yetki gerektirir. Onayı kimin vereceğini müşterinle önceden netleştir.',
           },
         ],
       },
       {
         type: 'split',
         title: 'Yayın yetkisi geliştirmeden ayrıdır.',
-        body: 'ShopiLens’te temayı geliştirmek ile yayınlamak iki ayrı adımdır. Bu ayrım hem seni hem müşterini korur: müşteri görmediği bir değişiklikle karşılaşmaz, sen de onaylanmış bir işi teslim edersin.',
+        body: 'ShopiLens’te temayı geliştirmek ile yayınlamak iki ayrı adımdır: geliştirme bir geliştirme kopyasında yapılır, yayınlama ayrı bir onay ve yetki gerektirir.',
         bullets: [
-          'Geliştirme kopyasındaki değişiklik yayındaki mağazaya kendiliğinden geçmez',
+          'Değişiklik geliştirme kopyasında yapılır ve doğrulanır',
           'Müşteri, yayından önce değişikliği kendi ürünleriyle görür',
           'Yayın onayının kimde olacağını proje başında müşterinle netleştir',
         ],
       },
       {
         type: 'scope',
-        title: 'Kapsam ve sınırlar.',
+        title: 'Kapsam ve sınırlar',
         includedTitle: 'Bugün söyleyebildiklerimiz',
         included: [
           'Ajanslar ve geliştiriciler için bir partner programı vardır',
@@ -414,20 +392,20 @@ export const pages: PageContent[] = [
         ],
         limitsTitle: 'Görüşmede netleşenler',
         limits: [
-          'Program koşullarını ve başvuru adımlarını bu sayfada yayınlamıyoruz; görüşmede paylaşıyoruz.',
+          'Program koşullarını ve başvuru adımlarını bu sayfada yayımlamıyoruz; görüşmede sor.',
           'Paket ve fiyat bilgisini demo görüşmesinde paylaşıyoruz.',
           'Pazaryeri, kargo, e-fatura ve ödeme bağlantılarında kullanılabilen işlemler bağlantıya göre değişir.',
         ],
       },
       {
         type: 'links',
-        title: 'Buradan nereye gidilir.',
+        title: 'Sonraki adımın',
         intro: 'Teknik tarafı dokümanlardan incele, program için ekibimizle görüş.',
         items: [
           {
             label: 'Görüşme planla',
             href: '/tr/demo/',
-            description: 'Demo talebinde ajans olduğunu belirt; program kapsamını ve müşteri projeni birlikte konuşalım.',
+            description: 'Demo formunda “Ajans veya geliştirici olarak tema geliştirmek” seçeneğini işaretle; program kapsamını ve müşteri projeni birlikte konuşalım.',
           },
           {
             label: 'Geliştirici dokümanları',
@@ -450,23 +428,23 @@ export const pages: PageContent[] = [
     faq: [
       {
         q: 'ShopiLens’in ajanslar için partner programı var mı?',
-        a: 'Evet. ShopiLens’in ajanslar ve geliştiriciler için bir partner programı vardır. Program koşullarını görüşmede paylaşıyoruz.',
+        a: 'Evet. ShopiLens’in ajanslar ve geliştiriciler için bir partner programı vardır. Program koşullarını bu sayfada yayımlamıyoruz; görüşmek için demo talep et.',
       },
       {
         q: 'Partner programına nasıl başvururum?',
-        a: 'Demo talep formundan görüşme iste ve ajans olduğunu belirt. Ekibimiz program kapsamını ve sonraki adımları seninle konuşur.',
+        a: 'ShopiLens demo talep formunda “Ajans veya geliştirici olarak tema geliştirmek” seçeneğini işaretle. Program kapsamını ve sonraki adımları görüşmede konuşuruz.',
       },
       {
         q: 'Ajans olarak müşterime özel tema geliştirebilir miyim?',
-        a: 'Evet. Hazır projeden veya boş şablondan başlayıp MCP ve CLI araçlarıyla bir geliştirme kopyası üzerinde çalışırsın.',
+        a: 'Evet. ShopiLens’te hazır projeden veya boş şablondan başlayıp MCP ve CLI araçlarıyla bir geliştirme kopyası üzerinde çalışırsın.',
       },
       {
-        q: 'Çalışmam müşterinin canlı mağazasını etkiler mi?',
-        a: 'Hayır, yayınlanana kadar etkilemez. Değişiklik geliştirme kopyasında yapılır, gerçek ürünlerle önizlenir ve yayınlama ayrı bir onay gerektirir.',
+        q: 'Müşterim tema değişikliğini yayından önce görebilir mi?',
+        a: 'Evet. ShopiLens’te değişiklik geliştirme kopyasında yapılır ve müşterinin gerçek ürünleriyle önizlenir. Yayınlama ayrı bir onay ve yetki gerektirir.',
       },
       {
         q: 'Teknik dokümanlara nereden ulaşırım?',
-        a: 'Geliştirici dokümantasyonu dev.shopilens.com/tr adresindedir. Tema geliştirme, MCP ve CLI konuları orada anlatılır.',
+        a: 'ShopiLens geliştirici dokümantasyonu dev.shopilens.com/tr adresindedir. Tema geliştirme, MCP ve CLI konuları orada anlatılır.',
       },
     ],
     closingTitle: 'Müşteri projeni birlikte konuşalım.',
@@ -495,7 +473,7 @@ export const pages: PageContent[] = [
     status: 'ready',
     openItems: [
       'Ticari ekip: partner programı koşulları (komisyon veya gelir paylaşımı, kademeler, sözleşme şartları). Gelmeden metinde yer almıyor.',
-      'Ticari ekip: partner başvuru adresi veya formu. Şimdilik /tr/demo/ üzerinden görüşmeye yönlendiriliyor; demo formunda "ajansım" seçeneği olup olmadığı teyit edilmeli.',
+      'Ticari ekip: partner başvuru adresi veya formu. Şimdilik /tr/demo/ üzerinden görüşmeye yönlendiriliyor; metin demo formundaki "Ajans veya geliştirici olarak tema geliştirmek" seçeneğinin adını kullanıyor (src/data/pages/demo.ts ile eşit tutulmalı).',
       'Ürün ekibi: ajansın birden çok müşteri mağazasını yönetmesi için panel, rol ve yetki yapısı (strateji belgesindeki "müşteri mağazası yönetimi" anahtar kelimesi bu yüzden kullanılmadı).',
       'Ürün ekibi: ajansın müşteri adına mağaza kurulumu yapıp yapamayacağı; SEO önerisindeki "müşterilerin için mağaza kur" ifadesi teyitsiz olduğu için açıklamadan çıkarıldı.',
       'Ticari ekip: partner dizini, ortak pazarlama, eğitim veya sertifika gibi program faydaları olup olmadığı.',

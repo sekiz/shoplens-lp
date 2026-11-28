@@ -13,11 +13,11 @@ export const pages: PageContent[] = [
     seo: {
       title: 'ShopiLens fiyatları ve paket kapsamı | ShopiLens',
       description:
-        'ShopiLens’in neleri kapsadığını incele, mağazan için doğru paketi belirleyen soruları hazırla. Paket ve fiyat bilgisini almak için demo talep et.',
+        'ShopiLens’in neleri kapsadığını incele, demo görüşmesinden önce hazırlaman gereken soruları gör. Paket ve fiyat bilgisini almak için demo talep et.',
     },
-    h1: 'Mağazan için neler gerekiyor?',
+    h1: 'ShopiLens fiyatları: mağazan için neler gerekiyor?',
     intro:
-      'ShopiLens fiyatları ve paket bilgisi demo görüşmesinde paylaşılır. Bu sayfada platformun neleri kapsadığını ve görüşmeye hangi bilgilerle gelmen gerektiğini bulursun.',
+      'ShopiLens paket ve fiyat bilgisini demo görüşmesinde paylaşıyoruz. Bu sayfada platformun neleri kapsadığını ve görüşmeye hangi bilgilerle gelmen gerektiğini bulursun.',
     secondaryCta: { label: 'Platformu incele', href: '/tr/platform/' },
     sections: [
       {
@@ -55,9 +55,9 @@ export const pages: PageContent[] = [
       },
       {
         type: 'cards',
-        title: 'Doğru paketi neler belirler?',
+        title: 'Görüşmeden önce neleri hazırlamalısın?',
         intro:
-          'Doğru paketi mağazanın bugünkü durumu belirler. Aşağıdaki dört soru bir fiyat kuralı değildir; görüşmeden önce yanıtını hazırlaman için buradadır.',
+          'Görüşmeyi mağazana göre hazırlamamız için şu dört sorunun yanıtını getir. Bunlar bir fiyat kuralı değildir.',
         items: [
           {
             title: 'Hangi kanallarda satıyorsun?',
@@ -81,7 +81,7 @@ export const pages: PageContent[] = [
       {
         type: 'steps',
         title: 'Paket ve fiyat bilgisini nasıl alırsın?',
-        intro: 'Paket ve fiyat bilgisini demo görüşmesinde paylaşıyoruz. Süreç üç adımdan oluşur.',
+        intro: 'ShopiLens paket ve fiyat bilgisini demo görüşmesinde paylaşıyoruz.',
         items: [
           {
             title: 'Demo talep et',
@@ -93,7 +93,7 @@ export const pages: PageContent[] = [
           },
           {
             title: 'Paket ve fiyat bilgisini al',
-            body: 'İhtiyacın netleşince sana uygun paketi ve fiyat bilgisini görüşmede paylaşırız.',
+            body: 'İhtiyacın netleşince paket ve fiyat bilgisini görüşmede paylaşırız.',
           },
         ],
       },
@@ -117,19 +117,19 @@ export const pages: PageContent[] = [
     faq: [
       {
         q: 'ShopiLens fiyatları ne kadar?',
-        a: 'Fiyat bilgisi bu sayfada yayımlanmıyor. Paket ve fiyat bilgisini demo görüşmesinde, mağazanın kanalları ve ihtiyaçları üzerinden paylaşıyoruz.',
+        a: 'ShopiLens fiyatları bu sayfada yayımlanmıyor. Paket ve fiyat bilgisini demo görüşmesinde paylaşıyoruz; görüşmek için demo talep et.',
       },
       {
         q: 'Görüşmeye hangi bilgilerle gelmeliyim?',
-        a: 'Satış yaptığın kanalları, ürün ve varyant sayını, kullandığın pazaryeri, kargo, e-fatura ve ödeme hizmetlerini ve tema ihtiyacını hazırla. Varsa ürün dosyanı da getir.',
+        a: 'ShopiLens demo görüşmesi için satış yaptığın kanalları, ürün ve varyant sayını, kullandığın pazaryeri, kargo, e-fatura ve ödeme hizmetlerini ve tema ihtiyacını hazırla. Varsa ürün dosyanı da getir.',
       },
       {
         q: 'Kullandığım pazaryeri destekleniyor mu?',
-        a: 'Entegrasyon dizininde sağlayıcını ara. Sağlayıcı sayfası desteklenen işlemleri ve aktarım yönünü gösterir; Trendyol, Hepsiburada ve Etsy bağlantıları dizinde yer alır.',
+        a: 'ShopiLens’in doğrulanmış pazaryeri bağlantıları Trendyol, Hepsiburada ve Etsy’dir. Entegrasyon dizininde sağlayıcını ara; sağlayıcı sayfası desteklenen işlemleri ve aktarım yönünü gösterir.',
       },
       {
         q: 'Mevcut mağazamı taşımak görüşmenin parçası mı?',
-        a: 'Evet. Geçiş görüşmesinde ürün dosyanı, kullandığın kanalları ve korunması gereken kayıtları ele alırız.',
+        a: 'Evet. ShopiLens geçiş görüşmesinde ürün dosyanı, kullandığın kanalları ve korunması gereken kayıtları ele alırız.',
       },
     ],
     closingTitle: 'Paketini mağazan üzerinden konuşalım.',
@@ -149,7 +149,7 @@ export const pages: PageContent[] = [
       'SEO: fiyat yayımlanınca başlık ve açıklama güncellenir; o zamana kadar sayfa noindex kalır.',
     ],
     editorNote:
-      'Fiyat verisi gelene kadar sayfa "kapsam + görüşmeye hazırlık" sayfası olarak yazıldı. Paket tablosu geldiğinde ikinci bölümün yerine "Paketler" tablosu ve "limit ve ek ücretler" kapsam bölümü eklenir. Ana sayfadaki "Planları incele" bağlantısı bu sayfaya gelir; H1 ana sayfa bölüm başlığıyla aynıdır.',
+      'Fiyat verisi gelene kadar sayfa "kapsam + görüşmeye hazırlık" sayfası olarak yazıldı. Paket tablosu geldiğinde ikinci bölümün yerine "Paketler" tablosu ve "limit ve ek ücretler" kapsam bölümü eklenir. Ana sayfadaki "Planları incele" bağlantısı bu sayfaya gelir; H1, ana sayfa bölüm başlığını birincil anahtar kelimeyle (ShopiLens fiyatları) birlikte kullanır.',
   },
   {
     path: '/tr/magaza-tasima/',
@@ -214,11 +214,11 @@ export const pages: PageContent[] = [
           },
           {
             title: 'Hataları gider ve aktar',
-            body: 'Doğrulama hatalarını düzelt, aktarımı onayla. Yeni ürünler pasif eklenir; müşterin henüz görmez.',
+            body: 'Doğrulama hatalarını gider, aktarımı onayla. Yeni ürünler pasif eklenir; yayına alma ayrı adımdır.',
           },
           {
             title: 'Kataloğu tamamla, kanallarını bağla',
-            body: 'Eksik açıklama, görsel, kategori ve SEO bilgisi olan ürünleri tamamla. Kullandığın sağlayıcıları entegrasyon dizininden bağla.',
+            body: 'Eksik açıklama, görsel, kategori ve SEO bilgisi olan ürünleri tamamla. Kullandığın sağlayıcıları entegrasyon dizininde ara ve bağlantı kapsamına bak.',
           },
           {
             title: 'Önizle ve yayına al',
@@ -234,8 +234,8 @@ export const pages: PageContent[] = [
         included: [
           'Ürünlerini CSV veya XLSX dosyasından önizleyerek aktarırsın.',
           'Sütunları ürün adı, SKU, fiyat ve stok gibi alanlara eşleştirirsin.',
-          'Hatalı satırları mağazana yazılmadan önce görür ve düzeltirsin.',
-          'Yeni ürünleri pasif tutar, hazır olduğunda yayına alırsın.',
+          'Hatalı satırları mağazana yazılmadan önce görür, doğrulama hatalarını giderirsin.',
+          'Yeni ürünler pasif eklenir; uygun olanları ayrı bir adımda yayına alırsın.',
           'Geçiş görüşmesinde kanallarını ve korunması gereken kayıtları ele alırız.',
         ],
         limitsTitle: 'Sınırlar',
@@ -263,7 +263,7 @@ export const pages: PageContent[] = [
     faq: [
       {
         q: 'Mevcut mağazamı taşımadan önce kapsamı öğrenebilir miyim?',
-        a: 'Evet. Geçiş görüşmesinde ürün dosyanı, kullandığın kanalları ve korunması gereken kayıtları ele alırız; neyin nasıl taşınacağı taşımadan önce netleşir.',
+        a: 'Evet. ShopiLens geçiş görüşmesinde ürün dosyanı, kullandığın kanalları ve korunması gereken kayıtları ele alırız; kapsamı taşımadan önce konuşuruz.',
       },
       {
         q: 'Ürünlerimi başka platformdan ShopiLens’e nasıl taşırım?',
@@ -271,15 +271,15 @@ export const pages: PageContent[] = [
       },
       {
         q: 'Aktardığım ürünler hemen yayına girer mi?',
-        a: 'Hayır. Yeni ürünler pasif eklenir. Eksik alanları tamamladıktan sonra uygun ürünleri ayrı bir adımda yayına alırsın.',
+        a: 'Hayır. ShopiLens’te dosyadan aktarılan yeni ürünler pasif eklenir. Eksik alanları tamamladıktan sonra uygun ürünleri ayrı bir adımda yayına alırsın.',
       },
       {
         q: 'Siparişlerim ve müşteri kayıtlarım taşınır mı?',
-        a: 'Bu kayıtlar için genel bir taahhüt vermiyoruz. Hangi kayıtların korunması gerektiğini geçiş görüşmesinde mağazana göre değerlendiririz.',
+        a: 'ShopiLens’e taşımada sipariş geçmişi ve müşteri kayıtları için genel bir taahhüt vermiyoruz. Hangi kayıtların korunması gerektiğini geçiş görüşmesinde mağazana göre ele alırız.',
       },
       {
         q: 'Platform değiştirince arama sıralamam etkilenir mi?',
-        a: 'Arama sırası garantisi verilmez. Korunması gereken adresleri görüşmede belirleriz; ShopiLens’te site haritası, canonical adresleri ve yapısal veri platform tarafından yönetilir.',
+        a: 'Arama sırası garantisi verilmez. Korunması gereken adresleri geçiş görüşmesinde birlikte belirleriz; ShopiLens’te site haritası, canonical adresleri ve yapısal veri platform tarafından yönetilir.',
       },
     ],
     closingTitle: 'Taşımayı kendi ürün dosyanla planlayalım.',

@@ -78,7 +78,7 @@ export const pages: PageContent[] = [
           ],
           [
             'CSV ve XLSX',
-            'Tablo verisi için dosya türleri. CSV, değerleri virgül veya noktalı virgülle ayrılmış düz metindir; XLSX, Microsoft Excel’in çalışma kitabı biçimidir.',
+            'Tablo verisi için dosya türleri. CSV, değerleri bir ayırıcıyla ayrılmış düz metin dosyasıdır; XLSX, Excel’in çalışma kitabı biçimidir. ShopiLens’e ürünlerini bu iki dosya türüyle aktarırsın.',
           ],
           [
             'Alan eşleştirme',
@@ -86,7 +86,7 @@ export const pages: PageContent[] = [
           ],
           [
             'Pasif ürün',
-            'Mağazada kayıtlı olan ama müşteriye gösterilmeyen ürün. ShopiLens’te dosyadan aktarılan yeni ürünler pasif eklenir; yayına alma ayrı adımdır.',
+            'Mağazada kayıtlı olan ama yayına alınmamış ürün. ShopiLens’te dosyadan aktarılan yeni ürünler pasif eklenir; yayına alma ayrı adımdır.',
           ],
           [
             'Canonical adres',
@@ -105,7 +105,7 @@ export const pages: PageContent[] = [
             'Model Context Protocol. Yapay zekâ destekli geliştirme araçlarının dış sistemlere standart bir yolla bağlanmasını sağlayan açık protokol. ShopiLens’te özel tema geliştirmede kullanılır.',
           ],
         ],
-        note: 'Örnekler ATKI adlı örnek mağazadan alınmıştır.',
+        note: 'Örnekler ATKI adlı kurgusal örnek mağazadan alınmıştır.',
       },
     ],
     faq: [
@@ -115,11 +115,11 @@ export const pages: PageContent[] = [
       },
       {
         q: 'E-ticarete yeni başlıyorum, hangi kaynağı okumalıyım?',
-        a: 'Başlangıç rehberinden başla. Tema seçimi, ürün aktarımı, katalog, kanal bağlantısı, sipariş takibi ve SEO kontrolünü altı adımda anlatır.',
+        a: 'ShopiLens başlangıç rehberinden başla. Tema seçimi, ürün aktarımı, katalog, kanal bağlantısı, sipariş takibi ve SEO kontrolünü altı adımda anlatır.',
       },
       {
         q: 'Tema geliştirme dokümanları nerede?',
-        a: 'Geliştirici dokümantasyonu dev.shopilens.com/tr adresinde yer alır. Özel tema geliştirmenin genel akışını Özel tema sayfasında bulursun.',
+        a: 'ShopiLens geliştirici dokümantasyonu dev.shopilens.com/tr adresinde yer alır. Özel tema geliştirmenin genel akışını Özel tema sayfasında bulursun.',
       },
     ],
     closingTitle: 'Okuduklarını kendi mağazanda görelim.',
@@ -151,13 +151,13 @@ export const pages: PageContent[] = [
     },
     h1: 'E-ticaret sitesi nasıl kurulur? Altı adımda ilk mağazan.',
     intro:
-      'E-ticaret sitesi altı adımda kurulur: tema seçersin, ürünlerini aktarırsın, kataloğu tamamlarsın, kanallarını bağlarsın, siparişi takip edersin ve SEO alanlarını kontrol edersin. Bu rehber her adımı ShopiLens üzerinden anlatır.',
+      'Bu rehber e-ticaret sitesinin nasıl kurulduğunu altı adımda anlatır: tema seçersin, ürünlerini aktarırsın, kataloğu tamamlarsın, kanallarını bağlarsın, siparişi takip edersin ve SEO alanlarını kontrol edersin. Her adım ShopiLens üzerinden anlatılır.',
     secondaryCta: { label: 'Temaları keşfet', href: '/tr/temalar/' },
     sections: [
       {
         type: 'split',
         title: 'Başlamadan önce neleri hazırlamalısın?',
-        body: 'Başlamadan önce üç şeyi hazırla: ürün dosyan, ürün görsellerin ve çalıştığın hizmetlerin listesi. Bunlar hazırsa adımlar arasında beklemeden ilerlersin.',
+        body: 'Başlamadan önce üç şeyi hazırla: ürün dosyan, ürün görsellerin ve çalıştığın hizmetlerin listesi.',
         bullets: [
           'Ürün dosyası: ürün adı, SKU, fiyat ve stok sütunları olan bir CSV veya XLSX',
           'Ürün görselleri ve açıklamaları',
@@ -175,7 +175,7 @@ export const pages: PageContent[] = [
           },
           {
             title: 'Ürünlerini aktar',
-            body: 'CSV veya XLSX dosyanı önizle. Sütunları ürün adı, SKU, fiyat ve stok gibi alanlara eşleştir, hatalı satırları düzelt ve aktarımı onayla. Yeni ürünler pasif eklenir; müşterin henüz görmez.',
+            body: 'CSV veya XLSX dosyanı önizle. Sütunları ürün adı, SKU, fiyat ve stok gibi alanlara eşleştir, doğrulama hatalarını gider ve aktarımı onayla. Yeni ürünler pasif eklenir; yayına alma ayrı adımdır.',
           },
           {
             title: 'Kataloğunu tamamla',
@@ -228,24 +228,24 @@ export const pages: PageContent[] = [
     ],
     faq: [
       {
-        q: 'E-ticaret sitesi kurmak için yazılım bilmem gerekir mi?',
-        a: 'Hazır temayla başlarken kod yazmazsın; ana sayfanı bölüm ve bloklarla düzenlersin. Özel tema istersen ajansın veya geliştiricin MCP ve CLI araçlarıyla hazırlar.',
+        q: 'E-ticaret sitesi kurmaya nereden başlamalıyım?',
+        a: 'Temadan başla. ShopiLens’te hazır bir tema seçer, ana sayfanı bölüm ve bloklarla düzenlersin. Özel tema gerekiyorsa ajansın veya geliştiricin MCP ve CLI araçlarıyla geliştirir.',
       },
       {
         q: 'Ürünlerimi tek tek mi girmeliyim?',
-        a: 'Hayır. Ürünlerini CSV veya XLSX dosyasından aktarabilirsin. Dosyayı önizler, sütunları eşleştirir ve hatalı satırları mağazana yazılmadan önce düzeltirsin.',
+        a: 'Hayır. ShopiLens’te ürünlerini CSV veya XLSX dosyasından aktarırsın. Dosyayı önizler, sütunları eşleştirir ve hatalı satırları mağazana yazılmadan önce görürsün.',
       },
       {
         q: 'Aktardığım ürünler ne zaman satışa çıkar?',
-        a: 'Sen yayına aldığında. Yeni ürünler pasif eklenir; eksik alanları tamamladıktan sonra uygun ürünleri ayrı bir adımda yayına alırsın.',
+        a: 'Sen yayına aldığında. ShopiLens’te dosyadan aktarılan yeni ürünler pasif eklenir; eksik alanları tamamladıktan sonra uygun ürünleri ayrı bir adımda yayına alırsın.',
       },
       {
         q: 'Mağazamı yayından önce görebilir miyim?',
-        a: 'Evet. Mağazanı gerçek ürünlerinle önizlersin: ana sayfadan koleksiyona, oradan ürün sayfasına ilerlersin.',
+        a: 'Evet. ShopiLens’te mağazanı yayından önce gerçek ürünlerinle önizlersin: ana sayfadan koleksiyona, oradan ürün sayfasına ilerlersin.',
       },
       {
         q: 'Zaten bir mağazam varsa bu rehber bana uygun mu?',
-        a: 'Adımlar aynıdır, ancak önce taşıma kapsamını netleştirmen gerekir. Mağaza taşıma sayfasına bak ve geçiş görüşmesi için demo talep et.',
+        a: 'Önce taşıma kapsamını netleştir. ShopiLens mağaza taşıma sayfasına bak ve geçiş görüşmesi için demo talep et; görüşmede ürün dosyanı, kanallarını ve korunması gereken kayıtları ele alırız.',
       },
     ],
     closingTitle: 'İlk adımı kendi ürünlerinle atalım.',
@@ -316,7 +316,7 @@ export const pages: PageContent[] = [
       {
         type: 'steps',
         title: 'Ürün aktarımında takıldıysan',
-        intro: 'Aktarım sorunlarının çoğu dört kontrolle çözülür.',
+        intro: 'Aktarımda takıldığında şu dört kontrolü sırayla yap.',
         items: [
           {
             title: 'Önizlemeye bak',
@@ -328,7 +328,7 @@ export const pages: PageContent[] = [
           },
           {
             title: 'Doğrulama hatalarını gider',
-            body: 'Hatalı satırları düzelt. Yeni oluşacak kategori ve özellikleri onaylamadan önce gözden geçir.',
+            body: 'Önizlemede gösterilen doğrulama hatalarını gider. Yeni oluşacak kategori ve özellikleri onaylamadan önce gözden geçir.',
           },
           {
             title: 'Ürün vitrinde görünmüyorsa durumuna bak',
@@ -365,19 +365,19 @@ export const pages: PageContent[] = [
     faq: [
       {
         q: 'Aktardığım ürünler mağazada neden görünmüyor?',
-        a: 'Dosyadan aktarılan yeni ürünler pasif eklenir. Eksik alanlarını tamamlayıp ürünü yayına aldığında vitrinde görünür.',
+        a: 'ShopiLens’te dosyadan aktarılan yeni ürünler pasif eklenir; yayına alma ayrı adımdır. Eksik alanları tamamla ve uygun ürünleri yayına al.',
       },
       {
         q: 'Pazaryerimde hangi işlemleri yapabileceğimi nereden görürüm?',
-        a: 'Entegrasyon dizininde sağlayıcını seç. Sağlayıcı sayfası desteklenen işlemleri ve aktarım yönünü gösterir.',
+        a: 'ShopiLens entegrasyon dizininde sağlayıcını seç. Sağlayıcı sayfası desteklenen işlemleri ve aktarım yönünü gösterir.',
       },
       {
         q: 'Tema değişikliğim neden canlı mağazada görünmüyor?',
-        a: 'Tema geliştirme, geliştirme kopyası üzerinde yapılır ve gerçek ürünlerle önizlenir. Yayınlama ayrı bir onay ve yetki gerektirir.',
+        a: 'ShopiLens’te tema değişikliği geliştirme kopyası üzerinde yapılır ve gerçek ürünlerle önizlenir. Yayınlama ayrı bir onay ve yetki gerektirir.',
       },
       {
         q: 'Paket ve fiyat sorularımı kime sorarım?',
-        a: 'Satış sorularını demo görüşmesinde yanıtlıyoruz. Demo talep formunu doldurman yeterli.',
+        a: 'ShopiLens paket ve fiyat bilgisini demo görüşmesinde paylaşıyoruz. Demo talep formunu doldurman yeterli.',
       },
     ],
     closingTitle: 'Yanıtını bulamadıysan mağazan üzerinden konuşalım.',
@@ -441,7 +441,7 @@ export const pages: PageContent[] = [
       {
         type: 'split',
         title: 'Demo talebinde hangi bilgileri paylaşırsın?',
-        body: 'Demo formu kısa tutuldu; görüşmeyi mağazana göre hazırlamamız için gereken bilgileri sorar. Ekibimiz, formda yazdığın e-posta adresinden sana ulaşır.',
+        body: 'Demo formu, görüşmeyi mağazana göre hazırlamamız için gereken bilgileri sorar. Ekibimiz, formda yazdığın e-posta adresinden sana ulaşır.',
         bullets: [
           'Adın, iş e-postan ve marka veya mağaza adın',
           'Şu an satış yaptığın kanallar',
@@ -465,15 +465,15 @@ export const pages: PageContent[] = [
     faq: [
       {
         q: 'ShopiLens satış ekibine nasıl ulaşırım?',
-        a: 'Demo talep formunu doldur. Ekibimiz bilgilerini inceleyip görüşmeyi planlamak için yazdığın e-posta adresinden sana ulaşır.',
+        a: 'ShopiLens demo talep formunu doldur. Ekibimiz bilgilerini inceleyip görüşmeyi planlamak için yazdığın e-posta adresinden sana ulaşır.',
       },
       {
         q: 'Ajans olarak iş birliği için nereye başvururum?',
-        a: 'Ajanslar sayfasında partner programını incele. Görüşmek için demo formunda “Ajans veya geliştirici olarak tema geliştirmek” seçeneğini işaretle.',
+        a: 'ShopiLens ajanslar sayfasında partner programını incele. Görüşmek için demo formunda “Ajans veya geliştirici olarak tema geliştirmek” seçeneğini işaretle.',
       },
       {
         q: 'Teknik bir sorum var, nereye bakmalıyım?',
-        a: 'Tema geliştirme soruları için geliştirici dokümantasyonuna, kurulum ve aktarım soruları için yardım merkezine bak.',
+        a: 'Tema geliştirme soruları için ShopiLens geliştirici dokümantasyonuna (dev.shopilens.com/tr), kurulum ve aktarım soruları için yardım merkezine bak.',
       },
     ],
     closingTitle: 'Sorunu görüşmede birlikte yanıtlayalım.',
