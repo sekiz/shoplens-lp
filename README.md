@@ -6,7 +6,7 @@ npm run dev      # http://localhost:4321/tr/
 npm run build    # astro check + statik çıktı (dist/)
 ```
 
-Kaynak belgeler: içerik dosyası ve "Web Tasarım ve Frontend Devir Brief'i". Tasarım değişkenleri brief §3'ten alınmıştır.
+İşi devralıyorsan önce `DEVIR.md` dosyasını oku. Kaynak belgeler `docs/kaynak/` altında; tasarım değişkenleri brief §3'ten alınmıştır.
 
 ## Yapı
 
