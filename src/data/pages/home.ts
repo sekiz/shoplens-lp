@@ -50,19 +50,6 @@ export const home = {
       cta: { label: 'Ürün aktarımını incele', href: '/tr/platform/urun-aktarimi/' },
     },
     {
-      id: 'entegrasyon',
-      title: 'Bugün kullandığın hizmetleri bağla.',
-      body: 'Satış yaptığın pazaryerini, kargo şirketini veya fatura hizmetini ara. Her bağlantının hangi işlemleri desteklediğini incele.',
-      cta: { label: 'Entegrasyonumu bul', href: '/tr/entegrasyonlar/' },
-    },
-    {
-      id: 'siparis',
-      title: 'Bir siparişin peşinden git.',
-      body: 'Müşterin kobalt sürahiyi seçti. Siparişin geldiği kanalı gör, fatura ve gönderi adımlarını takip et.',
-      sampleLabel: 'Kil Atölye · Örnek sipariş',
-      cta: { label: 'Sipariş yönetimini keşfet', href: '/tr/platform/siparis-stok/' },
-    },
-    {
       id: 'seo',
       title: 'Aramadan ürün sayfasına.',
       body: 'Ürün başlıklarını ve açıklamalarını düzenle. Tema denetiminde eksik başlıkları, görsel açıklamalarını ve bağlantı adlarını gör.',
@@ -75,21 +62,68 @@ export const home = {
       cta: { label: 'Raporları keşfet', href: '/tr/platform/raporlar/' },
     },
     {
-      id: 'ozel-tema',
-      quote: 'Yeni koleksiyonu öne çıkar.',
-      title: 'Ajansın temana özel bir bölüm hazırlasın.',
-      body: 'Ajansın geliştirme aracını MCP ile bağlasın, temana özel bir bölüm hazırlasın. Değişikliği gerçek ürünlerinle gör, hazır olduğunda yayınla.',
-      cta: { label: 'Tema geliştirmeyi incele', href: '/tr/temalar/ozel-tema/' },
-      editorNote:
-        'Kaynak metinde bu bölümün başlığı alıntının kendisidir; ayrı H2 tasarım aşamasında netleşir.',
-    },
-    {
       id: 'rust',
       title: 'Vitrinin arkasında Rust var.',
       body: 'ShopiLens mağaza sayfalarını Rust tabanlı tema motoruyla oluşturur.',
       cta: { label: 'Tema motorunu incele', href: links.themeEngineGuide },
     },
-  ] satisfies HomeFeature[],
+  ] as HomeFeature[],
+
+  /** Tasarım: "Nerede satış yapıyorsun?" */
+  channels: {
+    title: 'Nerede satış yapıyorsun?',
+    intro: 'Kullandığın kanalı seç, bağlantı kapsamını incele.',
+    allLink: { label: 'Tüm entegrasyonlar', href: '/tr/entegrasyonlar/' } satisfies Cta,
+    linkLabel: 'Bağlantıyı incele',
+    /**
+     * Kanal adları tasarımdan. Desteklenen sağlayıcı listesi ürün ekibinden teyit edilmeden yayına alınmaz.
+     * logo: markanın resmî basın kitinden alınan SVG yolu (yoksa ad yazıyla gösterilir).
+     */
+    items: [
+      { name: 'Trendyol', logo: null as string | null, summary: 'Paket durumlarını ShopiLens panelinden takip et.', href: '/tr/entegrasyonlar/pazaryeri/' },
+      { name: 'Hepsiburada', logo: null as string | null, summary: '[Bağlantı kapsamı: ürün ekibinden]', href: '/tr/entegrasyonlar/pazaryeri/' },
+      { name: 'Etsy', logo: null as string | null, summary: '[Bağlantı kapsamı: ürün ekibinden]', href: '/tr/entegrasyonlar/pazaryeri/' },
+      { name: 'Shopify', logo: null as string | null, summary: '[Bağlantı kapsamı: ürün ekibinden]', href: '/tr/entegrasyonlar/' },
+    ],
+    editorNote:
+      'Logolar markaların resmî kitlerinden ve kullanım koşullarına uygun alınmalı. Shopify ve Etsy için bağlantının yönü (kanal mı, taşıma kaynağı mı) teyit edilmeli.',
+  },
+
+  /** Tasarım: koyu sipariş yönetimi bölümü */
+  orders: {
+    eyebrow: 'Sipariş yönetimi',
+    title: ['Sipariş geldi.', 'Sırada ne var?'],
+    body: 'Hazırlıktan kargoya, siparişin hangi aşamada olduğunu gör.',
+    cta: { label: 'Sipariş yönetimini incele', href: '/tr/platform/siparis-stok/' } satisfies Cta,
+    sample: {
+      store: 'ATKI',
+      label: 'Örnek sipariş',
+      number: '#1048',
+      product: { name: 'Yün palto', variant: 'Kahve · M beden', price: '₺3.250' },
+      steps: [
+        { time: '10.24', label: 'Sipariş alındı' },
+        { time: '10.41', label: 'Paket hazırlanıyor' },
+        { time: '11.12', label: 'Kargoya teslim edildi', current: true },
+      ],
+    },
+  },
+
+  /** Tasarım: Temalar ve MCP */
+  themes: {
+    eyebrow: 'Temalar ve MCP',
+    title: 'Yeni koleksiyonun vitrinde.',
+    body: 'Temanı MCP ile geliştir. Değişiklikleri kendi ürünlerinle önizle, hazır olduğunda yayınla.',
+    cta: { label: 'Tema geliştirmeyi incele', href: '/tr/temalar/ozel-tema/' } satisfies Cta,
+    sample: {
+      store: 'ATKI',
+      /** Kurgusal alan adı — gerçek bir siteye ait olmadığı teyit edilmeli */
+      domain: 'atki.com.tr',
+      nav: 'Koleksiyon',
+      heroTitle: 'Kış koleksiyonu',
+      prompt: 'Kış koleksiyonunu öne çıkar.',
+      status: 'Önizleme hazır',
+    },
+  },
 
   closing: {
     title: 'Sıradaki vitrin senin.',

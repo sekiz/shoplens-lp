@@ -23,7 +23,7 @@ const categoryLabel = Object.fromEntries(integrationCategories.map((c) => [c.slu
         ))}
       </div>
 
-      <ul class="providers" aria-live="polite">
+      <ul class="providers">
         {providers.map((p) => (
           <li data-category={p.category} data-name={p.name.toLocaleLowerCase('tr')}>
             <a href={`/tr/entegrasyonlar/${p.category}/${p.slug}/`} class="provider">
@@ -34,7 +34,7 @@ const categoryLabel = Object.fromEntries(integrationCategories.map((c) => [c.slu
           </li>
         ))}
       </ul>
-      <p class="empty" hidden={providers.length > 0}>{d.search.emptyText}</p>
+      <p class="empty" role="status" aria-live="polite" hidden={providers.length > 0}>{d.search.emptyText}</p>
 
       <nav class="categories" aria-label="Kategoriler">
         {integrationCategories.map((c) => <a href={`/tr/entegrasyonlar/${c.slug}/`}>{c.label}</a>)}
@@ -76,7 +76,7 @@ const categoryLabel = Object.fromEntries(integrationCategories.map((c) => [c.slu
   .directory h2 { font-size: var(--font-size-lg); }
   .search input {
     width: 100%; max-width: 36rem; min-height: 3rem; padding: 0 var(--space-3);
-    font: inherit; border: 1px solid var(--color-border); border-radius: var(--radius);
+    font: inherit; border: 1px solid #8a8f9c; border-radius: var(--radius);
   }
   .chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-block: var(--space-4); }
   .chip {
@@ -84,6 +84,7 @@ const categoryLabel = Object.fromEntries(integrationCategories.map((c) => [c.slu
     border: 1px solid var(--color-border); border-radius: var(--radius-pill); background: var(--color-bg);
   }
   .chip[aria-pressed='true'] { background: var(--color-text); color: var(--color-bg); border-color: var(--color-text); }
+  @media (forced-colors: active) { .chip[aria-pressed='true'] { outline: 3px solid CanvasText; outline-offset: 2px; } }
   .providers { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
   .provider { display: grid; gap: var(--space-1); padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius); text-decoration: none; }
   .provider:hover { border-color: var(--color-text); }

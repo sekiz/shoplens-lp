@@ -6,6 +6,8 @@
  */
 import { demoPanel as d } from '@/data/demo-panel';
 import Logo from '@/components/brand/Logo.astro';
+import { Image } from 'astro:assets';
+import coat from '@/assets/home/yun-palto.png';
 
 const icons: Record<string, string> = {
   grid: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
@@ -118,7 +120,7 @@ const icons: Record<string, string> = {
       <span><strong>{d.toasts.stock.title}</strong><small>{d.toasts.stock.body}</small></span>
     </div>
     <div class="toast toast--order" aria-hidden="true">
-      <span class="toast__thumb"></span>
+      <Image src={coat} alt="" width={120} class="toast__thumb" loading="eager" />
       <span><strong>{d.toasts.order.title}</strong><small>{d.toasts.order.body}</small><em>{d.toasts.order.amount}</em></span>
     </div>
   </figure>
@@ -207,8 +209,7 @@ const icons: Record<string, string> = {
   .toast__icon { width: 3.6em; height: 3.6em; border-radius: .8em; background: #ffe3d4; color: #f25a1d; display: grid; place-items: center; }
   .toast__icon svg { width: 2em; height: 2em; }
   .toast--order { bottom: 1.6em; left: -1.6em; animation-delay: -3s; }
-  .toast__thumb { width: 6em; height: 7em; border-radius: .6em; flex: none;
-    background: radial-gradient(60% 50% at 50% 40%, #a2592c 0 55%, transparent 56%), linear-gradient(#efe9e3, #e2d8ce); }
+  .toast__thumb { width: 6em; height: 6em; border-radius: .6em; flex: none; object-fit: cover; }
   .dash__sample { position: absolute; right: 2em; bottom: 0; margin: 0; padding: .5em 1.2em; background: rgb(255 255 255 / .92); border-radius: 999px; font-size: .875rem; color: var(--color-text); box-shadow: var(--shadow-card); }
 
   @keyframes grow { from { transform: scaleY(0); } }

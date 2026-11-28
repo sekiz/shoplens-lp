@@ -14,7 +14,7 @@
   --color-primary: #0f1729;          /* Ana buton: koyu lacivert */
   --color-primary-contrast: #ffffff;
   --color-brand: #f25a1d;            /* Marka turuncusu */
-  --color-brand-strong: #d9480f;     /* Metin üstünde AA kontrast için */
+  --color-brand-strong: #b93d0c;     /* Metin için: bg ve surface üzerinde AA (≥4.5:1) */
   --color-brand-soft: #ffe3d4;
   --color-success: #12925a;
   --color-accent: var(--color-brand-strong);
@@ -22,7 +22,7 @@
   --color-note-border: #e0b400;
 
   /* Tipografi — font ailesi tasarım ajansından teyit bekliyor (Inter varsayıldı) */
-  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-sans: 'Inter Variable', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --font-size-sm: 0.875rem;
   --font-size-base: 1rem;
   --font-size-lg: 1.25rem;

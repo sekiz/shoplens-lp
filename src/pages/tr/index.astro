@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import HomeHero from '@/components/home/HomeHero.astro';
+import ChannelsSection from '@/components/home/ChannelsSection.astro';
+import OrdersSection from '@/components/home/OrdersSection.astro';
+import ThemesSection from '@/components/home/ThemesSection.astro';
 import Button from '@/components/Button.astro';
 import CtaButton from '@/components/CtaButton.astro';
 import SampleBadge from '@/components/SampleBadge.astro';
@@ -13,6 +16,9 @@ const cta = primaryCta();
 ---
 <BaseLayout seo={home.seo} faq={home.faq} software>
   <HomeHero />
+  <ChannelsSection />
+  <OrdersSection />
+  <ThemesSection />
 
   <!-- Görsel alanları tasarım aşamasında eklenecek (data-visual yer tutucuları). -->
   {home.features.map((f, i) => (
@@ -26,7 +32,7 @@ const cta = primaryCta();
           <EditorNote note={f.editorNote} />
           <CtaButton cta={f.cta} variant="link" />
         </div>
-        <div class="feature__visual" data-visual={f.id} aria-hidden="true"></div>
+        {import.meta.env.DEV && <div class="feature__visual" data-visual={f.id} aria-hidden="true"></div>}
       </div>
     </section>
   ))}

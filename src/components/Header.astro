@@ -78,8 +78,24 @@ const cta = primaryCta();
   document.addEventListener('click', (e) => {
     dropdowns.forEach((d) => !d.contains(e.target as Node) && (d.open = false));
   });
+  // Esc: açık menüyü kapat ve odağı menü başlığına geri ver.
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') dropdowns.forEach((d) => (d.open = false));
+    if (e.key !== 'Escape') return;
+    document.querySelectorAll<HTMLDetailsElement>('.dropdown[open], .nav-mobile[open]').forEach((d) => {
+      d.open = false;
+      d.querySelector<HTMLElement>('summary')?.focus();
+    });
+  });
+  // Odak menünün dışına çıkınca kapat.
+  dropdowns.forEach((d) =>
+    d.addEventListener('focusout', (e) => {
+      if (!d.contains(e.relatedTarget as Node)) d.open = false;
+    })
+  );
+  // Mobil menü: dışarı tıklayınca kapat.
+  const mobile = document.querySelector<HTMLDetailsElement>('.nav-mobile');
+  document.addEventListener('click', (e) => {
+    if (mobile?.open && !mobile.contains(e.target as Node)) mobile.open = false;
   });
 </script>
 

@@ -15,7 +15,7 @@ export default defineConfig({
       // İçeriği bekleyen sayfalar site haritasına girmez.
       filter: (page) => {
         const path = new URL(page).pathname.replace(/\/$/, '');
-        return path !== '' && !pendingPaths.includes(path);
+        return path !== '' && !pendingPaths.map((p) => p.replace(/\/$/, '')).includes(path);
       },
       i18n: { defaultLocale: 'tr', locales: { tr: 'tr-TR' } },
     }),

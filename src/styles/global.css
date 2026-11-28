@@ -11,6 +11,17 @@ body {
   line-height: var(--line-height);
 }
 img, svg { max-width: 100%; display: block; }
+img { height: auto; }
+
+/* Inter yüklenene kadar ölçüsü eşlenmiş yedek font: yerleşim kaymasını (CLS) önler */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Helvetica'), local('Liberation Sans');
+  size-adjust: 107.4%;
+  ascent-override: 90.2%;
+  descent-override: 22.5%;
+  line-gap-override: 0%;
+}
 h1, h2, h3 { line-height: 1.15; margin: 0 0 var(--space-3); text-wrap: balance; }
 p { margin: 0 0 var(--space-3); text-wrap: pretty; }
 a { color: inherit; }

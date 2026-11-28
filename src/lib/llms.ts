@@ -21,7 +21,7 @@ ${platformPages.map((p) => `- [${p.navLabel}](${u(platformPath(p.slug))}): ${p.i
 
 ## Entegrasyonlar
 
-- [${integrationsDirectory.h1.replace(/\.$/, '')}](${u(integrationsDirectory.path + '/')}): ${integrationsDirectory.intro}
+- [${integrationsDirectory.h1.replace(/\.$/, '')}](${u(integrationsDirectory.path)}): ${integrationsDirectory.intro}
 
 ## Sık sorulan sorular
 
@@ -50,7 +50,7 @@ export function llmsFull(site: URL) {
     );
   }
   parts.push(
-    `## Entegrasyon dizini: ${integrationsDirectory.h1}\n\nURL: ${u(integrationsDirectory.path + '/')}\n\n${integrationsDirectory.intro}\n\nKategoriler: ${integrationCategories.map((c) => c.label).join(', ')}.` +
+    `## Entegrasyon dizini: ${integrationsDirectory.h1}\n\nURL: ${u(integrationsDirectory.path)}\n\n${integrationsDirectory.intro}\n\nKategoriler: ${integrationCategories.map((c) => c.label).join(', ')}.` +
       (providers.length
         ? '\n\n' + providers.map((pr) => `- ${pr.name} (${pr.category}): ${pr.operations.join(', ')}`).join('\n')
         : ''),
