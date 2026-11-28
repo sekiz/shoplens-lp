@@ -1,17 +1,21 @@
 ---
 /**
- * 08 — Kapanış: lacivert zemin, sağda turuncu akrilik "çift vitrin" amblemi.
- * Amblem şimdilik CSS ile çizilir; ajansın 3B görseli gelince arka plan görseli olarak eklenir.
+ * 08 — Kapanış: gece laciverti zemin, sağda ajansın 3B turuncu akrilik "çift vitrin" görseli.
  */
+import { Image } from 'astro:assets';
 import { home } from '@/data/pages/home';
 import { primaryCta, resolveCta } from '@/lib/cta';
+import ctaAkrilik from '@/assets/home/cta-akrilik.png';
 
 const c = home.closing;
 const cta = primaryCta();
 const second = resolveCta(c.secondaryCta);
 ---
 <section class="closing" aria-labelledby="kapanis-baslik">
-  <div class="closing__art" aria-hidden="true"><span class="ring ring--a"></span><span class="ring ring--b"></span><span class="closing__glow"></span></div>
+  <div class="closing__art" aria-hidden="true">
+    <Image src={ctaAkrilik} alt="" widths={[480, 576]} sizes="(min-width: 75rem) 42vw, 70vw" class="closing__img" loading="lazy" />
+    <span class="closing__glow"></span>
+  </div>
   <div class="container closing__inner" data-reveal>
     <h2 id="kapanis-baslik">{c.title}</h2>
     <p class="closing__body">{c.body}</p>
@@ -25,61 +29,71 @@ const second = resolveCta(c.secondaryCta);
 <style>
   .closing {
     position: relative; overflow: hidden; isolation: isolate;
-    background-color: var(--color-night);
-    background-image: radial-gradient(rgb(255 255 255 / .05) 1px, transparent 1px);
-    background-size: 28px 28px;
-    color: #fff; padding-block: var(--section-y);
+    background: linear-gradient(108deg, #03081c 0%, #060d28 52%, #04091f 100%);
+    color: #fff;
+    padding-block: clamp(4.5rem, 8vw, 7.5rem);
   }
-  .closing__inner { position: relative; }
-  h2 { font-size: clamp(2.25rem, 1.4rem + 3.4vw, 4rem); line-height: 1.1; font-weight: 800; letter-spacing: -.035em; margin-bottom: var(--space-4); max-width: 16ch; }
-  .closing__body { font-size: clamp(1.125rem, 1rem + .7vw, 1.625rem); line-height: 1.45; max-width: min(34rem, 100%); color: #f1ede4; margin-bottom: var(--space-5); }
+  .closing__inner { position: relative; z-index: 1; }
+  h2 {
+    font-size: clamp(2.25rem, 1.4rem + 3.4vw, 4.125rem);
+    line-height: 1.08; font-weight: 800; letter-spacing: -.035em;
+    margin-bottom: var(--space-4); max-width: 16ch;
+  }
+  .closing__body {
+    font-size: clamp(1.125rem, 1rem + .65vw, 1.5625rem);
+    line-height: 1.48; max-width: min(34rem, 100%);
+    color: #e6e9f2; margin-bottom: var(--space-5);
+  }
   .closing__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-5); }
   .closing__btn {
-    display: inline-flex; align-items: center; gap: .6rem; min-height: 3.75rem; padding: 0 1.75rem;
+    display: inline-flex; align-items: center; gap: .6rem; min-height: 3.75rem; padding: 0 1.85rem;
     background: var(--color-bg); color: var(--color-night); border-radius: var(--radius-ctl);
-    font-weight: 800; font-size: 1.25rem; text-decoration: none;
-    box-shadow: 0 10px 28px -6px rgb(0 0 0 / .45), inset 0 1px 0 rgb(255 255 255 / .9);
+    font-weight: 800; font-size: 1.1875rem; text-decoration: none;
+    box-shadow: 0 10px 28px -6px rgb(0 0 0 / .5), inset 0 1px 0 rgb(255 255 255 / .9);
     transition: background-color var(--duration-1) var(--ease-out), transform var(--duration-1) var(--ease-out), box-shadow var(--duration-1) var(--ease-out);
   }
   .closing__btn span { display: inline-block; transition: transform var(--duration-1) var(--ease-out); }
   .closing__btn:hover {
     background: #fff;
     transform: translateY(-2px);
-    box-shadow: 0 16px 36px -6px rgb(0 0 0 / .55), 0 0 0 1px rgb(255 255 255 / .5);
+    box-shadow: 0 16px 36px -6px rgb(0 0 0 / .6), 0 0 0 1px rgb(255 255 255 / .5);
   }
   .closing__btn:hover span { transform: translate(3px, -3px); }
   .closing__btn:active { transform: translateY(0); }
-  .closing__link { color: #fff; font-size: 1.125rem; text-underline-offset: .35em; text-decoration-thickness: 1px; min-height: 2.75rem; display: inline-flex; align-items: center; }
-  .closing__link:hover { text-decoration-thickness: 2px; }
+  .closing__link {
+    color: #f1ede4; font-size: 1.125rem; font-weight: 500;
+    text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 1px;
+    min-height: 2.75rem; display: inline-flex; align-items: center;
+    transition: color var(--duration-1), text-decoration-color var(--duration-1);
+  }
+  .closing__link:hover { color: #fff; text-decoration-thickness: 2px; }
 
-  .closing__art { position: absolute; inset: 0; z-index: -1; }
-  .ring {
-    position: absolute; width: clamp(16rem, 34vw, 30rem); aspect-ratio: 1.75; transform: skewX(-18deg);
-    border: clamp(1.1rem, 2.6vw, 2.4rem) solid #ff3d0a; border-radius: .3rem;
-    box-shadow:
-      inset 0 1px 0 rgb(255 230 210 / .75),
-      inset 0 0 0 2px rgb(255 160 120 / .6),
-      0 0 0 1px rgb(255 140 90 / .45),
-      0 0 5.5rem rgb(255 70 12 / .48),
-      inset 0 0 3.5rem rgb(255 70 12 / .38);
-    background:
-      linear-gradient(135deg, rgb(255 255 255 / .14) 0%, transparent 42%),
-      linear-gradient(160deg, rgb(255 90 30 / .18), rgb(120 20 0 / .14));
+  .closing__art {
+    position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    display: flex; justify-content: flex-end; align-items: stretch;
+  }
+  .closing__img {
+    height: 100%; width: auto; max-width: none; object-fit: cover; object-position: right center;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 22%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 22%);
+    animation: cta-breathe 11s ease-in-out infinite;
     will-change: transform;
   }
-  .ring--a { right: -7%; top: -12%; animation: ring-float-a 10s ease-in-out infinite; }
-  .ring--b { right: 6%; top: calc(-12% + clamp(8rem, 17vw, 15rem)); animation: ring-float-b 10s ease-in-out infinite; }
-  @keyframes ring-float-a {
-    0%, 100% { transform: skewX(-18deg) translate3d(0, 0, 0); }
-    50% { transform: skewX(-18deg) translate3d(-6px, 10px, 0); }
+  .closing__glow {
+    position: absolute; right: 0; bottom: 0; width: 58%; height: 42%;
+    background: radial-gradient(65% 95% at 72% 100%, rgb(255 70 12 / .28), transparent 72%);
   }
-  @keyframes ring-float-b {
-    0%, 100% { transform: skewX(-18deg) translate3d(0, 0, 0); }
-    50% { transform: skewX(-18deg) translate3d(6px, -10px, 0); }
+  @keyframes cta-breathe {
+    0%, 100% { transform: scale(1.02) translate3d(0, 0, 0); }
+    50% { transform: scale(1.045) translate3d(-6px, 4px, 0); }
+  }
+  @media (max-width: 74.99rem) {
+    .closing__img { opacity: .42; -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 45%); mask-image: linear-gradient(to right, transparent 0%, #000 45%); }
+  }
+  @media (max-width: 47.99rem) {
+    .closing__img { opacity: .28; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .ring--a, .ring--b { animation: none; }
+    .closing__img { animation: none; transform: none; }
   }
-  .closing__glow { position: absolute; right: 0; bottom: 0; width: 60%; height: 35%; background: radial-gradient(60% 100% at 70% 100%, rgb(255 70 12 / .35), transparent 70%); }
-  @media (max-width: 74.99rem) { .closing__art { opacity: .28; } }
 </style>
