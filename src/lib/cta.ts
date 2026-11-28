@@ -15,7 +15,7 @@ export function isLive(link: NavLink): link is { label: string; href: string } {
 /** Lansman kararına göre ana dönüşüm eylemi. */
 export function primaryCta(): { label: string; href: string } {
   if (launch.openSignup && links.signup) return { label: 'Mağazanı oluştur', href: links.signup };
-  return { label: 'Demo talep et', href: '/tr/demo' };
+  return { label: 'Demo talep et', href: '/tr/demo/' };
 }
 
 export const isExternal = (href: string) => /^https?:\/\//.test(href);

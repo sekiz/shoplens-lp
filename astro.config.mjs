@@ -8,7 +8,7 @@ const site = process.env.SITE_URL ?? 'https://www.shopilens.example';
 
 export default defineConfig({
   site,
-  trailingSlash: 'ignore',
+  trailingSlash: 'always',
   build: { format: 'directory' },
   integrations: [
     sitemap({

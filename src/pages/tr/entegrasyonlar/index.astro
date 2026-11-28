@@ -5,7 +5,7 @@ import { integrationsDirectory as d, integrationCategories, providers } from '@/
 
 const categoryLabel = Object.fromEntries(integrationCategories.map((c) => [c.slug, c.label]));
 ---
-<BaseLayout seo={d.seo}>
+<BaseLayout seo={d.seo} crumbs={[{ name: 'Ana sayfa', path: '/tr/' }, { name: 'Entegrasyonlar', path: '/tr/entegrasyonlar/' }]}>
   <PageHero eyebrow="Entegrasyonlar" title={d.h1} intro={d.intro} />
 
   <section class="section directory" aria-labelledby="ara">
@@ -26,7 +26,7 @@ const categoryLabel = Object.fromEntries(integrationCategories.map((c) => [c.slu
       <ul class="providers" aria-live="polite">
         {providers.map((p) => (
           <li data-category={p.category} data-name={p.name.toLocaleLowerCase('tr')}>
-            <a href={`/tr/entegrasyonlar/${p.category}/${p.slug}`} class="provider">
+            <a href={`/tr/entegrasyonlar/${p.category}/${p.slug}/`} class="provider">
               <span class="provider__cat">{categoryLabel[p.category]}</span>
               <strong>{p.name}</strong>
               {p.operations.length > 0 && <span class="provider__ops">{p.operations.join(' · ')}</span>}
@@ -37,7 +37,7 @@ const categoryLabel = Object.fromEntries(integrationCategories.map((c) => [c.slu
       <p class="empty" hidden={providers.length > 0}>{d.search.emptyText}</p>
 
       <nav class="categories" aria-label="Kategoriler">
-        {integrationCategories.map((c) => <a href={`/tr/entegrasyonlar/${c.slug}`}>{c.label}</a>)}
+        {integrationCategories.map((c) => <a href={`/tr/entegrasyonlar/${c.slug}/`}>{c.label}</a>)}
       </nav>
     </div>
   </section>

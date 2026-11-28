@@ -39,7 +39,7 @@ export const platformPages: PlatformPage[] = [
         body: 'Önce kullandığın pazaryeri, kargo ve fatura hizmetlerini kontrol et. Ardından ürün dosyanın aktarım kapsamına bak.',
       },
     ],
-    cta: { label: 'Entegrasyonları incele', href: '/tr/entegrasyonlar' },
+    cta: { label: 'Entegrasyonları incele', href: '/tr/entegrasyonlar/' },
     editorNote: 'Tema önizlemesi ve örnek sipariş.',
   }),
   page({
@@ -59,7 +59,7 @@ export const platformPages: PlatformPage[] = [
         body: 'Ana sayfadan koleksiyona, oradan ürün sayfasına ilerle. Mağazanı gerçek ürünlerinle önizle.',
       },
     ],
-    cta: { label: 'Temaları keşfet', href: '/tr/temalar' },
+    cta: { label: 'Temaları keşfet', href: '/tr/temalar/' },
     editorNote: 'Çalışan örnek mağaza.',
   }),
   page({
@@ -79,7 +79,7 @@ export const platformPages: PlatformPage[] = [
         body: 'Önerilen değişiklikleri incele. Yayına alınabilecek ürünleri ve tamamlanması gereken alanları ayır.',
       },
     ],
-    cta: { label: 'Ürün aktarımını incele', href: '/tr/platform/urun-aktarimi' },
+    cta: { label: 'Ürün aktarımını incele', href: '/tr/platform/urun-aktarimi/' },
     editorNote: 'Eksik alanları olan örnek ürün ve düzeltilmiş kayıt.',
   }),
   page({
@@ -121,7 +121,7 @@ export const platformPages: PlatformPage[] = [
         body: 'Ürünün stok kaydını kontrol et. Düzeltme gerektiğinde etkilenecek kaydı ve değişikliği gözden geçir.',
       },
     ],
-    cta: { label: 'Kanal bağlantılarını incele', href: '/tr/entegrasyonlar/pazaryeri' },
+    cta: { label: 'Kanal bağlantılarını incele', href: '/tr/entegrasyonlar/pazaryeri/' },
     editorNote: 'Anonim sipariş ve stok düzeltme örneği.',
   }),
   page({
@@ -140,7 +140,7 @@ export const platformPages: PlatformPage[] = [
         body: 'Dışa aktardığın kayıtlarla ekibinin kullandığı raporlama dosyasında çalışmaya devam et.',
       },
     ],
-    cta: { label: 'Raporları demoda gör', href: '/tr/demo' },
+    cta: { label: 'Raporları demoda gör', href: '/tr/demo/' },
     editorNote: 'Alan adları ve tarih kapsamı gerçek rapordan alınır.',
   }),
   page({
@@ -165,4 +165,4 @@ export const platformPages: PlatformPage[] = [
   }),
 ];
 
-export const platformPath = (slug: string) => (slug ? `/tr/platform/${slug}` : '/tr/platform');
+export const platformPath = (slug: string) => (slug ? `/tr/platform/${slug}/` : '/tr/platform/');

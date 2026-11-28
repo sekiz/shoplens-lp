@@ -4,16 +4,18 @@ import type { NavGroup, NavLink } from '@/data/types';
 import { links } from '@/data/links';
 import { isLive, primaryCta } from '@/lib/cta';
 import Button from './Button.astro';
+import Logo from './brand/Logo.astro';
 
-const current = Astro.url.pathname.replace(/\/$/, '');
+const norm = (p: string) => p.replace(/\/$/, '');
+const current = norm(Astro.url.pathname);
 const isGroup = (item: NavGroup | NavLink): item is NavGroup => 'children' in item;
 const isActive = (href?: string | null) =>
-  !!href && (current === href || current.startsWith(href + '/'));
+  !!href && (current === norm(href) || current.startsWith(norm(href) + '/'));
 const cta = primaryCta();
 ---
 <header class="site-header">
   <div class="container site-header__inner">
-    <a href="/tr/" class="logo" aria-label="ShopiLens ana sayfa">ShopiLens</a>
+    <a href="/tr/" class="home-link" aria-label="ShopiLens ana sayfa"><Logo /></a>
 
     <nav class="nav-desktop" aria-label="Ana menü">
       <ul>
@@ -24,7 +26,7 @@ const cta = primaryCta();
                 <summary class:list={{ active: isActive(item.href) }}>{item.label}</summary>
                 <ul class="dropdown__panel">
                   {item.children.filter(isLive).map((c) => (
-                    <li><a href={c.href} aria-current={current === c.href ? 'page' : undefined}>{c.label}</a></li>
+                    <li><a href={c.href} aria-current={current === norm(c.href) ? 'page' : undefined}>{c.label}</a></li>
                   ))}
                 </ul>
               </details>
@@ -40,7 +42,7 @@ const cta = primaryCta();
 
     <div class="header-actions">
       {links.panel && <a href={links.panel} class="login">Giriş yap</a>}
-      <Button href={cta.href}>{cta.label}</Button>
+      <Button href={cta.href} size="sm">{cta.label}</Button>
     </div>
 
     <details class="nav-mobile">
@@ -82,30 +84,36 @@ const cta = primaryCta();
 </script>
 
 <style>
-  .site-header { position: sticky; top: 0; z-index: 50; background: var(--color-bg); border-bottom: 1px solid var(--color-border); }
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgb(255 255 255 / .82); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px);
+    border-bottom: 1px solid var(--color-border);
+  }
   .site-header__inner { display: flex; align-items: center; gap: var(--space-4); min-height: var(--header-height); }
-  .logo { font-weight: 800; font-size: var(--font-size-lg); text-decoration: none; }
+  .home-link { text-decoration: none; display: inline-flex; }
   ul { list-style: none; margin: 0; padding: 0; }
   summary { cursor: pointer; list-style: none; }
   summary::-webkit-details-marker { display: none; }
 
   .nav-desktop { display: none; }
   .header-actions { display: none; margin-left: auto; align-items: center; gap: var(--space-3); }
-  .login { text-decoration: none; font-weight: 600; }
+  .login { text-decoration: none; font-weight: 500; font-size: .9375rem; }
 
   @media (min-width: 64rem) {
     .nav-desktop, .header-actions { display: flex; }
+    .nav-desktop { flex: 1; justify-content: center; }
+    .header-actions { margin-left: 0; }
     .nav-mobile { display: none; }
   }
-  .nav-desktop > ul { display: flex; gap: var(--space-4); }
-  .nav-desktop a, .nav-desktop summary { text-decoration: none; font-weight: 500; }
-  .nav-desktop summary::after { content: ' ▾'; font-size: .75em; color: var(--color-muted); }
-  .nav-desktop .active { color: var(--color-primary); }
+  .nav-desktop > ul { display: flex; gap: var(--space-5); }
+  .nav-desktop a, .nav-desktop summary { text-decoration: none; font-weight: 500; font-size: .9375rem; color: var(--color-text); }
+  .nav-desktop a:hover, .nav-desktop summary:hover { color: var(--color-brand-strong); }
+  .nav-desktop .active { color: var(--color-brand-strong); }
   .dropdown { position: relative; }
   .dropdown__panel {
     position: absolute; top: calc(100% + var(--space-3)); left: calc(-1 * var(--space-3));
     min-width: 15rem; padding: var(--space-2); background: var(--color-bg);
-    border: 1px solid var(--color-border); border-radius: var(--radius); box-shadow: 0 8px 24px rgb(0 0 0 / .08);
+    border: 1px solid var(--color-border); border-radius: var(--radius); box-shadow: var(--shadow-card);
   }
   .dropdown__panel a { display: block; padding: var(--space-2) var(--space-3); border-radius: calc(var(--radius) / 2); }
   .dropdown__panel a:hover, .dropdown__panel a[aria-current] { background: var(--color-surface); }

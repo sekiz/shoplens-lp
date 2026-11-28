@@ -25,7 +25,7 @@ export const integrationCategories: IntegrationCategory[] = [
 export const providers: Provider[] = [];
 
 export const integrationsDirectory = {
-  path: '/tr/entegrasyonlar',
+  path: '/tr/entegrasyonlar/',
   seo: {
     title: 'Entegrasyon dizini | ShopiLens',
     description:

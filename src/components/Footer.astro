@@ -1,13 +1,14 @@
 ---
 import { footerNav } from '@/data/navigation';
 import { isLive } from '@/lib/cta';
+import Logo from './brand/Logo.astro';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <div class="container">
     <div class="site-footer__grid">
       <div>
-        <a href="/tr/" class="logo">ShopiLens</a>
+        <a href="/tr/" class="home-link" aria-label="ShopiLens ana sayfa"><Logo /></a>
       </div>
       {footerNav.map((group) => (
         <nav aria-label={group.label}>
@@ -25,7 +26,7 @@ const year = new Date().getFullYear();
 <style>
   .site-footer { background: var(--color-surface); padding-block: var(--space-6) var(--space-4); margin-top: var(--space-6); }
   .site-footer__grid { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); }
-  .logo { font-weight: 800; font-size: var(--font-size-lg); text-decoration: none; }
+  .home-link { display: inline-flex; }
   .site-footer__title { font-size: var(--font-size-sm); text-transform: uppercase; letter-spacing: .04em; color: var(--color-muted); }
   ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
   a { text-decoration: none; }

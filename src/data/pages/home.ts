@@ -24,12 +24,15 @@ export const home = {
   hero: {
     eyebrow: 'E-ticaret platformu',
     title: 'Vitrin senin. Arkasında ShopiLens.',
+    /** Tasarımda iki farklı boyutta satır */
+    titleLine1: 'Vitrin senin.',
+    titleLine2: 'Arkasında ShopiLens.',
     intro:
       'Kendi e-ticaret siteni kur, ürünlerini mağazanda ve pazaryerlerinde sat. Siparişten faturaya ve kargoya kadar işini ShopiLens ile yönet.',
     secondaryCta: {
       label: 'Örnek mağazayı gez',
       href: links.demoStore,
-      fallback: { label: 'Temaları keşfet', href: '/tr/temalar' },
+      fallback: { label: 'Temaları keşfet', href: '/tr/temalar/' },
     } satisfies Cta,
   },
 
@@ -38,45 +41,45 @@ export const home = {
       id: 'tema',
       title: 'Mağazan senin tarzınla açılsın.',
       body: 'Bir tema seç, koleksiyonlarını yerleştir, ürün sayfanı önizle. Müşterin mağazana girdiğinde senin markanı görsün.',
-      cta: { label: 'Temaları keşfet', href: '/tr/temalar' },
+      cta: { label: 'Temaları keşfet', href: '/tr/temalar/' },
     },
     {
       id: 'aktarim',
       title: 'Ürünlerin Excel’de mi? Oradan başla.',
       body: 'CSV veya XLSX dosyanı önizle. Hangi ürünlerin ekleneceğini, hangi kayıtların güncelleneceğini ve hangi satırların düzeltilmesi gerektiğini gör.',
-      cta: { label: 'Ürün aktarımını incele', href: '/tr/platform/urun-aktarimi' },
+      cta: { label: 'Ürün aktarımını incele', href: '/tr/platform/urun-aktarimi/' },
     },
     {
       id: 'entegrasyon',
       title: 'Bugün kullandığın hizmetleri bağla.',
       body: 'Satış yaptığın pazaryerini, kargo şirketini veya fatura hizmetini ara. Her bağlantının hangi işlemleri desteklediğini incele.',
-      cta: { label: 'Entegrasyonumu bul', href: '/tr/entegrasyonlar' },
+      cta: { label: 'Entegrasyonumu bul', href: '/tr/entegrasyonlar/' },
     },
     {
       id: 'siparis',
       title: 'Bir siparişin peşinden git.',
       body: 'Müşterin kobalt sürahiyi seçti. Siparişin geldiği kanalı gör, fatura ve gönderi adımlarını takip et.',
       sampleLabel: 'Kil Atölye · Örnek sipariş',
-      cta: { label: 'Sipariş yönetimini keşfet', href: '/tr/platform/siparis-stok' },
+      cta: { label: 'Sipariş yönetimini keşfet', href: '/tr/platform/siparis-stok/' },
     },
     {
       id: 'seo',
       title: 'Aramadan ürün sayfasına.',
       body: 'Ürün başlıklarını ve açıklamalarını düzenle. Tema denetiminde eksik başlıkları, görsel açıklamalarını ve bağlantı adlarını gör.',
-      cta: { label: 'SEO araçlarını incele', href: '/tr/platform/seo' },
+      cta: { label: 'SEO araçlarını incele', href: '/tr/platform/seo/' },
     },
     {
       id: 'rapor',
       title: 'Satışlarını birlikte oku.',
       body: 'Satış ve finans özetini incele, ayrıntılı çalışma için siparişlerini dışa aktar.',
-      cta: { label: 'Raporları keşfet', href: '/tr/platform/raporlar' },
+      cta: { label: 'Raporları keşfet', href: '/tr/platform/raporlar/' },
     },
     {
       id: 'ozel-tema',
       quote: 'Yeni koleksiyonu öne çıkar.',
       title: 'Ajansın temana özel bir bölüm hazırlasın.',
       body: 'Ajansın geliştirme aracını MCP ile bağlasın, temana özel bir bölüm hazırlasın. Değişikliği gerçek ürünlerinle gör, hazır olduğunda yayınla.',
-      cta: { label: 'Tema geliştirmeyi incele', href: '/tr/temalar/ozel-tema' },
+      cta: { label: 'Tema geliştirmeyi incele', href: '/tr/temalar/ozel-tema/' },
       editorNote:
         'Kaynak metinde bu bölümün başlığı alıntının kendisidir; ayrı H2 tasarım aşamasında netleşir.',
     },
@@ -91,7 +94,7 @@ export const home = {
   closing: {
     title: 'Sıradaki vitrin senin.',
     body: 'İlk mağazanı açıyor ya da mevcut operasyonunu taşıyor olabilirsin. ShopiLens’i kendi ürünlerin ve satış kanalların üzerinden değerlendirelim.',
-    secondaryCta: { label: 'Geçişi görüş', href: '/tr/magaza-tasima' } satisfies Cta,
+    secondaryCta: { label: 'Geçişi görüş', href: '/tr/magaza-tasima/' } satisfies Cta,
   },
 
   faq: [

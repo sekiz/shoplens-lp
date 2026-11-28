@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import PageHero from '@/components/PageHero.astro';
+import HomeHero from '@/components/home/HomeHero.astro';
 import Button from '@/components/Button.astro';
 import CtaButton from '@/components/CtaButton.astro';
 import SampleBadge from '@/components/SampleBadge.astro';
@@ -10,21 +10,9 @@ import { home } from '@/data/pages/home';
 import { primaryCta } from '@/lib/cta';
 
 const cta = primaryCta();
-const faqJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: home.faq.map((f) => ({
-    '@type': 'Question',
-    name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
-  })),
-};
 ---
-<BaseLayout seo={home.seo} jsonLd={faqJsonLd}>
-  <PageHero size="display" eyebrow={home.hero.eyebrow} title={home.hero.title} intro={home.hero.intro}>
-    <Button href={cta.href}>{cta.label}</Button>
-    <CtaButton cta={home.hero.secondaryCta} variant="secondary" />
-  </PageHero>
+<BaseLayout seo={home.seo} faq={home.faq} software>
+  <HomeHero />
 
   <!-- Görsel alanları tasarım aşamasında eklenecek (data-visual yer tutucuları). -->
   {home.features.map((f, i) => (

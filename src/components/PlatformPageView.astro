@@ -7,12 +7,17 @@ import { platformPages, platformPath, type PlatformPage } from '@/data/pages/pla
 
 interface Props { page: PlatformPage }
 const { page } = Astro.props;
+const crumbs = [
+  { name: 'Ana sayfa', path: '/tr/' },
+  ...(page.slug ? [{ name: 'Platform', path: '/tr/platform/' }] : []),
+  { name: page.navLabel, path: platformPath(page.slug) },
+];
 const siblings = platformPages.filter((p) => p.slug && p.slug !== page.slug);
 ---
-<BaseLayout seo={page.seo}>
+<BaseLayout seo={page.seo} crumbs={crumbs} software>
   <nav class="container breadcrumb" aria-label="Sayfa yolu">
     <a href="/tr/">Ana sayfa</a>
-    {page.slug && <><span aria-hidden="true">/</span><a href="/tr/platform">Platform</a></>}
+    {page.slug && <><span aria-hidden="true">/</span><a href="/tr/platform/">Platform</a></>}
   </nav>
 
   <PageHero eyebrow="Platform" title={page.h1} intro={page.intro} />

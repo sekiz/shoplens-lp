@@ -1,0 +1,220 @@
+---
+/**
+ * İlk ekrandaki ShopiLens paneli. Görsel yerine HTML/CSS ile çizilir:
+ * her çözünürlükte keskin, LCP'yi geciktirmez, metni taranabilir.
+ * Tüm ölçüler em cinsindedir; bileşen kapsayıcı genişliğine göre orantılı ölçeklenir.
+ */
+import { demoPanel as d } from '@/data/demo-panel';
+import Logo from '@/components/brand/Logo.astro';
+
+const icons: Record<string, string> = {
+  grid: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  bag: 'M6 7h12l-1 14H7zM9 7a3 3 0 0 1 6 0',
+  box: 'M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10',
+  plug: 'M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4',
+  gear: 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1',
+  help: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.5V14M12 17h.01',
+};
+---
+<div class="dash-wrap">
+  <figure class="dash" role="img" aria-label="ShopiLens paneli: örnek bir tekstil mağazasının genel bakış ekranı — ciro, sipariş, kanallara göre ciro ve sipariş durumları.">
+    <div class="dash__frame" aria-hidden="true">
+      <aside class="dash__side">
+        <div class="dash__brand"><Logo size={14} /></div>
+        <div class="dash__store">
+          <span class="dash__store-icon"></span>
+          <span><strong>{d.store.name}</strong><small>{d.store.type}</small></span>
+          <span class="dash__chev">⌄</span>
+        </div>
+        <p class="dash__ws">{d.workspaceLabel}</p>
+        <ul class="dash__menu">
+          {d.menu.map((m) => (
+            <li class:list={{ active: m.active }}>
+              <svg viewBox="0 0 24 24"><path d={icons[m.icon]} /></svg>{m.label}
+              {m.active && <span class="dash__menu-chev">›</span>}
+            </li>
+          ))}
+        </ul>
+        <ul class="dash__menu dash__menu--bottom">
+          {d.menuBottom.map((m) => (
+            <li><svg viewBox="0 0 24 24"><path d={icons[m.icon]} /></svg>{m.label}</li>
+          ))}
+        </ul>
+      </aside>
+
+      <div class="dash__main">
+        <div class="dash__crumb">{d.title}</div>
+        <div class="dash__head">
+          <div>
+            <p class="dash__over">Genel</p>
+            <p class="dash__title">{d.title}</p>
+            <p class="dash__desc">{d.description}</p>
+          </div>
+          <div class="dash__periods">
+            {d.periods.map((p) => <span class:list={{ on: p === d.activePeriod }}>{p}</span>)}
+          </div>
+        </div>
+
+        <div class="dash__kpis">
+          {d.kpis.map((k) => (
+            <div class="card">
+              <span class="card__label">{k.label}</span>
+              <span class="card__value">{k.value}</span>
+              <span class="card__note"><b class:list={{ up: k.up }}>{k.trend}</b> {k.note}</span>
+            </div>
+          ))}
+        </div>
+
+        <div class="dash__queues">
+          {d.queues.map((q) => (
+            <div class="card">
+              <span class="card__label">{q.label}</span>
+              <span class="card__value card__value--sm">{q.value}</span>
+              <span class:list={['card__note', { warn: q.warn }]}>● {q.note}</span>
+            </div>
+          ))}
+        </div>
+
+        <div class="dash__charts">
+          <div class="card chart">
+            <div class="chart__head">
+              <div><span class="card__title">{d.channels.title}</span><span class="card__note">{d.channels.note}</span></div>
+              <span class="seg"><b>Grafik</b><span>Tablo</span></span>
+            </div>
+            <div class="bars">
+              <div class="bars__axis">{d.channels.axis.map((a) => <span>{a}</span>)}</div>
+              <div class="bars__plot">
+                {d.channels.bars.map((b, i) => (
+                  <div class="bars__col">
+                    <span class="bars__track"><span class="bars__bar" style={`--h:${(b.value / d.channels.max) * 100}%; --i:${i}`}></span></span>
+                    <span class="bars__label">{b.label}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div class="card status">
+            <div class="chart__head">
+              <div><span class="card__title">{d.statuses.title}</span><span class="card__note">{d.statuses.note}</span></div>
+              <span class="seg"><b>Grafik</b><span>Tablo</span></span>
+            </div>
+            <ul>
+              {d.statuses.rows.map((r, i) => (
+                <li>
+                  <span class="status__label">{r.label}</span>
+                  <span class="status__num"><b>{r.count}</b> %{r.pct}</span>
+                  <span class="status__track"><span style={`--w:${r.pct}%; --i:${i}`}></span></span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast toast--stock" aria-hidden="true">
+      <span class="toast__icon"><svg viewBox="0 0 24 24"><path d={icons.box} /></svg></span>
+      <span><strong>{d.toasts.stock.title}</strong><small>{d.toasts.stock.body}</small></span>
+    </div>
+    <div class="toast toast--order" aria-hidden="true">
+      <span class="toast__thumb"></span>
+      <span><strong>{d.toasts.order.title}</strong><small>{d.toasts.order.body}</small><em>{d.toasts.order.amount}</em></span>
+    </div>
+  </figure>
+  <p class="dash__sample">{d.label}</p>
+</div>
+
+<style>
+  .dash-wrap { container-type: inline-size; position: relative; }
+  /* 1em = kapsayıcı genişliğinin 1/82'si → tasarımdaki ~820px genişlikte 10px */
+  .dash { position: relative; margin: 0; font-size: calc(100cqw / 82); padding: 3.2em 2.4em 4.6em 0; }
+  .dash * { box-sizing: border-box; }
+  .dash__frame {
+    display: grid; grid-template-columns: 15em 1fr; font-size: 1em;
+    background: #fff; border-radius: 1.2em; overflow: hidden;
+    box-shadow: 0 2em 6em rgb(15 23 41 / .25), 0 0 0 1px rgb(15 23 41 / .06);
+    line-height: 1.3; color: #0f1729;
+  }
+  svg { width: 1.3em; height: 1.3em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+  .dash__side { background: #0f1729; color: #c9cedb; padding: 1.4em 1em; display: flex; flex-direction: column; gap: .8em; font-size: 1em; }
+  .dash__brand :global(.logo) { color: #fff; font-size: 1.4em; }
+  .dash__store { display: flex; align-items: center; gap: .6em; padding: .7em 0; border-bottom: 1px solid rgb(255 255 255 / .1); }
+  .dash__store-icon { width: 1.8em; height: 1.8em; border-radius: .4em; background: linear-gradient(135deg, #f25a1d, #ff9a5a); flex: none; }
+  .dash__store strong { display: block; color: #fff; font-size: 1.05em; }
+  .dash__store small { display: block; font-size: .7em; letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
+  .dash__chev { margin-left: auto; }
+  .dash__ws { margin: .4em 0 0; font-size: .7em; letter-spacing: .1em; text-transform: uppercase; opacity: .55; }
+  .dash__menu { list-style: none; margin: 0; padding: 0; display: grid; gap: .25em; }
+  .dash__menu li { display: flex; align-items: center; gap: .7em; padding: .7em .8em; border-radius: .6em; font-size: 1.05em; }
+  .dash__menu li.active { background: #f25a1d; color: #fff; font-weight: 600; }
+  .dash__menu-chev { margin-left: auto; }
+  .dash__menu--bottom { margin-top: .6em; padding-top: .8em; border-top: 1px solid rgb(255 255 255 / .1); }
+
+  .dash__main { padding: 1.2em 1.6em 1.6em; background: #fafafa; display: grid; gap: 1em; align-content: start; }
+  .dash__crumb { font-size: .95em; font-weight: 600; padding-bottom: .9em; border-bottom: 1px solid #ececec; margin: 0 -1.6em; padding-inline: 1.6em; background: #fff; margin-top: -1.2em; padding-top: 1.2em; }
+  .dash__head { display: flex; justify-content: space-between; gap: 1em; align-items: flex-start; }
+  .dash__over { margin: 0; font-size: .7em; letter-spacing: .1em; text-transform: uppercase; color: #7a8091; font-weight: 700; }
+  .dash__title { margin: .1em 0 .2em; font-size: 2em; font-weight: 750; letter-spacing: -.02em; }
+  .dash__desc { margin: 0; font-size: .85em; color: #5b6275; max-width: 34em; }
+  .dash__periods { display: flex; gap: .3em; flex: none; }
+  .dash__periods span { padding: .45em .8em; border: 1px solid #e3e3e3; border-radius: .5em; font-size: .85em; background: #fff; font-weight: 600; }
+  .dash__periods .on { background: #0f1729; color: #fff; border-color: #0f1729; }
+
+  .card { background: #fff; border: 1px solid #ececec; border-radius: .8em; padding: .9em 1em; display: grid; gap: .3em; align-content: start; }
+  .card__label { font-size: .85em; color: #5b6275; }
+  .card__title { display: block; font-size: 1em; font-weight: 700; }
+  .card__value { font-size: 2.1em; font-weight: 750; letter-spacing: -.02em; }
+  .card__value--sm { font-size: 1.9em; }
+  .card__note { display: block; font-size: .72em; color: #7a8091; }
+  .card__note b { font-weight: 600; color: #7a8091; }
+  .card__note b.up { color: #12925a; }
+  .card__note.warn { color: #d9480f; }
+  .dash__kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8em; }
+  .dash__queues { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8em; }
+  .dash__charts { display: grid; grid-template-columns: 1.15fr 1fr; gap: .8em; }
+  .chart__head { display: flex; justify-content: space-between; align-items: flex-start; gap: .6em; margin-bottom: .6em; }
+  .seg { display: inline-flex; border: 1px solid #e3e3e3; border-radius: .5em; overflow: hidden; font-size: .75em; flex: none; }
+  .seg > * { padding: .35em .7em; }
+  .seg b { background: #f1f1f1; }
+
+  .bars { display: grid; grid-template-columns: auto 1fr; gap: .8em; height: 13em; }
+  .bars__axis { display: flex; flex-direction: column; justify-content: space-between; font-size: .7em; color: #7a8091; padding-bottom: 2.6em; }
+  .bars__plot { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4em; align-items: end; border-left: 1px solid #ececec; padding-left: 1em;
+    }
+  .bars__col { display: grid; grid-template-rows: 1fr 1.5em; justify-items: center; height: 100%; gap: .7em; }
+  .bars__track { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 100%; }
+  .bars__bar { display: block; width: 70%; height: var(--h); background: #f25a1d; border-radius: .3em .3em 0 0;
+    transform-origin: bottom; animation: grow var(--duration-3) var(--ease-out) both; animation-delay: calc(300ms + var(--i) * 90ms); }
+  .bars__label { font-size: .7em; color: #5b6275; white-space: nowrap; height: 1.5em; }
+
+  .status ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1em; }
+  .status li { display: grid; grid-template-columns: 1fr auto; gap: .35em 1em; font-size: .9em; }
+  .status__label { font-weight: 600; }
+  .status__num { font-size: .9em; color: #7a8091; }
+  .status__num b { color: #0f1729; margin-right: .4em; }
+  .status__track { grid-column: 1 / -1; height: .45em; background: #f1f1f1; border-radius: 1em; overflow: hidden; }
+  .status__track span { display: block; height: 100%; width: var(--w); background: #f25a1d; border-radius: 1em;
+    transform-origin: left; animation: growX var(--duration-3) var(--ease-out) both; animation-delay: calc(400ms + var(--i) * 90ms); }
+
+  .toast { position: absolute; display: flex; align-items: center; gap: 1em; background: #fff; border-radius: 1em; padding: 1.1em 1.4em; box-shadow: var(--shadow-float); color: #0f1729;
+    animation: float 6s ease-in-out infinite; }
+  .toast strong { display: block; font-size: 1.5em; font-weight: 700; letter-spacing: -.01em; }
+  .toast small { display: block; font-size: 1.2em; color: #4a5164; }
+  .toast em { display: block; font-style: normal; font-size: 2em; font-weight: 750; letter-spacing: -.02em; margin-top: .1em; }
+  .toast--stock { top: 0; right: 0; }
+  .toast__icon { width: 3.6em; height: 3.6em; border-radius: .8em; background: #ffe3d4; color: #f25a1d; display: grid; place-items: center; }
+  .toast__icon svg { width: 2em; height: 2em; }
+  .toast--order { bottom: 1.6em; left: -1.6em; animation-delay: -3s; }
+  .toast__thumb { width: 6em; height: 7em; border-radius: .6em; flex: none;
+    background: radial-gradient(60% 50% at 50% 40%, #a2592c 0 55%, transparent 56%), linear-gradient(#efe9e3, #e2d8ce); }
+  .dash__sample { position: absolute; right: 2em; bottom: 0; margin: 0; padding: .5em 1.2em; background: rgb(255 255 255 / .92); border-radius: 999px; font-size: .875rem; color: var(--color-text); box-shadow: var(--shadow-card); }
+
+  @keyframes grow { from { transform: scaleY(0); } }
+  @keyframes growX { from { transform: scaleX(0); } }
+  @keyframes float { 50% { transform: translateY(-.6em); } }
+  @media (prefers-reduced-motion: reduce) {
+    .toast, .bars__bar, .status__track span { animation: none; }
+  }
+</style>

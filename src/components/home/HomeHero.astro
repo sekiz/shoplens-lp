@@ -1,0 +1,79 @@
+---
+import Button from '@/components/Button.astro';
+import CtaButton from '@/components/CtaButton.astro';
+import DashboardMock from './DashboardMock.astro';
+import { home } from '@/data/pages/home';
+import { primaryCta } from '@/lib/cta';
+
+const h = home.hero;
+const cta = primaryCta();
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__bg" aria-hidden="true">
+    <span class="glass glass--1"></span>
+    <span class="glass glass--2"></span>
+    <span class="glass glass--3"></span>
+    <span class="glass glass--4"></span>
+  </div>
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <p class="hero__eyebrow">{h.eyebrow}</p>
+      <h1 id="hero-title">
+        <span class="hero__l1">{h.titleLine1}</span>
+        <span class="hero__l2">{h.titleLine2}</span>
+      </h1>
+      <p class="hero__intro">{h.intro}</p>
+      <div class="hero__actions">
+        <Button href={cta.href} size="lg" arrow>{cta.label}</Button>
+        <CtaButton cta={h.secondaryCta} variant="link" />
+      </div>
+    </div>
+    <div class="hero__visual">
+      <DashboardMock />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; overflow: hidden; isolation: isolate; padding-block: var(--space-6) var(--space-5); background: var(--color-bg); }
+  @media (min-width: 64rem) { .hero { padding-block: var(--space-7) var(--space-6); min-height: calc(100svh - var(--header-height)); display: grid; align-items: center; } }
+
+  /* Arka plan: turuncu cam bloklar (ajansın fotoğrafı gelene kadar CSS ile) */
+  .hero__bg { position: absolute; inset: 0; z-index: -1;
+    background:
+      radial-gradient(60% 80% at 85% 30%, rgb(242 90 29 / .55), transparent 70%),
+      radial-gradient(50% 60% at 70% 90%, rgb(255 140 60 / .35), transparent 70%),
+      linear-gradient(100deg, #fbf8f5 0%, #fbf3ec 38%, #f7c9a8 62%, #e8662a 100%); }
+  .glass { position: absolute; border-radius: .25rem;
+    background: linear-gradient(160deg, rgb(255 170 110 / .55), rgb(214 70 10 / .55));
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / .35), inset 1.5rem 0 3rem rgb(255 255 255 / .15);
+    backdrop-filter: blur(2px); }
+  .glass--1 { width: 22rem; height: 30rem; right: -4rem; top: -6rem; transform: rotate(8deg); }
+  .glass--2 { width: 16rem; height: 22rem; right: 18rem; top: 8rem; transform: rotate(-6deg); opacity: .55; }
+  .glass--3 { width: 26rem; height: 18rem; right: 2rem; bottom: -8rem; transform: rotate(-3deg); opacity: .8; }
+  .glass--4 { width: 12rem; height: 20rem; left: 28%; bottom: -10rem; transform: rotate(12deg); opacity: .3; }
+  @media (max-width: 63.99rem) { .glass--2, .glass--4 { display: none; } }
+
+  .hero__grid { display: grid; gap: var(--space-5); align-items: center; }
+  @media (min-width: 64rem) { .hero__grid { grid-template-columns: minmax(0, 5.4fr) minmax(0, 6.6fr); gap: var(--space-5); } }
+
+  .hero__eyebrow { font-size: 1rem; color: var(--color-muted); margin-bottom: var(--space-4); }
+  h1 { margin: 0 0 var(--space-4); letter-spacing: -.035em; line-height: 1.02; }
+  .hero__l1 { display: block; font-size: clamp(2.75rem, 1rem + 4.6vw, 5rem); font-weight: 750; }
+  @media (min-width: 64rem) { .hero__l1, .hero__l2 { white-space: nowrap; } .hero__l1 { font-size: clamp(3.5rem, 5.2vw, 5rem); } .hero__l2 { font-size: clamp(2rem, 2.9vw, 2.875rem); } }
+  .hero__l2 { display: block; font-size: var(--font-size-display-2); font-weight: 750; margin-top: .3em; letter-spacing: -.02em; }
+  .hero__intro { font-size: 1.1875rem; color: var(--color-muted); max-width: 30rem; line-height: 1.55; }
+  .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); margin-top: var(--space-5); }
+
+  .hero__visual { min-width: 0; }
+  @media (min-width: 64rem) { .hero__visual { margin-right: calc(-1 * var(--space-4)); } }
+
+  /* Giriş animasyonu */
+  .hero__copy > *, .hero__visual { animation: rise var(--duration-3) var(--ease-out) both; }
+  .hero__copy > :nth-child(2) { animation-delay: 60ms; }
+  .hero__copy > :nth-child(3) { animation-delay: 120ms; }
+  .hero__copy > :nth-child(4) { animation-delay: 180ms; }
+  .hero__visual { animation-delay: 150ms; }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+  @media (prefers-reduced-motion: reduce) { .hero__copy > *, .hero__visual { animation: none; } }
+</style>
