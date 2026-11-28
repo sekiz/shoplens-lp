@@ -1,0 +1,30 @@
+---
+interface Props {
+  title?: string;
+  items: { q: string; a: string }[];
+}
+const { title = 'Sık sorulan sorular', items } = Astro.props;
+---
+<section class="section faq" aria-labelledby="sss">
+  <div class="container">
+    <h2 id="sss">{title}</h2>
+    <div class="faq__list">
+      {items.map((item) => (
+        <details>
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq__list { max-width: 48rem; border-top: 1px solid var(--color-border); }
+  details { border-bottom: 1px solid var(--color-border); }
+  summary { cursor: pointer; padding: var(--space-3) 0; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: var(--space-3); }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; font-size: 1.25em; line-height: 1; color: var(--color-muted); }
+  details[open] summary::after { content: '–'; }
+  p { color: var(--color-muted); padding-bottom: var(--space-3); max-width: 42rem; }
+</style>

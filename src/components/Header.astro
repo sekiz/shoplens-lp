@@ -1,0 +1,129 @@
+---
+import { headerNav, siteMap } from '@/data/navigation';
+import type { NavGroup, NavLink } from '@/data/types';
+import { links } from '@/data/links';
+import { isLive, primaryCta } from '@/lib/cta';
+import Button from './Button.astro';
+
+const current = Astro.url.pathname.replace(/\/$/, '');
+const isGroup = (item: NavGroup | NavLink): item is NavGroup => 'children' in item;
+const isActive = (href?: string | null) =>
+  !!href && (current === href || current.startsWith(href + '/'));
+const cta = primaryCta();
+---
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href="/tr/" class="logo" aria-label="ShopiLens ana sayfa">ShopiLens</a>
+
+    <nav class="nav-desktop" aria-label="Ana menü">
+      <ul>
+        {headerNav.map((item) =>
+          isGroup(item) ? (
+            <li>
+              <details class="dropdown">
+                <summary class:list={{ active: isActive(item.href) }}>{item.label}</summary>
+                <ul class="dropdown__panel">
+                  {item.children.filter(isLive).map((c) => (
+                    <li><a href={c.href} aria-current={current === c.href ? 'page' : undefined}>{c.label}</a></li>
+                  ))}
+                </ul>
+              </details>
+            </li>
+          ) : (
+            isLive(item) && (
+              <li><a href={item.href} class:list={{ active: isActive(item.href) }}>{item.label}</a></li>
+            )
+          )
+        )}
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      {links.panel && <a href={links.panel} class="login">Giriş yap</a>}
+      <Button href={cta.href}>{cta.label}</Button>
+    </div>
+
+    <details class="nav-mobile">
+      <summary aria-label="Menüyü aç"><span class="burger" aria-hidden="true"></span>Menü</summary>
+      <nav class="nav-mobile__panel" aria-label="Mobil menü">
+        {siteMap.map((group) => (
+          <details>
+            <summary>{group.label}</summary>
+            <ul>
+              {group.children.filter(isLive).map((c) => (
+                <li><a href={c.href}>{c.label}</a></li>
+              ))}
+            </ul>
+          </details>
+        ))}
+        <div class="nav-mobile__actions">
+          <Button href={cta.href}>{cta.label}</Button>
+          {links.panel && <Button href={links.panel} variant="secondary">Giriş yap</Button>}
+        </div>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script>
+  // Masaüstü açılır menüler: aynı anda tek menü açık kalsın, dışarı tıklayınca/Esc ile kapansın.
+  const dropdowns = Array.from(document.querySelectorAll<HTMLDetailsElement>('.dropdown'));
+  dropdowns.forEach((d) =>
+    d.addEventListener('toggle', () => {
+      if (d.open) dropdowns.forEach((o) => o !== d && (o.open = false));
+    })
+  );
+  document.addEventListener('click', (e) => {
+    dropdowns.forEach((d) => !d.contains(e.target as Node) && (d.open = false));
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') dropdowns.forEach((d) => (d.open = false));
+  });
+</script>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 50; background: var(--color-bg); border-bottom: 1px solid var(--color-border); }
+  .site-header__inner { display: flex; align-items: center; gap: var(--space-4); min-height: var(--header-height); }
+  .logo { font-weight: 800; font-size: var(--font-size-lg); text-decoration: none; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  summary { cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+
+  .nav-desktop { display: none; }
+  .header-actions { display: none; margin-left: auto; align-items: center; gap: var(--space-3); }
+  .login { text-decoration: none; font-weight: 600; }
+
+  @media (min-width: 64rem) {
+    .nav-desktop, .header-actions { display: flex; }
+    .nav-mobile { display: none; }
+  }
+  .nav-desktop > ul { display: flex; gap: var(--space-4); }
+  .nav-desktop a, .nav-desktop summary { text-decoration: none; font-weight: 500; }
+  .nav-desktop summary::after { content: ' ▾'; font-size: .75em; color: var(--color-muted); }
+  .nav-desktop .active { color: var(--color-primary); }
+  .dropdown { position: relative; }
+  .dropdown__panel {
+    position: absolute; top: calc(100% + var(--space-3)); left: calc(-1 * var(--space-3));
+    min-width: 15rem; padding: var(--space-2); background: var(--color-bg);
+    border: 1px solid var(--color-border); border-radius: var(--radius); box-shadow: 0 8px 24px rgb(0 0 0 / .08);
+  }
+  .dropdown__panel a { display: block; padding: var(--space-2) var(--space-3); border-radius: calc(var(--radius) / 2); }
+  .dropdown__panel a:hover, .dropdown__panel a[aria-current] { background: var(--color-surface); }
+
+  .nav-mobile { margin-left: auto; }
+  .nav-mobile > summary { display: flex; align-items: center; gap: var(--space-2); font-weight: 600; min-height: 2.75rem; }
+  .burger, .burger::before, .burger::after { display: block; width: 1.25rem; height: 2px; background: currentColor; position: relative; }
+  .burger::before, .burger::after { content: ''; position: absolute; }
+  .burger::before { top: -6px; } .burger::after { top: 6px; }
+  .nav-mobile__panel {
+    position: absolute; left: 0; right: 0; top: var(--header-height);
+    max-height: calc(100dvh - var(--header-height)); overflow-y: auto;
+    background: var(--color-bg); border-bottom: 1px solid var(--color-border);
+    padding: var(--space-3) var(--gutter) var(--space-5);
+  }
+  .nav-mobile__panel details { border-bottom: 1px solid var(--color-border); }
+  .nav-mobile__panel summary { padding: var(--space-3) 0; font-weight: 600; }
+  .nav-mobile__panel ul { padding-bottom: var(--space-3); }
+  .nav-mobile__panel li a { display: block; padding: var(--space-2) 0; text-decoration: none; color: var(--color-muted); }
+  .nav-mobile__actions { display: grid; gap: var(--space-3); margin-top: var(--space-4); }
+</style>

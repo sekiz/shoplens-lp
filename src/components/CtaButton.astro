@@ -1,0 +1,14 @@
+---
+/** Cta verisini çözer: href yoksa fallback'e düşer, o da yoksa hiçbir şey render etmez. */
+import type { Cta } from '@/data/types';
+import { resolveCta } from '@/lib/cta';
+import Button from './Button.astro';
+
+interface Props {
+  cta?: Cta;
+  variant?: 'primary' | 'secondary' | 'link';
+}
+const { cta, variant } = Astro.props;
+const resolved = resolveCta(cta);
+---
+{resolved && <Button href={resolved.href} variant={variant}>{resolved.label}</Button>}

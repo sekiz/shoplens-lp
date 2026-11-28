@@ -1,0 +1,25 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  intro?: string;
+  size?: 'display' | 'page';
+}
+const { eyebrow, title, intro, size = 'page' } = Astro.props;
+---
+<section class:list={['hero', `hero--${size}`]}>
+  <div class="container">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1>{title}</h1>
+    {intro && <p class="lead">{intro}</p>}
+    {Astro.slots.has('default') && <div class="actions"><slot /></div>}
+  </div>
+</section>
+
+<style>
+  .hero { padding-block: var(--space-6) var(--space-5); }
+  .hero--display { padding-block: var(--space-7) var(--space-6); }
+  .hero--display h1 { font-size: var(--font-size-display); max-width: 18ch; }
+  .hero--page h1 { font-size: var(--font-size-xl); max-width: 24ch; }
+  @media (min-width: 48rem) { .hero--page h1 { font-size: 2.75rem; } }
+</style>

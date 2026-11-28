@@ -1,0 +1,93 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import { integrationsDirectory as d, integrationCategories, providers } from '@/data/pages/integrations';
+
+const categoryLabel = Object.fromEntries(integrationCategories.map((c) => [c.slug, c.label]));
+---
+<BaseLayout seo={d.seo}>
+  <PageHero eyebrow="Entegrasyonlar" title={d.h1} intro={d.intro} />
+
+  <section class="section directory" aria-labelledby="ara">
+    <div class="container">
+      <h2 id="ara">{d.search.title}</h2>
+      <form class="search" role="search" onsubmit="return false">
+        <label for="q" class="visually-hidden">{d.search.hint}</label>
+        <input id="q" type="search" placeholder={d.search.hint} autocomplete="off" />
+      </form>
+
+      <div class="chips" role="group" aria-label="Kategori">
+        <button type="button" class="chip" data-category="" aria-pressed="true">{d.search.allLabel}</button>
+        {integrationCategories.map((c) => (
+          <button type="button" class="chip" data-category={c.slug} aria-pressed="false">{c.label}</button>
+        ))}
+      </div>
+
+      <ul class="providers" aria-live="polite">
+        {providers.map((p) => (
+          <li data-category={p.category} data-name={p.name.toLocaleLowerCase('tr')}>
+            <a href={`/tr/entegrasyonlar/${p.category}/${p.slug}`} class="provider">
+              <span class="provider__cat">{categoryLabel[p.category]}</span>
+              <strong>{p.name}</strong>
+              {p.operations.length > 0 && <span class="provider__ops">{p.operations.join(' · ')}</span>}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="empty" hidden={providers.length > 0}>{d.search.emptyText}</p>
+
+      <nav class="categories" aria-label="Kategoriler">
+        {integrationCategories.map((c) => <a href={`/tr/entegrasyonlar/${c.slug}`}>{c.label}</a>)}
+      </nav>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('#q')!;
+  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('.chip'));
+  const items = Array.from(document.querySelectorAll<HTMLLIElement>('.providers li'));
+  const empty = document.querySelector<HTMLElement>('.empty')!;
+  let category = '';
+
+  function apply() {
+    const q = input.value.trim().toLocaleLowerCase('tr');
+    let visible = 0;
+    items.forEach((li) => {
+      const show = (!category || li.dataset.category === category) && (!q || li.dataset.name!.includes(q));
+      li.hidden = !show;
+      if (show) visible++;
+    });
+    empty.hidden = visible > 0;
+  }
+
+  input.addEventListener('input', apply);
+  chips.forEach((chip) =>
+    chip.addEventListener('click', () => {
+      category = chip.dataset.category ?? '';
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      apply();
+    })
+  );
+</script>
+
+<style>
+  .directory { padding-top: 0; }
+  .directory h2 { font-size: var(--font-size-lg); }
+  .search input {
+    width: 100%; max-width: 36rem; min-height: 3rem; padding: 0 var(--space-3);
+    font: inherit; border: 1px solid var(--color-border); border-radius: var(--radius);
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-block: var(--space-4); }
+  .chip {
+    font: inherit; cursor: pointer; min-height: 2.5rem; padding: 0 var(--space-3);
+    border: 1px solid var(--color-border); border-radius: var(--radius-pill); background: var(--color-bg);
+  }
+  .chip[aria-pressed='true'] { background: var(--color-text); color: var(--color-bg); border-color: var(--color-text); }
+  .providers { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
+  .provider { display: grid; gap: var(--space-1); padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius); text-decoration: none; }
+  .provider:hover { border-color: var(--color-text); }
+  .provider__cat, .provider__ops { font-size: var(--font-size-sm); color: var(--color-muted); }
+  .empty { color: var(--color-muted); }
+  .categories { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-5); }
+</style>

@@ -1,0 +1,43 @@
+/*
+ * Tasarım belirteçleri — GEÇİCİ.
+ * Tema tasarım örneği geldiğinde yalnız bu dosya güncellenir;
+ * bileşenler doğrudan renk/ölçü değil bu değişkenleri kullanır.
+ */
+:root {
+  --color-bg: #ffffff;
+  --color-surface: #f6f5f2;
+  --color-text: #17171a;
+  --color-muted: #5c5c66;
+  --color-border: #e3e1dc;
+  --color-primary: #1f3fbf;
+  --color-primary-contrast: #ffffff;
+  --color-accent: #c8553d;
+  --color-note-bg: #fff6d6;
+  --color-note-border: #e0b400;
+
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --font-size-display: clamp(2.25rem, 1.6rem + 3vw, 4rem);
+  --line-height: 1.6;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+  --space-7: 6rem;
+
+  --radius: 0.5rem;
+  --radius-pill: 999px;
+  --container: 72rem;
+  --gutter: 1rem;
+  --header-height: 4rem;
+}
+
+@media (min-width: 48rem) {
+  :root { --gutter: 2rem; }
+}

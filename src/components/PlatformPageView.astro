@@ -1,0 +1,60 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from './PageHero.astro';
+import CtaButton from './CtaButton.astro';
+import EditorNote from './EditorNote.astro';
+import { platformPages, platformPath, type PlatformPage } from '@/data/pages/platform';
+
+interface Props { page: PlatformPage }
+const { page } = Astro.props;
+const siblings = platformPages.filter((p) => p.slug && p.slug !== page.slug);
+---
+<BaseLayout seo={page.seo}>
+  <nav class="container breadcrumb" aria-label="Sayfa yolu">
+    <a href="/tr/">Ana sayfa</a>
+    {page.slug && <><span aria-hidden="true">/</span><a href="/tr/platform">Platform</a></>}
+  </nav>
+
+  <PageHero eyebrow="Platform" title={page.h1} intro={page.intro} />
+
+  <section class="section section--tight">
+    <div class="container">
+      <EditorNote note={page.editorNote} />
+      <div class="cards">
+        {page.sections.map((s) => (
+          <article class="card">
+            <h2>{s.title}</h2>
+            <p>{s.body}</p>
+          </article>
+        ))}
+      </div>
+      <div class="actions">
+        <CtaButton cta={page.cta} />
+        <CtaButton cta={page.extraCta} variant="secondary" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="related-title">{page.slug ? 'Platformun diğer bölümleri' : 'Platformu keşfet'}</h2>
+      <ul class="related">
+        {siblings.map((p) => <li><a href={platformPath(p.slug)}>{p.navLabel}</a></li>)}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .breadcrumb { display: flex; gap: var(--space-2); padding-top: var(--space-4); font-size: var(--font-size-sm); color: var(--color-muted); }
+  .breadcrumb a { text-decoration: none; }
+  .section--tight { padding-top: 0; }
+  .cards { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+  .card { padding: var(--space-5) var(--space-4); background: var(--color-surface); border-radius: var(--radius); }
+  .card h2 { font-size: var(--font-size-lg); }
+  .card p { color: var(--color-muted); margin: 0; }
+  .related-title { font-size: var(--font-size-lg); }
+  .related { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .related a { display: inline-block; padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-pill); text-decoration: none; }
+  .related a:hover { border-color: var(--color-text); }
+</style>

@@ -1,0 +1,7 @@
+---
+import PlatformPageView from '@/components/PlatformPageView.astro';
+import { platformPages } from '@/data/pages/platform';
+
+const page = platformPages.find((p) => p.slug === '')!;
+---
+<PlatformPageView page={page} />
