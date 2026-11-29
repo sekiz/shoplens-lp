@@ -9,8 +9,8 @@ import type { Provider } from '@/data/pages/integrations';
 interface Props { provider: Pick<Provider, 'slug' | 'name' | 'logo'>; size?: 'sm' | 'md' | 'lg'; eager?: boolean }
 const { provider, size = 'md', eager = false } = Astro.props;
 
-const files = import.meta.glob<string>('@/assets/logos/providers/*.svg', { query: '?url', import: 'default', eager: true });
-const byName = Object.fromEntries(Object.entries(files).map(([path, url]) => [path.split('/').pop()!.replace('.svg', ''), url]));
+const files = import.meta.glob<string>('@/assets/logos/providers/*.{svg,png,webp,gif,jpg}', { query: '?url', import: 'default', eager: true });
+const byName = Object.fromEntries(Object.entries(files).map(([path, url]) => [path.split('/').pop()!.replace(/\.(svg|png|webp|gif|jpg)$/, ''), url]));
 const src = byName[provider.logo ?? provider.slug];
 const initials = provider.name
   .replace(/\(.*?\)/g, '')
