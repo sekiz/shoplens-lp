@@ -1,15 +1,5 @@
 @import './tokens.css';
 
-/* Open Sans yüklenene kadar ölçüsü eşlenmiş yedek font: yerleşim kaymasını (CLS) önler */
-@font-face {
-  font-family: 'Open Sans Fallback';
-  src: local('Arial'), local('Helvetica'), local('Liberation Sans');
-  size-adjust: 105.5%;
-  ascent-override: 101%;
-  descent-override: 27.7%;
-  line-gap-override: 0%;
-}
-
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-height) + 1rem); }
 @media (prefers-reduced-motion: no-preference) {
@@ -21,13 +11,20 @@ body {
   background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-sans);
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   font-size: var(--text-body);
   line-height: var(--lh-body);
   -webkit-font-smoothing: antialiased;
 }
 img, svg { max-width: 100%; display: block; }
 img { height: auto; }
-h1, h2, h3 { margin: 0 0 var(--space-3); text-wrap: balance; font-weight: 700; letter-spacing: -0.02em; }
+h1, h2, h3 {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
 h2 { font-size: var(--text-h2); line-height: var(--lh-h2); }
 h3 { font-size: var(--text-h3); line-height: var(--lh-h3); }
 p { margin: 0 0 var(--space-3); text-wrap: pretty; }

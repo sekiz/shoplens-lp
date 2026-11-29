@@ -356,19 +356,19 @@ const showDevNotice = import.meta.env.DEV && !demoForm.endpoint;
   .demo { padding-block: var(--space-5) var(--section-y); }
   .demo__grid { display: grid; gap: var(--space-5); }
   .demo__copy { min-width: 0; }
-  .demo__copy h1 { font-size: var(--text-hero-2); line-height: var(--lh-hero-2); max-width: 18ch; }
-  .demo__copy .eyebrow { color: var(--color-brand-strong); }
+  .demo__copy h1 { font-family: var(--font-display); font-size: var(--text-hero-2); line-height: var(--lh-hero-2); font-weight: 800; letter-spacing: -.035em; max-width: 18ch; }
+  .demo__copy .eyebrow { color: var(--color-brand-strong); font-weight: 700; letter-spacing: .06em; }
 
-  .topics__title { font-size: var(--text-h3); line-height: var(--lh-h3); margin-top: var(--space-5); }
+  .topics__title { font-family: var(--font-display); font-size: var(--text-h3); line-height: var(--lh-h3); font-weight: 800; letter-spacing: -.02em; margin: var(--space-5) 0 var(--space-3); }
   .topics { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); max-width: 36rem; }
   .topics li { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--color-border); }
-  .topics__num { font-weight: 700; color: var(--color-brand-strong); font-variant-numeric: tabular-nums; line-height: var(--lh-body); }
-  .topics h3 { font-size: var(--text-body); line-height: var(--lh-body); margin: 0; letter-spacing: 0; }
+  .topics__num { font-family: var(--font-display); font-weight: 800; color: var(--color-brand-strong); font-variant-numeric: tabular-nums; line-height: var(--lh-body); }
+  .topics h3 { font-family: var(--font-display); font-size: var(--text-body); line-height: var(--lh-body); font-weight: 700; margin: 0 0 .2rem; letter-spacing: -.01em; }
   .topics p { margin: 0; color: var(--color-muted); }
 
   .demo__card {
     min-width: 0; background: var(--color-card); border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: var(--space-4);
+    border-radius: var(--radius-lg); box-shadow: var(--surface-highlight), var(--shadow-elevated); padding: var(--space-4);
   }
   @media (min-width: 48rem) { .demo__card { padding: var(--space-5); } }
   @media (min-width: 75rem) {
@@ -380,7 +380,7 @@ const showDevNotice = import.meta.env.DEV && !demoForm.endpoint;
   /* Form */
   .form { display: grid; gap: var(--space-4); font-size: 1rem; line-height: 1.5rem; }
   .form[hidden], .summary[hidden] { display: none; }
-  .form__title { font-size: var(--text-h3); line-height: var(--lh-h3); margin: 0; }
+  .form__title { font-family: var(--font-display); font-size: var(--text-h3); line-height: var(--lh-h3); font-weight: 800; letter-spacing: -.02em; margin: 0; }
   .form__intro { margin: calc(-1 * var(--space-3)) 0 0; color: var(--color-muted); font-size: var(--text-ui); }
   .req { color: var(--color-brand-strong); }
 
@@ -394,7 +394,7 @@ const showDevNotice = import.meta.env.DEV && !demoForm.endpoint;
   input[type='text'], input[type='email'], input[type='tel'], select, textarea {
     width: 100%; min-height: 2.75rem; padding: .625rem .875rem;
     font: inherit; color: var(--color-text); background: var(--color-card);
-    border: 1px solid #8a8fa3; border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm);
     transition: border-color var(--duration-1), box-shadow var(--duration-1);
   }
   textarea { resize: vertical; min-height: 7rem; }
@@ -465,7 +465,7 @@ const showDevNotice = import.meta.env.DEV && !demoForm.endpoint;
   .success { display: grid; gap: var(--space-3); justify-items: start; padding-block: var(--space-3); }
   .success[hidden] { display: none; }
   .success__icon { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--color-success-soft); color: var(--color-success); }
-  .success h2 { font-size: var(--text-h3); line-height: var(--lh-h3); margin: 0; }
+  .success h2 { font-family: var(--font-display); font-size: var(--text-h3); line-height: var(--lh-h3); font-weight: 800; margin: 0; }
   .success h2:focus { outline: none; }
   .success h2:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; }
   .success p { margin: 0; color: var(--color-muted); max-width: 34rem; }

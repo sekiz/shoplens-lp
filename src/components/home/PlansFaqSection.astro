@@ -49,11 +49,11 @@ const p = home.plans;
   details[open] {
     background: var(--color-card);
     border-bottom-color: transparent;
-    box-shadow: var(--shadow-card);
+    box-shadow: var(--shadow-card), 0 0 0 1px var(--color-border);
   }
   summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-4) 0; min-height: 2.75rem; }
   summary::-webkit-details-marker { display: none; }
-  .plans__q { font-size: var(--text-lead); line-height: var(--lh-lead); font-weight: 700; letter-spacing: -.01em; }
+  .plans__q { font-family: var(--font-display); font-size: var(--text-lead); line-height: var(--lh-lead); font-weight: 700; letter-spacing: -.015em; }
   .plans__icon { flex: none; width: 1.25rem; height: 1.25rem; position: relative; transition: color var(--duration-1) var(--ease-out); }
   .plans__icon::before, .plans__icon::after { content: ''; position: absolute; left: 0; right: 0; top: calc(50% - 1px); height: 2px; background: currentColor; transition: transform var(--duration-2) var(--ease-out); }
   .plans__icon::after { transform: rotate(90deg); }

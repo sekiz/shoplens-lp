@@ -110,7 +110,7 @@ const node = blogNode(Astro.site!, b.seo.title, b.seo.description, posts.map((p)
 <style>
   .kicker { color: var(--color-brand-strong); font-weight: 700; font-size: var(--text-lead); margin-bottom: var(--space-3); }
   .bhero { padding-block: var(--space-6) var(--space-4); }
-  h1 { font-size: clamp(2.25rem, 1.5rem + 2.8vw, 3.75rem); line-height: 1.07; font-weight: 800; letter-spacing: -.035em; margin-bottom: var(--space-3); }
+  h1 { font-family: var(--font-display); font-size: clamp(2.25rem, 1.5rem + 2.8vw, 3.75rem); line-height: 1.07; font-weight: 800; letter-spacing: -.035em; margin-bottom: var(--space-3); }
   .bhero__intro { font-size: var(--text-lead); line-height: var(--lh-lead); max-width: 42rem; margin: 0; }
 
   .blist { padding-block: var(--space-4) var(--space-6); }
@@ -166,7 +166,7 @@ const node = blogNode(Astro.site!, b.seo.title, b.seo.description, posts.map((p)
   .post__lead-img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform var(--duration-2) var(--ease-out); }
   .post--lead:hover .post__lead-img, .post--lead:focus-within .post__lead-img { transform: scale(1.03); }
 
-  .post h2 { margin: 0; font-size: var(--text-h3); line-height: var(--lh-h3); letter-spacing: -.02em; }
+  .post h2 { font-family: var(--font-display); margin: 0; font-size: var(--text-h3); line-height: var(--lh-h3); letter-spacing: -.02em; }
   .post h2 a { text-decoration: none; }
   /* Kartın tamamı tıklanabilir; bağlantı adı başlıktır */
   .post h2 a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }

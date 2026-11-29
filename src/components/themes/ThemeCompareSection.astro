@@ -1,0 +1,146 @@
+---
+/**
+ * "Vitrinine özel bir bölüm ekle." — Koyu lacivert zeminde yan yana
+ * Mevcut vitrin vs. Geliştirme önizlemesi (özel "Uyumlu parçalar" bölümüyle).
+ */
+import { Image } from 'astro:assets';
+import modelImg from '@/assets/home/kis-koleksiyonu-portre.png';
+import coatImg from '@/assets/home/yun-palto.png';
+import sweaterImg from '@/assets/home/aktarim-kazak.png';
+import scarfImg from '@/assets/home/aktarim-atki.png';
+---
+<section class="tcomp" aria-labelledby="tcomp-baslik">
+  <div class="container">
+    <div class="tcomp__head" data-reveal>
+      <h2 id="tcomp-baslik">Vitrinine özel bir bölüm ekle.</h2>
+      <p>MCP ve CLI ile geliştirme kopyasında çalış. Onayladığında yayınla.</p>
+    </div>
+
+    <div class="splitwin" data-reveal style="--reveal-delay: 90ms">
+      <!-- Sol: Mevcut vitrin -->
+      <div class="pane pane--before">
+        <div class="pane__top" aria-hidden="true">
+          <span class="pane__brand">ATKI</span>
+          <span class="pane__icons">○ ○</span>
+        </div>
+        <div class="pane__body">
+          <span class="pane__pill">Mevcut vitrin</span>
+          <div class="pane__pdp">
+            <Image src={modelImg} alt="ATKI mevcut ürün sayfası görünümü" widths={[320, 480]} sizes="(min-width: 64rem) 24vw, 90vw" loading="lazy" class="pane__img" />
+            <div class="pane__info">
+              <p class="pane__title">Kahverengi Yün Palto</p>
+              <p class="pane__price">₺3.250</p>
+              <div class="pane__sizes" aria-hidden="true"><span>XS</span><span>S</span><span class="is-on">M</span><span>L</span></div>
+              <span class="pane__btn" aria-hidden="true">Sepete Ekle</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sağ: Geliştirme önizlemesi -->
+      <div class="pane pane--after">
+        <div class="pane__top" aria-hidden="true">
+          <span class="pane__brand">ATKI</span>
+          <span class="pane__icons">○ ○</span>
+        </div>
+        <div class="pane__body">
+          <span class="pane__pill pane__pill--accent">Geliştirme önizlemesi</span>
+          <div class="pane__pdp">
+            <Image src={modelImg} alt="ATKI geliştirme önizlemesinde eklenen Uyumlu parçalar bölümü" widths={[320, 480]} sizes="(min-width: 64rem) 24vw, 90vw" loading="lazy" class="pane__img" />
+            <div class="pane__info">
+              <p class="pane__title">Kahverengi Yün Palto</p>
+              <p class="pane__price">₺3.250</p>
+              <div class="pane__sizes" aria-hidden="true"><span>XS</span><span>S</span><span class="is-on">M</span><span>L</span></div>
+              <span class="pane__btn" aria-hidden="true">Sepete Ekle</span>
+
+              <div class="upsell">
+                <p class="upsell__head">Uyumlu parçalar</p>
+                <div class="upsell__grid">
+                  <div><Image src={sweaterImg} alt="" width={72} loading="lazy" /><span>Triko Kazak</span></div>
+                  <div><Image src={scarfImg} alt="" width={72} loading="lazy" /><span>Kaşmir Atkı</span></div>
+                  <div><Image src={coatImg} alt="" width={72} loading="lazy" /><span>Yün Palto</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="tcomp__foot" data-reveal>
+      <a href="/tr/temalar/ozel-tema/">Özel tema geliştirmeyi incele <span aria-hidden="true">↗</span></a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .tcomp {
+    background-color: var(--color-night);
+    background-image:
+      radial-gradient(45% 55% at 75% 15%, rgb(255 70 12 / .14), transparent 70%),
+      radial-gradient(rgb(255 255 255 / .05) 1px, transparent 1px);
+    background-size: auto, 28px 28px;
+    color: #fff;
+    padding-block: var(--section-y);
+  }
+  .tcomp__head { margin-bottom: var(--space-5); }
+  .tcomp__head h2 { margin-bottom: var(--space-2); }
+  .tcomp__head p { margin: 0; font-size: var(--text-lead); line-height: var(--lh-lead); color: #cfd4e6; }
+
+  .splitwin {
+    display: grid; border-radius: var(--radius-lg); overflow: hidden;
+    border: 1px solid rgb(255 255 255 / .14);
+    box-shadow: var(--shadow-dark);
+  }
+  @media (min-width: 64rem) {
+    .splitwin { grid-template-columns: 1fr 1fr; }
+    .pane--after { border-left: 3px solid var(--color-brand); }
+  }
+  @media (max-width: 63.99rem) {
+    .pane--after { border-top: 3px solid var(--color-brand); }
+  }
+
+  .pane { background: var(--color-bg); color: var(--color-text); display: grid; grid-template-rows: auto 1fr; }
+  .pane__top {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: .65rem 1.25rem; background: #0e1430; color: #fff;
+    font-size: .8125rem; letter-spacing: .22em; font-weight: 700;
+  }
+  .pane__icons { letter-spacing: .3em; opacity: .6; }
+  .pane__body { padding: clamp(1rem, 2.5vw, 1.5rem); display: grid; gap: 1rem; align-content: start; }
+  .pane__pill {
+    justify-self: start; padding: .2rem .75rem; border-radius: var(--radius-pill);
+    background: var(--color-surface); color: var(--color-muted); font-size: .75rem; font-weight: 700;
+  }
+  .pane__pill--accent { background: var(--color-brand-soft); color: var(--color-brand-strong); }
+
+  .pane__pdp { display: grid; gap: 1rem; align-items: start; }
+  @media (min-width: 36rem) { .pane__pdp { grid-template-columns: 1fr 1.05fr; } }
+  .pane__img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 18%; border-radius: var(--radius-ctl); display: block; }
+  .pane__info { display: grid; gap: .5rem; }
+  .pane__info p { margin: 0; }
+  .pane__title { font-weight: 800; font-size: 1.125rem; letter-spacing: -.02em; }
+  .pane__price { font-weight: 700; color: var(--color-muted); }
+  .pane__sizes { display: flex; gap: .35rem; font-size: .75rem; font-weight: 700; }
+  .pane__sizes span { padding: .3rem .55rem; border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm); background: #fff; }
+  .pane__sizes span.is-on { background: var(--color-night); color: #fff; border-color: var(--color-night); }
+  .pane__btn { display: block; text-align: center; padding: .55rem .8rem; background: var(--color-night); color: #fff; border-radius: var(--radius-sm); font-size: .8125rem; font-weight: 700; margin-top: .2rem; }
+
+  .upsell {
+    margin-top: .6rem; padding: .75rem; border-radius: var(--radius-ctl);
+    background: #fff; border: 1px solid var(--color-brand);
+    box-shadow: 0 8px 20px rgb(255 70 12 / .12);
+  }
+  .upsell__head { font-size: .75rem; font-weight: 800; color: var(--color-brand-strong); margin-bottom: .5rem !important; }
+  .upsell__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .45rem; }
+  .upsell__grid div { display: grid; gap: .25rem; text-align: center; }
+  .upsell__grid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-sm); }
+  .upsell__grid span { font-size: .6875rem; color: var(--color-muted); font-weight: 600; line-height: 1.15; }
+
+  .tcomp__foot { margin: var(--space-4) 0 0; }
+  .tcomp__foot a {
+    color: #fff; font-weight: 700; font-size: 1.0625rem;
+    text-decoration: underline; text-decoration-color: var(--color-brand);
+    text-decoration-thickness: 2px; text-underline-offset: .35em;
+  }
+</style>

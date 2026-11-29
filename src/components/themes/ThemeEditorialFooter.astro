@@ -1,0 +1,137 @@
+---
+/**
+ * Tema sayfası editoryal SSS ("Temalar hakkında" + sol referans kılavuzu fotoğrafı)
+ * ve atölye kapanış bandı ("Kendi koleksiyonunla görelim.").
+ */
+import { Image } from 'astro:assets';
+import kilavuzImg from '@/assets/visuals/tema-kilavuz.jpg';
+import kapanisImg from '@/assets/visuals/tema-kapanis.jpg';
+import type { LinkItem } from '@/data/content/schema';
+import { isExternal, primaryCta } from '@/lib/cta';
+
+interface Props {
+  faq: { q: string; a: string }[];
+  related: LinkItem[];
+  closingTitle: string;
+}
+const { faq, related, closingTitle } = Astro.props;
+const cta = primaryCta();
+const ext = (href: string) => (isExternal(href) ? { rel: 'noopener', target: '_blank' } : {});
+---
+<section class="efaq" aria-labelledby="sss-baslik">
+  <div class="container efaq__grid">
+    <figure class="efaq__art" data-reveal>
+      <Image src={kilavuzImg} alt="Tema referans kılavuzu defteri" widths={[320, 480]} sizes="(min-width: 64rem) 22vw, 100vw" loading="lazy" class="efaq__img" />
+    </figure>
+
+    <div class="efaq__content" data-reveal style="--reveal-delay: 80ms">
+      <h2 id="sss-baslik">Temalar hakkında</h2>
+      <div class="efaq__list">
+        {faq.map((f, i) => (
+          <details open={i === 0}>
+            <summary><span class="efaq__q">{f.q}</span><span class="efaq__chev" aria-hidden="true"></span></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+
+      {related.length > 0 && (
+        <ul class="efaq__links" aria-label="İlgili sayfalar">
+          {related.map((r) => (
+            <li>
+              <a href={r.href} {...ext(r.href)}>{r.label} <span aria-hidden="true">↗</span></a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </div>
+</section>
+
+<section class="atelier" aria-labelledby="atelier-baslik">
+  <div class="atelier__bg" aria-hidden="true">
+    <Image src={kapanisImg} alt="" widths={[640, 960]} sizes="(min-width: 64rem) 62vw, 100vw" loading="lazy" class="atelier__img" />
+  </div>
+  <div class="container atelier__inner" data-reveal>
+    <h2 id="atelier-baslik">{closingTitle}</h2>
+    <a class="atelier__btn" href={cta.href}>{cta.label} <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+
+<style>
+  .efaq { padding-block: var(--section-y); background: var(--color-bg); border-top: 1px solid var(--color-border); }
+  .efaq__grid { display: grid; gap: var(--space-5); align-items: stretch; }
+  @media (min-width: 64rem) {
+    .efaq__grid { grid-template-columns: 16rem minmax(0, 1fr); gap: var(--space-6); }
+  }
+  .efaq__art {
+    margin: 0; border-radius: var(--radius-lg); overflow: hidden;
+    border: 1px solid var(--color-border); box-shadow: var(--shadow-card);
+  }
+  @media (max-width: 63.99rem) { .efaq__art { display: none; } }
+  .efaq__img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .efaq__content { min-width: 0; }
+  .efaq__content h2 { margin-bottom: var(--space-4); }
+  .efaq__list { border-top: 1px solid var(--color-border); }
+  details { border-bottom: 1px solid var(--color-border); }
+  summary {
+    cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;
+    gap: var(--space-3); padding: var(--space-4) 0; min-height: 2.75rem;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .efaq__q { font-size: var(--text-lead); line-height: var(--lh-lead); font-weight: 700; letter-spacing: -.01em; }
+  .efaq__chev {
+    flex: none; width: .6rem; height: .6rem;
+    border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+    transform: rotate(45deg); transition: transform var(--duration-1) var(--ease-out), color var(--duration-1);
+  }
+  details[open] .efaq__chev { transform: rotate(-135deg); color: var(--color-brand); }
+  details p { color: var(--color-muted); padding-bottom: var(--space-4); margin: 0; max-width: 44rem; }
+
+  .efaq__links {
+    list-style: none; margin: var(--space-5) 0 0; padding: 0;
+    display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5);
+  }
+  .efaq__links a {
+    font-weight: 600; font-size: 1rem; color: var(--color-text);
+    text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 1px;
+    transition: color var(--duration-1);
+  }
+  .efaq__links a:hover { color: var(--color-brand-strong); text-decoration-thickness: 2px; }
+
+  /* Atölye Kapanış Bandı */
+  .atelier {
+    position: relative; overflow: hidden; isolation: isolate;
+    background: #060b1f; color: #fff;
+    padding-block: clamp(4.5rem, 8vw, 7rem);
+  }
+  .atelier__bg {
+    position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    display: flex; justify-content: flex-end;
+  }
+  .atelier__bg::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(96deg, #060b1f 0%, #060b1f 34%, rgb(6 11 31 / .72) 52%, rgb(6 11 31 / .18) 100%);
+  }
+  .atelier__img { height: 100%; width: 66%; object-fit: cover; object-position: center; }
+  @media (max-width: 63.99rem) {
+    .atelier__img { width: 100%; opacity: .38; }
+    .atelier__bg::after { background: linear-gradient(180deg, rgb(6 11 31 / .78), #060b1f); }
+  }
+  .atelier__inner { position: relative; z-index: 1; }
+  .atelier h2 {
+    font-size: clamp(2.25rem, 1.4rem + 3vw, 3.75rem);
+    line-height: 1.08; font-weight: 800; letter-spacing: -.035em;
+    max-width: 14ch; margin-bottom: var(--space-5);
+  }
+  .atelier__btn {
+    display: inline-flex; align-items: center; gap: .6rem;
+    min-height: 3.5rem; padding: 0 1.75rem;
+    background: var(--color-bg); color: var(--color-night);
+    border-radius: var(--radius-ctl); font-weight: 800; font-size: 1.125rem; text-decoration: none;
+    box-shadow: 0 10px 28px -6px rgb(0 0 0 / .5);
+    transition: background-color var(--duration-1), transform var(--duration-1) var(--ease-out);
+  }
+  .atelier__btn:hover { background: #fff; transform: translateY(-2px); }
+</style>

@@ -175,7 +175,7 @@ import coatImg from '@/assets/home/yun-palto.png';
 
   .sp__body { overflow-y: auto; padding: clamp(1rem, 3vw, 2rem); }
   .sp__head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); margin-bottom: var(--space-4); }
-  .sp__head h2 { font-size: 1.75rem; line-height: 2.125rem; margin: 0 0 .25rem; outline-offset: 4px; }
+  .sp__head h2 { font-family: var(--font-display); font-size: 1.75rem; line-height: 2.125rem; margin: 0 0 .25rem; outline-offset: 4px; }
   .sp__head p { margin: 0; color: var(--color-muted); max-width: 36rem; }
   .sp__period { flex: none; padding: .4rem .8rem; background: var(--color-night); color: #fff !important; border-radius: var(--radius-sm); font-weight: 600; }
 
@@ -184,13 +184,13 @@ import coatImg from '@/assets/home/yun-palto.png';
   .sp__kpi, .sp__card { background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius); padding: 1rem; }
   .sp__kpi dt { color: var(--color-muted); }
   .sp__kpi dd { margin: .25rem 0 0; display: grid; gap: .15rem; }
-  .sp__kpi strong { font-size: 1.5rem; line-height: 1.875rem; letter-spacing: -.02em; }
+  .sp__kpi strong { font-family: var(--font-display); font-variant-numeric: tabular-nums; font-size: 1.5rem; line-height: 1.875rem; letter-spacing: -.02em; }
   .sp__kpi span { font-size: .75rem; color: var(--color-subtle); }
   .sp__kpi span.up { color: var(--color-success); }
 
   .sp__cols { display: grid; gap: .75rem; }
   @media (min-width: 48rem) { .sp__cols { grid-template-columns: 1.15fr 1fr; } }
-  .sp__card h3 { font-size: 1rem; line-height: 1.5rem; margin: 0 0 .75rem; letter-spacing: 0; }
+  .sp__card h3 { font-family: var(--font-display); font-size: 1rem; line-height: 1.5rem; margin: 0 0 .75rem; letter-spacing: 0; }
   .sp__orders { list-style: none; margin: 0; padding: 0; }
   .sp__order {
     width: 100%; display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: .75rem; text-align: left;
@@ -219,13 +219,13 @@ import coatImg from '@/assets/home/yun-palto.png';
   .sp__item p { margin: 0; }
   .sp__item-name { font-size: 1.125rem; line-height: 1.5rem; font-weight: 700; }
   .sp__item-meta { color: var(--color-muted); }
-  .sp__item-price { font-weight: 700; margin-top: .5rem !important; }
+  .sp__item-price { font-family: var(--font-display); font-variant-numeric: tabular-nums; font-weight: 700; margin-top: .5rem !important; }
   .sp__totals { margin: 1rem 0 0; display: grid; gap: .5rem; border-top: 1px solid var(--color-border); padding-top: .75rem; }
   .sp__totals div { display: flex; justify-content: space-between; }
-  .sp__totals dt { color: var(--color-muted); } .sp__totals dd { margin: 0; font-weight: 700; }
+  .sp__totals dt { color: var(--color-muted); } .sp__totals dd { margin: 0; font-family: var(--font-display); font-variant-numeric: tabular-nums; font-weight: 700; }
   .sp__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: .25rem; }
   .sp__steps li { display: grid; grid-template-columns: 2rem 3.25rem 1fr; align-items: center; gap: .5rem; padding: .6rem .5rem; border-radius: var(--radius-ctl); }
-  .sp__steps li.current { background: var(--color-warning-soft); box-shadow: inset 3px 0 0 var(--color-brand); font-weight: 700; }
+  .sp__steps li.current { background: var(--color-brand-soft); box-shadow: inset 3px 0 0 var(--color-brand); font-weight: 700; }
   .sp__check { width: 1.6rem; height: 1.6rem; border-radius: 50%; background: #56603f; color: #fff; display: grid; place-items: center; }
   .current .sp__check { background: var(--color-brand); }
   .sp__check svg { width: 1rem; height: 1rem; stroke-width: 3; }
