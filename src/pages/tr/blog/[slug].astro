@@ -35,25 +35,29 @@ const node = blogPostingNode(Astro.site!, new URL(path, Astro.site), { ...d, wor
 <BaseLayout seo={{ title: `${d.title} | ShopiLens`, description: d.description }} crumbs={crumbs} faq={d.faq} extraNodes={[node]} ogType="article">
   <article class="article">
     <header class="ahead">
-      <div class:list={['container', hasToc ? 'article-head' : 'narrow']}>
+      <div class="container">
         <nav class="breadcrumb" aria-label="Sayfa yolu"><a href="/tr/">Ana sayfa</a><span aria-hidden="true">/</span><a href={b.path}>{b.title}</a></nav>
-        <p class="kicker">{d.category}</p>
-        <h1>{d.title}</h1>
-        <p class="ahead__meta">
-          <span>{b.author}</span>
-          <time datetime={d.pubDate.toISOString()}>{formatDate(d.pubDate)}</time>
-          {d.updatedDate && <span>Güncelleme: <time datetime={d.updatedDate.toISOString()}>{formatDate(d.updatedDate)}</time></span>}
-          <span>{minutes} dk okuma</span>
-        </p>
+        <div class:list={['ahead__spread', { 'ahead__spread--illustrated': cover }]}>
+          <div class="ahead__copy">
+            <p class="editorial-label">{d.category}</p>
+            <h1>{d.title}</h1>
+            <p class="ahead__meta">
+              <span>{b.author}</span>
+              <time datetime={d.pubDate.toISOString()}>{formatDate(d.pubDate)}</time>
+              {d.updatedDate && <span>Güncelleme: <time datetime={d.updatedDate.toISOString()}>{formatDate(d.updatedDate)}</time></span>}
+              <span>{minutes} dk okuma</span>
+            </p>
+          </div>
+          {cover && (
+            <figure class="acover">
+              <Image src={cover.src} alt={cover.alt} widths={[480, 720, 960]} sizes="(min-width: 55rem) 40vw, 100vw" loading="eager" fetchpriority="high" class="acover__img" />
+            </figure>
+          )}
+        </div>
       </div>
     </header>
 
     <div class:list={['container', hasToc ? 'article-layout' : 'narrow']}>
-      {cover && (
-        <figure class="acover">
-          <Image src={cover.src} alt={cover.alt} widths={[640, 960, 1280]} sizes="(min-width: 75rem) 46rem, 100vw" loading="eager" fetchpriority="high" class="acover__img" />
-        </figure>
-      )}
       <aside class="tldr" aria-labelledby="kisaca">
         <h2 id="kisaca">Kısaca</h2>
         <p>{d.summary}</p>
@@ -164,71 +168,35 @@ const node = blogPostingNode(Astro.site!, new URL(path, Astro.site), { ...d, wor
 </script>
 
 <style>
-  .narrow, .article-head, .article-layout { max-width: calc(46rem + 2 * var(--gutter)); }
+  .narrow, .article-layout { max-width: calc(44rem + 2 * var(--gutter)); }
   .article-body { min-width: 0; }
-
-  .acover {
-    margin: 0 0 var(--space-4); border-radius: var(--radius-lg); overflow: hidden;
-    background: var(--color-surface); border: 1px solid var(--color-border);
-    box-shadow: var(--surface-highlight), var(--shadow-elevated);
-  }
-  .acover__img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
-
-  @media (min-width: 75rem) {
-    .article-head, .article-layout { max-width: calc(66rem + 2 * var(--gutter)); }
-    .article-head > * { max-width: 46rem; }
-    .article-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 46rem) 16rem;
-      column-gap: var(--space-6);
-      align-items: start;
-    }
-    .article-layout > .acover { grid-column: 1; grid-row: 1; }
-    .article-layout > .tldr { grid-column: 1; grid-row: 2; }
-    .article-layout > .article-body { grid-column: 1; grid-row: 3; }
-    .article-layout > .toc {
-      grid-column: 2;
-      grid-row: 1 / span 3;
-      position: sticky;
-      top: calc(var(--header-height) + var(--space-5));
-      align-self: start;
-      margin-bottom: 0;
-    }
-  }
-
+  .ahead { padding-block: var(--space-4) clamp(2.25rem, 5vw, 4.5rem); }
   .breadcrumb { display: flex; gap: var(--space-2); font-size: var(--text-sm); color: var(--color-muted); margin-bottom: var(--space-4); }
-  .breadcrumb a { text-decoration: none; } .breadcrumb a:hover { text-decoration: underline; }
-  .kicker { color: var(--color-brand-strong); font-weight: 700; font-size: var(--text-lead); margin-bottom: var(--space-3); }
-  .ahead { padding-block: var(--space-5) var(--space-4); }
-  h1 { font-family: var(--font-display); font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem); line-height: 1.1; font-weight: 800; letter-spacing: -.035em; margin-bottom: var(--space-4); }
-  .ahead__meta { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; margin: 0; font-size: var(--text-ui); color: var(--color-muted); }
-  .ahead__meta span:first-child { font-weight: 700; color: var(--color-text); }
+  .breadcrumb a { text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+  .ahead__spread { display: grid; align-items: center; gap: var(--space-4); border-block: 1px solid var(--color-border); padding-block: var(--space-4); }
+  .ahead__copy { min-width: 0; }
+  h1 { max-width: 22ch; font-size: var(--text-page-title); line-height: var(--lh-page-title); font-weight: var(--weight-heading); letter-spacing: var(--tracking-heading); overflow-wrap: break-word; margin-bottom: var(--space-4); }
+  .ahead__meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1rem; margin: 0; font-size: var(--text-ui); color: var(--color-muted); }
+  .ahead__meta span:first-child { font-weight: 650; color: var(--color-text); }
+  .acover { margin: 0; background: var(--color-surface); }
+  .acover__img { display: block; width: 100%; aspect-ratio: 3 / 2; height: auto; object-fit: cover; }
 
-  .tldr {
-    background-color: var(--color-night);
-    background-image: radial-gradient(rgb(255 255 255 / .055) 1px, transparent 1px);
-    background-size: 28px 28px;
-    color: #fff;
-    border: 1px solid rgb(255 255 255 / .08);
-    border-radius: var(--radius-lg);
-    padding: clamp(1.25rem, 3vw, 2rem);
-    margin-bottom: var(--space-4);
-    box-shadow: var(--surface-highlight-dark), var(--shadow-dark);
+  @media (min-width: 55rem) {
+    .ahead__spread--illustrated { grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 5rem); }
   }
-  .tldr h2 { font-family: var(--font-display); font-size: var(--text-ui); line-height: var(--lh-ui); letter-spacing: .08em; text-transform: uppercase; color: #ff8a5c; margin-bottom: var(--space-2); }
+  @media (min-width: 68rem) {
+    .article-layout { max-width: calc(66rem + 2 * var(--gutter)); display: grid; grid-template-columns: minmax(0, 44rem) minmax(13rem, 17rem); gap: 0 clamp(2rem, 4vw, 5rem); align-items: start; }
+    .article-layout > .tldr, .article-layout > .article-body { grid-column: 1; }
+    .article-layout > .toc { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: calc(var(--header-height) + var(--space-4)); margin-bottom: 0; }
+  }
+
+  .tldr { border-top: 2px solid var(--color-text); padding: var(--space-4) 0; }
+  .tldr h2 { font: 600 .8rem/1.4 var(--font-mono); letter-spacing: .07em; text-transform: uppercase; color: var(--color-brand-strong); margin-bottom: var(--space-3); }
   .tldr p { font-size: var(--text-lead); line-height: var(--lh-lead); margin-bottom: var(--space-3); }
-  .tldr ul { list-style: none; margin: 0; padding: var(--space-3) 0 0; border-top: 1px solid rgb(255 255 255 / .18); display: grid; gap: .6rem; }
-  .tldr li { position: relative; padding-left: 1.75rem; color: #e6e8f0; }
-  .tldr li::before { content: ''; position: absolute; left: .1rem; top: .4em; width: .95rem; height: .5rem; border-left: 3px solid var(--color-brand); border-bottom: 3px solid var(--color-brand); transform: rotate(-45deg); }
-
-  .toc {
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    padding: var(--space-4);
-    margin-bottom: var(--space-5);
-    background: var(--color-card);
-    box-shadow: var(--surface-highlight), var(--shadow-card);
-  }
+  .tldr ul { margin: 0; padding: var(--space-3) 0 0 1.25rem; border-top: 1px solid var(--color-border); display: grid; gap: .55rem; color: var(--color-muted); }
+  .tldr li::marker { color: var(--color-brand-strong); }
+  .toc { padding: var(--space-4) 0; border-top: 1px solid var(--color-text); margin-bottom: var(--space-4); }
   .toc h2 {
     font-family: var(--font-display);
     font-size: var(--text-ui);
@@ -266,7 +234,7 @@ const node = blogPostingNode(Astro.site!, new URL(path, Astro.site), { ...d, wor
 
   /* Markdown gövdesi */
   .prose { font-size: var(--text-body); line-height: 1.75; }
-  .prose :global(h2) { font-family: var(--font-display); font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); line-height: 1.2; font-weight: 800; letter-spacing: -.025em; margin: var(--space-6) 0 var(--space-3); scroll-margin-top: calc(var(--header-height) + 1rem); }
+  .prose :global(h2) { font-family: var(--font-display); font-size: var(--text-h2); line-height: var(--lh-h2); font-weight: var(--weight-heading); letter-spacing: var(--tracking-heading); margin: var(--space-6) 0 var(--space-3); scroll-margin-top: calc(var(--header-height) + 1rem); }
   .prose :global(h3) { font-family: var(--font-display); font-size: var(--text-h3); line-height: var(--lh-h3); margin: var(--space-5) 0 var(--space-2); scroll-margin-top: calc(var(--header-height) + 1rem); }
   .prose :global(p) { margin: 0 0 var(--space-3); }
   .prose :global(a) { color: var(--color-brand-strong); font-weight: 600; text-underline-offset: .25em; }
@@ -284,7 +252,7 @@ const node = blogPostingNode(Astro.site!, new URL(path, Astro.site), { ...d, wor
   .prose :global(tbody tr:last-child td) { border-bottom: 0; }
 
   .afaq { margin-top: var(--space-6); border-top: 1px solid var(--color-text); padding-top: var(--space-4); }
-  .afaq h2, .arelated h2 { font-family: var(--font-display); font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); line-height: 1.2; font-weight: 800; letter-spacing: -.025em; }
+  .afaq h2, .arelated h2 { font-family: var(--font-display); font-size: var(--text-h2); line-height: var(--lh-h2); font-weight: var(--weight-heading); letter-spacing: var(--tracking-heading); }
   .afaq__list { border-top: 1px solid var(--color-border); transition: border-color var(--duration-1) var(--ease-out); }
   .afaq__list:has(> details:first-child[open]) { border-top-color: transparent; }
   details {
@@ -334,26 +302,10 @@ const node = blogPostingNode(Astro.site!, new URL(path, Astro.site), { ...d, wor
   .tags li { font-size: var(--text-ui); color: var(--color-muted); background: var(--color-surface); padding: .25rem .75rem; border-radius: var(--radius-pill); }
 
   .more { background: var(--color-surface); padding-block: var(--space-6); }
-  .more h2 { font-family: var(--font-display); font-weight: 800; letter-spacing: -.03em; margin-bottom: var(--space-4); }
+  .more h2 { font-family: var(--font-display); font-weight: var(--weight-heading); letter-spacing: var(--tracking-heading); margin-bottom: var(--space-4); }
   .more__grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--grid-gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
-  .mcard {
-    position: relative;
-    height: 100%;
-    display: grid;
-    align-content: start;
-    gap: var(--space-2);
-    padding: var(--space-4);
-    background: var(--color-card);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--surface-highlight), var(--shadow-card);
-    transition: border-color var(--duration-1) var(--ease-out), box-shadow var(--duration-2) var(--ease-out), transform var(--duration-2) var(--ease-out);
-  }
-  .mcard:hover, .mcard:focus-within {
-    border-color: var(--color-text);
-    box-shadow: var(--surface-highlight), var(--shadow-elevated);
-    transform: translateY(-2px);
-  }
+  .mcard { position: relative; display: grid; align-content: start; gap: var(--space-2); height: 100%; padding-block: var(--space-4); border-top: 1px solid var(--color-text); }
+  .mcard:is(:hover, :focus-within) h3 { text-decoration: underline; text-decoration-color: var(--color-brand); text-underline-offset: .15em; }
   .mcard h3 { font-family: var(--font-display); margin: 0; font-size: var(--text-h3); line-height: var(--lh-h3); }
   .mcard h3 a { text-decoration: none; }
   .mcard h3 a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }

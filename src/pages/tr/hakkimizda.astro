@@ -7,6 +7,7 @@ import CtaBand from '@/components/CtaBand.astro';
 import EditorNote from '@/components/EditorNote.astro';
 import { about as a } from '@/data/pages/inner';
 import photo from '@/assets/pages/hakkimizda-paketleme.png';
+import acrylic from '@/assets/home/cta-akrilik.png';
 
 const crumbs = [{ name: 'Ana sayfa', path: '/tr/' }, { name: 'Hakkımızda', path: a.path }];
 const icons: Record<string, string> = {
@@ -17,12 +18,14 @@ const icons: Record<string, string> = {
 ---
 <BaseLayout seo={a.seo} crumbs={crumbs}>
   <section class="ahero" aria-labelledby="sayfa-baslik">
-    <div class="ahero__copy">
-      <p class="kicker">{a.hero.eyebrow}</p>
-      <h1 id="sayfa-baslik">{a.hero.title}</h1>
-      <p class="ahero__body">{a.hero.body}</p>
+    <div class="container ahero__spread">
+      <div class="ahero__copy">
+        <p class="editorial-label">{a.hero.eyebrow}</p>
+        <h1 id="sayfa-baslik">{a.hero.title}</h1>
+        <p class="ahero__body">{a.hero.body}</p>
+      </div>
+      <Image src={photo} alt={a.hero.imageAlt} widths={[585, 1170]} sizes="(min-width: 56rem) 50vw, 100vw" class="ahero__img" loading="eager" fetchpriority="high" />
     </div>
-    <Image src={photo} alt={a.hero.imageAlt} widths={[585, 1170]} sizes="(min-width: 64rem) 57vw, 100vw" class="ahero__img" loading="eager" />
   </section>
 
   <section class="why section" aria-labelledby="neden-baslik">
@@ -43,7 +46,7 @@ const icons: Record<string, string> = {
   </section>
 
   <section class="tech" aria-labelledby="altyapi-baslik">
-    <div class="tech__art" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="tech__art"><Image src={acrylic} alt="" widths={[480, 900]} sizes="(min-width: 64rem) 40vw, 100vw" loading="lazy" /></div>
     <div class="tech__body">
       <h2 id="altyapi-baslik">{a.tech.title}</h2>
       <p>{a.tech.body}</p>
@@ -56,37 +59,28 @@ const icons: Record<string, string> = {
 </BaseLayout>
 
 <style>
-  .kicker { color: var(--color-brand-strong); font-weight: 700; font-size: var(--text-lead); margin-bottom: var(--space-4); }
+  .ahero { padding-block: clamp(2rem, 5vw, 5rem); border-bottom: 1px solid var(--color-border); }
+  .ahero__spread { display: grid; gap: var(--space-4); align-items: center; }
+  .ahero__copy { max-width: 39rem; }
+  h1 { font-size: var(--text-page-title); line-height: var(--lh-page-title); font-weight: var(--weight-heading); letter-spacing: var(--tracking-heading); margin-bottom: var(--space-4); }
+  .ahero__body { font-size: var(--text-lead); line-height: var(--lh-lead); color: var(--color-muted); margin: 0; max-width: 31rem; }
+  .ahero__img { width: 100%; aspect-ratio: 6 / 5; height: auto; object-fit: cover; }
+  @media (min-width: 56rem) { .ahero__spread { grid-template-columns: minmax(0,.95fr) minmax(0,1.05fr); gap: clamp(2rem, 5vw, 5rem); } }
 
-  .ahero { display: grid; }
-  @media (min-width: 64rem) { .ahero { grid-template-columns: 43fr 57fr; min-height: 30rem; } }
-  .ahero__copy { padding: var(--space-6) var(--gutter); display: grid; align-content: center; max-width: 40rem; justify-self: end; width: 100%; }
-  @media (min-width: 64rem) { .ahero__copy { padding-right: var(--space-5); } }
-  h1 { font-size: clamp(2.5rem, 1.6rem + 3vw, 4rem); line-height: 1.05; font-weight: 800; letter-spacing: -.04em; margin-bottom: var(--space-4); }
-  .ahero__body { font-size: var(--text-lead); line-height: var(--lh-lead); margin: 0; max-width: 24rem; }
-  .ahero__img { width: 100%; height: 100%; object-fit: cover; max-height: 34rem; }
-
-  .why__top { display: grid; gap: var(--space-4); align-items: start; }
-  @media (min-width: 64rem) { .why__top { grid-template-columns: 1fr 1fr; gap: var(--space-6); } }
-  .why h2 { font-size: clamp(2.25rem, 1.4rem + 3vw, 3.75rem); line-height: 1.05; font-weight: 800; letter-spacing: -.04em; margin: 0; max-width: 8ch; }
-  .why__top p { font-size: clamp(1.125rem, 1rem + .6vw, 1.5rem); line-height: 1.4; margin: 0; }
-  .why__steps { list-style: none; margin: var(--space-6) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .why__steps li { position: relative; display: grid; justify-items: center; gap: var(--space-2); font-weight: 800; font-size: var(--text-lead); text-align: center; }
-  .why__steps svg { width: clamp(3rem, 8vw, 5rem); height: auto; aspect-ratio: 1; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
-  /* Adımlar arasındaki turuncu bağlantı çizgisi */
-  .why__steps li + li::before { content: ''; position: absolute; top: clamp(1.5rem, 4vw, 2.5rem); right: calc(50% + clamp(2.5rem, 6vw, 4.5rem)); width: calc(100% - clamp(5rem, 12vw, 9rem)); height: 3px; background: var(--color-brand); border-radius: 2px; }
+  .why__top { display: grid; gap: var(--space-4); align-items: baseline; }
+  .why h2, .tech h2 { font-size: var(--text-h2); line-height: var(--lh-h2); font-weight: var(--weight-heading); letter-spacing: var(--tracking-heading); }
+  .why h2 { margin: 0; }
+  .why__top p { font-size: var(--text-lead); line-height: var(--lh-lead); max-width: 36rem; margin: 0; }
+  .why__steps { list-style: none; margin: var(--space-5) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap); }
+  .why__steps li { display: grid; align-content: start; gap: .9rem; border-top: 1px solid var(--color-border-strong); padding-top: var(--space-3); font-size: var(--text-lead); font-weight: 600; }
+  .why__steps svg { width: clamp(2rem, 4vw, 3.5rem); aspect-ratio: 1; fill: none; stroke: var(--color-brand-strong); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (min-width: 56rem) { .why__top { grid-template-columns: .95fr 1.05fr; gap: clamp(2rem, 5vw, 5rem); } }
 
   .tech { display: grid; background: var(--color-night); color: #fff; overflow: hidden; }
-  @media (min-width: 64rem) { .tech { grid-template-columns: 1fr 1fr; min-height: 22rem; } }
-  .tech__body { padding: var(--space-6) var(--gutter); display: grid; align-content: center; justify-items: start; max-width: 42rem; }
-  .tech h2 { font-size: clamp(2.25rem, 1.4rem + 2.6vw, 3.5rem); line-height: 1.05; font-weight: 800; letter-spacing: -.035em; margin-bottom: var(--space-4); }
-  .tech p { font-size: var(--text-lead); line-height: var(--lh-lead); margin-bottom: var(--space-4); }
-  /* Akrilik levhalar (ajansın 3B görseli gelene kadar CSS) */
-  .tech__art { position: relative; min-height: 12rem; }
-  .tech__art span { position: absolute; left: -10%; width: 95%; height: 120%; transform: skewY(9deg); transform-origin: left top;
-    background: linear-gradient(180deg, #ff5a1f 0%, #e23a05 55%, #b82c02 100%); border-top: .5rem solid #ff9a66; border-right: .7rem solid #ff7a3a;
-    box-shadow: 1rem 0 2.5rem rgb(0 0 0 / .35); }
-  .tech__art span:nth-child(1) { top: 2%; }
-  .tech__art span:nth-child(2) { top: 34%; width: 66%; }
-  .tech__art span:nth-child(3) { top: 62%; width: 34%; }
+  .tech__body { padding: clamp(2rem, 6vw, 6rem) var(--gutter); display: grid; align-content: center; justify-items: start; max-width: 44rem; }
+  .tech h2 { margin-bottom: var(--space-3); }
+  .tech p { color: #d7d9e3; font-size: var(--text-lead); line-height: var(--lh-lead); margin-bottom: var(--space-4); }
+  .tech__art { min-width: 0; position: relative; min-height: 12rem; }
+  .tech__art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 54%; }
+  @media (min-width: 56rem) { .tech { grid-template-columns: 4fr 6fr; min-height: 22rem; } }
 </style>

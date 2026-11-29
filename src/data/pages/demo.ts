@@ -13,8 +13,7 @@ export const demoForm = {
   /**
    * Form hedefi (CRM / form hizmeti) ürün ve satış ekiplerinden gelecek.
    * null iken form "demo modunda" çalışır: doğrular ve başarı durumunu gösterir
-   * ama hiçbir yere veri GÖNDERMEZ. Bu modda yalnız geliştirme ortamında
-   * (import.meta.env.DEV) görünen bir uyarı gösterilir.
+   * ama hiçbir yere veri GÖNDERMEZ. Form ve sonuç ekranı önizleme durumunu belirtir.
    * Ayarlandığında alanlar JSON olarak POST edilir; 2xx dışındaki yanıtlar hata sayılır.
    */
   endpoint: null as string | null,
@@ -39,29 +38,29 @@ export const demoCrumbs: Crumb[] = [
 ];
 
 export const demoCopy = {
-  eyebrow: 'Demo',
-  h1: 'ShopiLens’i kendi ürünlerinle görelim.',
-  intro:
-    'Genel bir tanıtım sunumu yerine kendi ürün dosyan, satış kanalların ve tema hedefin üzerinden çalışma görüşmesi yapalım. Aktarım, entegrasyon kapsamı ve geçiş adımlarını somut olarak netleştirelim.',
-  topicsTitle: 'Görüşmede neleri birlikte çalışırız',
+  eyebrow: 'Demo görüşmesi',
+  h1: ['ShopiLens’i', 'kendi ürünlerinle keşfet.'],
+  intro: 'Kataloğundan bir ürün seçelim. Vitrininde nasıl göründüğüne, hangi kanallarda satıldığına ve sipariş geldiğinde ne olduğuna birlikte bakalım.',
+  topicsTitle: 'Görüşmede neler var?',
   topics: [
     {
-      title: 'Ürün dosyan ve aktarım önizlemesi',
-      body: 'Mevcut CSV veya XLSX dosyanı inceler; varyant, görsel, SKU eşleştirme ve hatalı satır kontrolünün nasıl işlediğini kendi kataloğun üzerinden konuşuruz.',
+      title: 'Ürün dosyandan kataloğa',
+      body: 'CSV veya Excel dosyandaki varyantları, görselleri ve ürün kodlarını aktarım önizlemesinde inceleyelim.',
     },
     {
-      title: 'Satış kanalların ve entegrasyon kapsamı',
-      body: 'Kendi sitenin yanında kullandığın pazaryeri, ödeme ve e-fatura sağlayıcılarının desteklenen işlemlerini ve aktarım yönünü tek tek netleştiririz.',
+      title: 'Satış kanalların',
+      body: 'Kullandığın pazaryeri, ödeme ve e-fatura bağlantılarının hangi işlemleri desteklediğine bakalım.',
     },
     {
-      title: 'Tema hedefin ve geçiş kontrol listesi',
-      body: 'Hazır temayla mı yoksa MCP ve CLI ile özel temayla mı ilerleyeceğini konuşur; mevcut mağazan varsa korunması gereken kayıtları ve adresleri birlikte listeleriz.',
+      title: 'Vitrinin ve geçiş planın',
+      body: 'Markana uygun tema seçeneklerini değerlendirelim. Mağazanı taşıyorsan korunacak kayıtları ve adresleri belirleyelim.',
     },
   ],
   formTitle: 'Demo talep formu',
-  formIntro: 'Zorunlu alanlar * ile işaretli.',
-  devNotice:
-    'Geliştirme notu: demoForm.endpoint tanımlı değil. Form demo modunda — doğrulama ve başarı durumu çalışır, veri gönderilmez.',
+  formIntro: '* Zorunlu alanlar',
+  contactTitle: 'İletişim bilgilerin',
+  storeTitle: 'Mağazan hakkında',
+  previewNote: 'Form önizleme modunda. Girdiğin bilgiler ekibe iletilmez.',
 };
 
 export const demoFields = {
@@ -82,8 +81,8 @@ export const demoFields = {
     ],
   },
   interest: {
-    label: 'Ne ile ilgileniyorsun?',
-    placeholder: 'Seç',
+    label: 'Görüşmede neye odaklanalım?',
+    placeholder: 'Konu seç',
     options: [
       { value: 'new-store', label: 'Yeni mağaza açmak' },
       { value: 'migrate', label: 'Mevcut mağazamı taşımak' },
@@ -91,7 +90,7 @@ export const demoFields = {
       { value: 'agency', label: 'Ajans veya geliştirici olarak tema geliştirmek' },
     ],
   },
-  message: { label: 'Mesaj', hint: 'İsteğe bağlı. Görüşmede özellikle konuşmak istediğin bir konu varsa yaz.' },
+  message: { label: 'Eklemek istediğin bir şey var mı?', hint: 'İsteğe bağlı' },
   consent: {
     before: 'Kişisel verilerimin demo talebim kapsamında işlenmesine ilişkin ',
     link: 'aydınlatma metnini',
@@ -117,6 +116,8 @@ export const demoMessages = {
 };
 
 export const demoSuccess = {
+  previewTitle: 'Önizleme tamamlandı.',
+  previewBody: 'Formu denedin. Bu önizlemede demo talebi oluşturulmadı.',
   title: 'Talebin bize ulaştı.',
   body: 'Teşekkürler. Ekibimiz paylaştığın kanal ve katalog bilgilerini inceleyip görüşmeyi planlamak için yazdığın e-posta adresinden sana ulaşacak. Görüşmeye kadar entegrasyon dizinini ve platform detaylarını inceleyebilirsin.',
   home: { label: 'Ana sayfaya dön', href: '/tr/' },

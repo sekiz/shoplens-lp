@@ -274,7 +274,7 @@ export const pages: PageContent[] = [
     closingTitle: 'Temanı kendi ürünlerinle konuşalım.',
     related: [
       {
-        label: 'Ajans partner programı',
+        label: 'Partner Programı',
         href: '/tr/ajanslar/',
         description: 'Müşterilerin için ShopiLens’te çalışan ajanslara yönelik program.',
       },
@@ -313,162 +313,71 @@ export const pages: PageContent[] = [
   /* ------------------------------------------------------------------ */
   {
     path: '/tr/ajanslar/',
-    eyebrow: 'Ajanslar',
-    navLabel: 'Partner programı',
+    eyebrow: 'Ajanslar ve geliştiriciler için',
+    navLabel: 'Partner Programı',
     seo: {
-      title: 'E-ticaret ajans partner programı | ShopiLens',
+      title: 'Partner Programı | ShopiLens',
       description:
         'Müşterilerin için MCP ve CLI ile geliştirme kopyasında özel tema geliştir, gerçek ürünlerle önizle ve onay sonrası yayınla. Partner programını incele.',
     },
-    h1: 'Müşterilerine kalıpları aşan vitrinler kur: ajans partner programı.',
-    intro:
-      'ShopiLens partner programı, müşterileri için özgün e-ticaret vitrinleri geliştiren ajanslar ve geliştiriciler içindir. MCP ve CLI ile geliştirme kopyasında çalışırsın, müşterin sonucu kendi ürünleriyle önizler; yayınlama ayrı bir onayla yapılır.',
-    secondaryCta: { label: 'Geliştirici dokümanlarını aç', href: DEV_DOCS },
+    h1: 'Partner Programı',
+    intro: 'Müşterilerin için ShopiLens üzerinde özel mağaza temaları geliştir. Tasarladığın vitrini kendi ürünleriyle görsünler, yayın kararını birlikte verin.',
+    secondaryCta: { label: 'Geliştirici dokümanları', href: DEV_DOCS },
     sections: [
       {
         type: 'cards',
-        title: 'Partner olarak neler yaparsın?',
-        intro: 'Ajans veya geliştirici olarak ShopiLens’te müşteri projelerini dar şablon kalıplarına sıkışmadan uçtan uca teslim edersin.',
+        title: 'Hangi projelerde birlikte çalışabiliriz?',
         items: [
           {
-            title: 'MCP ve CLI ile özel tema geliştir',
-            body: 'Hazır projeden veya boş şablondan başla. Müşterinin markasına özel bölümleri ve özgün sayfa yapılarını geliştirme kopyasında hazırla.',
-            link: { label: 'Özel tema ve MCP’yi incele', href: '/tr/temalar/ozel-tema/' },
+            title: 'Yeni bir mağaza',
+            body: 'Hazır bir temayla başla. Ana sayfayı ve koleksiyonları müşterinin markasına göre düzenle.',
+            link: { label: 'Tema galerisi', href: '/tr/temalar/' },
           },
           {
-            title: 'Müşterinin gerçek kataloğuyla onay al',
-            body: 'Tasarımı sahte verilerle değil, müşterinin gerçek ürünleriyle önizle. Yayınlama ayrı bir onay ve yetkiyle tamamlanır.',
+            title: 'Markaya özel bir vitrin',
+            body: 'MCP ve CLI araçlarıyla müşterine özgü bölümler ve sayfalar geliştir. Hazır projeyi veya boş şablonu temel alabilirsin.',
+            link: { label: 'Özel tema geliştirme', href: '/tr/temalar/ozel-tema/' },
           },
           {
-            title: 'Mevcut mağazanın geçişini planla',
-            body: 'Müşterin başka bir altyapıdan geliyorsa geçiş görüşmesinde ürün dosyasını, kullanılan kanalları ve korunması gereken kayıtları birlikte planlayalım.',
-            link: { label: 'Mağaza taşımayı incele', href: '/tr/magaza-tasima/' },
+            title: 'Mağaza taşıma',
+            body: 'Ürün dosyasını, korunacak sayfa adreslerini ve satış kanallarını müşterinle birlikte gözden geçir.',
+            link: { label: 'Mağaza taşıma süreci', href: '/tr/magaza-tasima/' },
           },
         ],
       },
       {
         type: 'steps',
-        title: 'Müşteri projesinde çalışma sırası.',
-        intro: 'Bir tema projesi geliştirme kopyasında dört net aşamada ilerler; yayınlama ayrı onayla son adımdır.',
+        title: 'Bir müşteri projesi nasıl ilerler?',
         items: [
-          {
-            title: 'Geliştirme kopyasını aç',
-            body: 'Temayı geliştirme kopyasında kur; tasarım ve kod değişikliklerini burada üret ve önizle.',
-          },
-          {
-            title: 'MCP ve CLI araçlarını bağla',
-            body: 'MCP, yapay zekâ destekli geliştirme aracını ShopiLens tema araçlarına bağlayan açık protokoldür; CLI komut satırından çalışılan geliştirici aracıdır. İkisiyle geliştirme kopyasında çalışırsın.',
-          },
-          {
-            title: 'Doğrula ve gerçek ürünlerle önizle',
-            body: 'Temayı doğrulamadan geçir. SEO denetimi başlık sırası, alternatif metin ve bağlantı adı eksiklerini gösterir; sonucu müşterinin gerçek ürünleriyle sun.',
-          },
-          {
-            title: 'Yayın için onay al',
-            body: 'Yayınlama ayrı bir onay ve yetki gerektirir. Onay sorumluluğunu proje başında müşterinle netleştir.',
-          },
-        ],
-      },
-      {
-        type: 'split',
-        title: 'Yayın yetkisi geliştirmeden ayrıdır.',
-        body: 'ShopiLens’te geliştirmek ile yayınlamak iki ayrı yetki adımıdır: geliştirme bir geliştirme kopyasında tamamlanır, yayınlama ayrı bir onay ve yetki gerektirir. Bu ayrım hem ajans ekibini hem de marka sahibini korur.',
-        bullets: [
-          'Değişiklik geliştirme kopyasında yapılır, doğrulanır ve SEO denetiminden geçer',
-          'Müşteri, yayından önce vitrini kendi gerçek ürünleriyle inceler',
-          'Yayın onayının kimde olacağını proje başında müşterinle netleştir',
-        ],
-      },
-      {
-        type: 'scope',
-        title: 'Kapsam ve sınırlar',
-        includedTitle: 'Bugün söyleyebildiklerimiz',
-        included: [
-          'Ajanslar ve geliştiriciler için partner programı vardır',
-          'Özel tema MCP ve CLI araçlarıyla, geliştirme kopyası üzerinde geliştirilir',
-          'Değişiklik gerçek ürünlerle önizlenir ve doğrulanır',
-          'Mağaza sayfaları Rust tabanlı tema motoruyla oluşturulur',
-          'Geliştirici dokümantasyonu dev.shopilens.com/tr adresindedir',
-        ],
-        limitsTitle: 'Görüşmede netleşenler',
-        limits: [
-          'Program koşullarını ve başvuru adımlarını bu sayfada yayımlamıyoruz; görüşmede sor.',
-          'Paket ve fiyat bilgisini demo görüşmesinde paylaşıyoruz.',
-          'Pazaryeri, kargo, e-fatura ve ödeme bağlantılarında kullanılabilen işlemler bağlantıya göre değişir.',
-        ],
-      },
-      {
-        type: 'links',
-        title: 'Sonraki adımın',
-        intro: 'Teknik mimariyi dokümanlardan incele, partner programı için ekibimizle görüşme planla.',
-        items: [
-          {
-            label: 'Görüşme planla',
-            href: '/tr/demo/',
-            description: 'Demo formunda “Ajans veya geliştirici olarak tema geliştirmek” seçeneğini işaretle; program kapsamını ve müşteri projeni birlikte konuşalım.',
-          },
-          {
-            label: 'Geliştirici dokümanları',
-            href: DEV_DOCS,
-            description: 'Tema geliştirme, MCP ve CLI için teknik kaynak.',
-          },
-          {
-            label: 'Özel tema ve MCP',
-            href: '/tr/temalar/ozel-tema/',
-            description: 'Geliştirme kopyasından yayına kadar sürecin ayrıntısı.',
-          },
-          {
-            label: 'Entegrasyonlar',
-            href: '/tr/entegrasyonlar/',
-            description: 'Müşterinin kullandığı pazaryeri, kargo, e-fatura ve ödeme bağlantılarını ara.',
-          },
+          { title: 'Geliştirme kopyasını aç', body: 'Tema değişikliklerini mağazanın geliştirme kopyasında hazırla.' },
+          { title: 'Vitrini geliştir', body: 'MCP veya komut satırı araçlarıyla koleksiyon sayfasını ve ürün detaylarını düzenle.' },
+          { title: 'Müşterinle önizle', body: 'Ürünlerin vitrinde nasıl göründüğünü birlikte inceleyin. Yayından önce tema doğrulamasını ve SEO denetimini tamamla.' },
+          { title: 'Onayla yayına geç', body: 'Projenin başında belirlediğiniz yetkili, son kontrolün ardından yayına onay verir.' },
         ],
       },
     ],
     faq: [
       {
-        q: 'ShopiLens’in ajanslar için partner programı var mı?',
-        a: 'Evet. ShopiLens’in ajanslar ve geliştiriciler için partner programı vardır. Program koşullarını bu sayfada yayımlamıyoruz; ayrıntılar için demo talep et.',
+        q: 'Partner Programı kimler için?',
+        a: 'Müşterileri için e-ticaret vitrini tasarlayan ajanslar ve özel tema geliştiren bağımsız geliştiriciler için.',
       },
       {
-        q: 'Partner programına nasıl başvururum?',
-        a: 'Demo talep formunda “Ajans veya geliştirici olarak tema geliştirmek” seçeneğini işaretle. Program kapsamını ve müşteri projelerin için sonraki adımları görüşmede konuşuruz.',
+        q: 'Partnerlik koşullarını nasıl öğrenebilirim?',
+        a: 'Partnerlik görüşmesi formunda üzerinde çalıştığın projeden bahsedebilirsin. Programın ticari koşulları ve katılım adımları görüşmede ele alınır.',
       },
       {
-        q: 'Ajans olarak müşterime sıfırdan özel tema geliştirebilir miyim?',
-        a: 'Evet. Hazır projeden veya boş şablondan başlayarak MCP ve CLI araçlarıyla geliştirme kopyası üzerinde özel tema geliştirebilirsin.',
+        q: 'Müşterim kullanacağı bağlantıları nereden kontrol edebilir?',
+        a: 'Entegrasyon dizininde pazaryeri, kargo, ödeme ve e-fatura sağlayıcılarını bulabilir. Her sağlayıcının sayfasında desteklenen işlemler açıklanır.',
       },
       {
-        q: 'Müşterim tema değişikliğini yayından önce kendi ürünleriyle görebilir mi?',
-        a: 'Evet. Değişiklik geliştirme kopyasında hazırlanır ve müşterinin gerçek ürünleriyle önizlenir. Yayınlama ayrı bir onay ve yetki gerektirir.',
-      },
-      {
-        q: 'Teknik dokümanlara nereden ulaşırım?',
-        a: 'ShopiLens geliştirici dokümantasyonu dev.shopilens.com/tr adresindedir. Rust tabanlı tema motoru, MCP ve CLI konuları orada anlatılır.',
+        q: 'Teknik dokümanlarda neler var?',
+        a: 'Geliştirici dokümanlarında Rust tabanlı tema motoru, geliştirme kopyaları, MCP ve komut satırı araçlarıyla çalışma anlatılır.',
       },
     ],
     closingTitle: 'Müşteri projeni birlikte konuşalım.',
     related: [
-      {
-        label: 'Özel tema ve MCP',
-        href: '/tr/temalar/ozel-tema/',
-        description: 'Geliştirme kopyası, önizleme ve yayın onayı.',
-      },
-      {
-        label: 'Müşteri mağazasını taşı',
-        href: '/tr/magaza-tasima/',
-        description: 'Geçiş görüşmesinde ele alınan konular.',
-      },
-      {
-        label: 'Tema galerisi',
-        href: '/tr/temalar/',
-        description: 'Hazır temayla başlayan müşteriler için.',
-      },
-      {
-        label: 'Platforma genel bakış',
-        href: '/tr/platform/',
-        description: 'Katalog, sipariş, stok ve raporlar.',
-      },
+      { label: 'Entegrasyon dizini', href: '/tr/entegrasyonlar/' },
+      { label: 'Platforma genel bakış', href: '/tr/platform/' },
     ],
     status: 'ready',
     openItems: [
@@ -480,6 +389,6 @@ export const pages: PageContent[] = [
       'Geliştirici dokümanları ekibi: ajanslara özel başlangıç rehberi bağlantısı (şu an dokümanların ana adresi veriliyor).',
     ],
     editorNote:
-      'Hitap ajansa ("sen"), müşteri üçüncü kişi. Program koşulları gelince "Kapsam ve sınırlar" bölümü tabloya (kademe, koşul) çevrilebilir.',
+      'Hitap ajansa ("sen"), müşteri üçüncü kişi. Ticari koşullar onaylandığında partnerlik sorularını güncelle.',
   },
 ];

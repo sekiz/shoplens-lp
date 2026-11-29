@@ -16,7 +16,7 @@ import { primaryCta } from '@/lib/cta';
 export const getStaticPaths = (() => {
   // getStaticPaths ayrı kapsamda çalışır; yardımcı fonksiyon içeride tanımlanmalı.
   const toParam = (path: string) => path.replace(/^\/tr\//, '').replace(/\/$/, '');
-  const customRoutes = new Set(['temalar']);
+  const customRoutes = new Set(['temalar', 'ajanslar']);
   const written = new Set(contentPages.map((p) => toParam(p.path)));
   return [
     ...contentPages

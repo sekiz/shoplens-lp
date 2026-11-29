@@ -23,15 +23,15 @@ const ext = r ? isExternal(r.href) : false;
 <style>
   .tlink {
     display: inline-flex; align-items: center; gap: .4em; font-weight: 600; text-decoration: none;
-    padding-bottom: .2em; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat;
+    padding-bottom: .2em; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
     transition: background-size var(--duration-2) var(--ease-out), color var(--duration-1);
   }
-  .tlink--md { font-size: 1.0625rem; }
-  .tlink--lg { font-size: 1.25rem; }
+  .tlink--md { font-size: var(--text-menu); }
+  .tlink--lg { font-size: var(--text-lead); }
   .tlink--ink { color: var(--color-text); }
   .tlink--accent { color: var(--color-brand-strong); }
   .tlink--onDark { color: #fff; background-image: linear-gradient(var(--color-brand), var(--color-brand)); }
   .tlink__icon { transition: transform var(--duration-1) var(--ease-out); }
   .tlink:hover .tlink__icon { transform: translateX(3px); }
-  .tlink:hover { background-size: 40% 2px; }
+  .tlink:hover { background-size: 40% 1px; }
 </style>

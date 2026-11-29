@@ -5,6 +5,8 @@
  * Metin kategoriye göre üretilir; sağlayıcıya özel doğrulanmış işlemler `operations` alanından gelir.
  */
 import type { GetStaticPaths } from 'astro';
+import { Image } from 'astro:assets';
+import { pageVisuals } from '@/data/visuals';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Button from '@/components/Button.astro';
 import CtaBand from '@/components/CtaBand.astro';
@@ -21,6 +23,7 @@ export const getStaticPaths = (() =>
 
 const { provider: x } = Astro.props as { provider: Provider };
 const cat = categoryOf(x);
+const categoryVisual = pageVisuals[categoryPath(cat.slug)];
 const cta = primaryCta();
 const path = providerPath(x);
 const bare = x.name.replace(/ \(.*\)$/, '');
@@ -85,15 +88,18 @@ const crumbs = [
         <a href="/tr/">Ana sayfa</a><span aria-hidden="true">/</span><a href="/tr/entegrasyonlar/">Entegrasyonlar</a><span aria-hidden="true">/</span><a href={categoryPath(cat.slug)}>{cat.label}</a>
       </nav>
       <div class="phero__grid">
-        <ProviderLogo provider={x} size="lg" eager />
-        <div>
-          <p class="kicker">{x.kind}</p>
+        <div class="phero__copy">
+          <p class="editorial-label">{x.kind}</p>
           <h1 id="sayfa-baslik">{x.name} entegrasyonu</h1>
           <p class="phero__intro">{providerBlurb(x)}</p>
           <div class="actions">
             <Button href={cta.href} size="lg" arrow>{cta.label}</Button>
             <Button href="/tr/entegrasyonlar/" variant="secondary">Tüm entegrasyonlar</Button>
           </div>
+        </div>
+        <div class="phero__art">
+          {categoryVisual && <Image src={categoryVisual.src} alt="" widths={[480, 720, 960]} sizes="(min-width: 56rem) 38vw, 100vw" loading="eager" fetchpriority="high" class="phero__image" />}
+          <div class="phero__mark"><ProviderLogo provider={x} size="lg" eager /></div>
         </div>
       </div>
     </div>
@@ -171,16 +177,19 @@ const crumbs = [
 <style>
   .breadcrumb { display: flex; flex-wrap: wrap; gap: var(--space-2); font-size: var(--text-sm); color: var(--color-muted); margin-bottom: var(--space-5); }
   .breadcrumb a { text-decoration: none; } .breadcrumb a:hover { text-decoration: underline; }
-  .kicker { color: var(--color-brand-strong); font-weight: 700; font-size: var(--text-lead); margin-bottom: var(--space-2); }
-  h2 { font-weight: 800; letter-spacing: -.03em; margin: 0; }
+  h2 { font-size: var(--text-h2); line-height: var(--lh-h2); font-weight: var(--weight-heading); letter-spacing: var(--tracking-heading); margin: 0; }
   h3 { font-size: var(--text-h3); line-height: var(--lh-h3); margin: var(--space-4) 0 var(--space-2); }
 
-  .phero { padding-block: var(--space-5) var(--space-6); border-bottom: 1px solid var(--color-border); }
-  .phero__grid { display: grid; gap: var(--space-4); align-items: start; }
-  @media (min-width: 48rem) { .phero__grid { grid-template-columns: auto 1fr; gap: var(--space-5); align-items: center; } }
-  h1 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem); line-height: 1.1; font-weight: 800; letter-spacing: -.035em; margin-bottom: var(--space-3); }
-  .phero__intro { font-size: var(--text-lead); line-height: var(--lh-lead); max-width: 38rem; margin: 0; }
-
+  .phero { padding-block: var(--space-4) clamp(2rem, 5vw, 5rem); border-bottom: 1px solid var(--color-border); }
+  .phero__grid { display: grid; align-items: center; gap: var(--space-4); }
+  .phero__copy { min-width: 0; }
+  h1 { max-width: 17ch; font-size: var(--text-page-title); line-height: var(--lh-page-title); font-weight: var(--weight-heading); letter-spacing: var(--tracking-heading); margin-bottom: var(--space-3); overflow-wrap: break-word; }
+  .phero__intro { font-size: var(--text-lead); line-height: var(--lh-lead); color: var(--color-muted); max-width: 37rem; margin: 0; }
+  .phero__art { position: relative; overflow: hidden; aspect-ratio: 3 / 2; background: var(--color-surface); }
+  .phero__image { width: 100%; height: 100%; object-fit: cover; }
+  .phero__mark { position: absolute; bottom: clamp(.65rem, 2vw, 1.4rem); left: clamp(.65rem, 2vw, 1.4rem); }
+  .phero__mark :global(.plogo) { width: clamp(6rem, 12vw, 9rem); height: clamp(3.2rem, 6.5vw, 4.5rem); padding: .7rem 1rem; border-radius: 0; }
+  @media (min-width: 56rem) { .phero__grid { grid-template-columns: minmax(0,1.25fr) minmax(0,.85fr); gap: clamp(2rem, 5vw, 5rem); } }
   .psec { padding-block: var(--space-6); border-bottom: 1px solid var(--color-border); }
   .split { display: grid; gap: var(--space-4); }
   @media (min-width: 64rem) { .split { grid-template-columns: 5fr 7fr; gap: var(--space-6); } }
@@ -193,8 +202,8 @@ const crumbs = [
   .psteps { background: var(--color-night); color: #fff; padding-block: var(--space-6); }
   .psteps h2 { margin-bottom: var(--space-5); }
   .psteps ol { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--grid-gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
-  .psteps li { border-top: 3px solid rgb(255 255 255 / .22); padding-top: var(--space-4); }
-  .psteps li > span { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: #fff; color: var(--color-night); font-weight: 800; }
+  .psteps li { border-top: 1px solid rgb(255 255 255 / .32); padding-top: var(--space-4); }
+  .psteps li > span { display: block; color: #ff9d75; font: 500 .875rem/1.4 var(--font-mono); }
   .psteps h3 { margin: var(--space-3) 0 var(--space-2); }
   .psteps p { margin: 0; color: #d6d9e6; }
 

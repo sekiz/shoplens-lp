@@ -27,7 +27,7 @@ cta:
 related:
   - label: "Özel tema geliştirme"
     href: "/tr/temalar/ozel-tema/"
-  - label: "Ajanslar ve partner programı"
+  - label: "Partner Programı"
     href: "/tr/ajanslar/"
   - label: "E-ticaret sitesi kurma"
     href: "/tr/platform/e-ticaret-sitesi/"
@@ -119,7 +119,7 @@ ShopiLens’te özel tema, MCP ve CLI araçlarıyla bir geliştirme kopyası üz
 
 Bu yazıda belirli bir yapay zekâ aracının ya da kod düzenleyicinin adını vermiyoruz. Kurulum adımları, komutlar ve güncel bilgiler [ShopiLens geliştirici dokümanlarında](https://dev.shopilens.com/tr/) yer alır.
 
-Mağaza sahibiysen sürecin senin açından nasıl göründüğünü [özel tema geliştirme](/tr/temalar/ozel-tema/) sayfasında okuyabilirsin. Müşterilerin için tema geliştiren bir ekipsen [ajanslar ve partner programı](/tr/ajanslar/) sayfası kapsamı anlatır. Her mağazanın özel temaya ihtiyacı yoktur; [hazır bir temayla mağaza kurmak](/tr/platform/e-ticaret-sitesi/) çoğu başlangıç için yeterlidir.
+Mağaza sahibiysen sürecin senin açından nasıl göründüğünü [özel tema geliştirme](/tr/temalar/ozel-tema/) sayfasında okuyabilirsin. Müşterilerin için tema geliştiren bir ekipsen [Partner Programı](/tr/ajanslar/) sayfası kapsamı anlatır. Her mağazanın özel temaya ihtiyacı yoktur; [hazır bir temayla mağaza kurmak](/tr/platform/e-ticaret-sitesi/) çoğu başlangıç için yeterlidir.
 
 ## 2027’ye girerken MCP’yi nasıl değerlendirmelisin?
 

@@ -7,10 +7,10 @@ interface Props {
 }
 const { eyebrow, title, intro, size = 'page' } = Astro.props;
 ---
-<section class:list={['hero', `hero--${size}`]}>
+<section aria-labelledby="sayfa-baslik" class:list={['hero', `hero--${size}`]}>
   <div class="container">
-    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-    <h1>{title}</h1>
+    {eyebrow && <p class="editorial-label">{eyebrow}</p>}
+    <h1 id="sayfa-baslik">{title}</h1>
     {intro && <p class="lead">{intro}</p>}
     {Astro.slots.has('default') && <div class="actions"><slot /></div>}
   </div>
@@ -18,59 +18,22 @@ const { eyebrow, title, intro, size = 'page' } = Astro.props;
 
 <style>
   .hero {
-    position: relative;
-    overflow: hidden;
-    padding-block: var(--space-6) var(--space-5);
+    background: var(--color-bg);
     border-bottom: 1px solid var(--color-border);
+    padding-block: var(--section-y);
   }
-  .hero::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(rgb(11 16 43 / .055) 1px, transparent 1px);
-    background-size: 24px 24px;
-    mask-image: radial-gradient(75% 85% at 50% 0%, #000, transparent);
-    -webkit-mask-image: radial-gradient(75% 85% at 50% 0%, #000, transparent);
-    pointer-events: none;
-  }
-  .hero > .container {
-    position: relative;
-    z-index: 1;
-  }
-  .hero--display { padding-block: var(--space-7) var(--space-6); }
-  .hero--display h1 { font-size: var(--text-hero-1); max-width: 18ch; }
-  .hero--page h1 { font-size: var(--text-h2); max-width: 24ch; }
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: .5rem;
-    padding: .35rem .85rem;
-    margin-bottom: var(--space-4);
-    border-radius: var(--radius-pill);
-    background: var(--color-card);
-    border: 1px solid var(--color-border);
-    box-shadow: 0 1px 2px rgb(11 16 43 / .04);
-    font-family: var(--font-display);
-    font-size: .8125rem;
-    line-height: 1.25rem;
-    font-weight: 700;
-    letter-spacing: .04em;
-    text-transform: uppercase;
-    color: var(--color-text);
-  }
-  .eyebrow::before {
-    content: '';
-    width: .4375rem;
-    height: .4375rem;
-    border-radius: 50%;
-    background: var(--color-brand);
-    flex-shrink: 0;
-  }
+  .hero--display { padding-block: max(var(--space-7), var(--section-y)); }
+  .editorial-label { margin-bottom: var(--space-4); }
   h1 {
+    max-width: 19ch;
+    margin-bottom: var(--space-4);
     font-family: var(--font-display);
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    line-height: 1.06;
+    font-size: var(--text-page-title);
+    font-weight: var(--weight-heading);
+    line-height: var(--lh-page-title);
+    letter-spacing: var(--tracking-heading);
+    overflow-wrap: anywhere;
   }
-  @media (min-width: 75rem) { .hero--page h1 { font-size: 3.25rem; } }
+  .hero--display h1 { font-size: var(--text-hero-1); line-height: var(--lh-hero-1); }
+  .lead { max-width: 54ch; font-size: var(--text-lead); }
 </style>

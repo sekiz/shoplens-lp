@@ -1,0 +1,187 @@
+---
+import { compare, plans, pricing as p } from '@/data/pages/pricing';
+---
+
+<section id="karsilastirma" class="comparison" aria-labelledby="karsilastirma-baslik">
+  <div class="container comparison-layout">
+    <header class="introduction">
+      <h2 id="karsilastirma-baslik">{p.compareTitle}</h2>
+      <p>{p.compareIntro}</p>
+    </header>
+    <div class="groups">
+      {compare.map((group, index) => (
+        <details open={index === 0}>
+          <summary>
+            <span id={`karsilastirma-grup-${index}`}>{group.title}</span>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="group-content">
+            <p>{group.body}</p>
+            <div class="table-region" role="region" tabindex="0" aria-labelledby={`karsilastirma-grup-${index}`}>
+              <table aria-labelledby={`karsilastirma-grup-${index}`}>
+                <colgroup><col class="feature-column" />{plans.map(() => <col />)}</colgroup>
+                <thead>
+                  <tr>
+                    <th scope="col"><span class="visually-hidden">{group.title}</span></th>
+                    {plans.map((plan) => <th scope="col">{plan.name}</th>)}
+                  </tr>
+                </thead>
+                <tbody>
+                  {group.rows.map((row) => (
+                    <tr>
+                      <th scope="row">{row.label}</th>
+                      {row.cells.map((cell) => (
+                        <td>
+                          {typeof cell === 'string' ? cell : (
+                            <>
+                              <span class={cell ? 'included' : 'excluded'} aria-hidden="true"></span>
+                              <span class="visually-hidden">{cell ? p.included : p.notIncluded}</span>
+                            </>
+                          )}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <a class="group-link" href={group.href}>
+              {group.linkLabel}<span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .comparison {
+    background: var(--color-bg);
+    border-top: 1px solid var(--color-border);
+    padding-block: var(--section-y);
+  }
+  .comparison-layout {
+    display: grid;
+    gap: var(--space-5);
+    align-items: start;
+  }
+  .introduction h2 {
+    max-width: 12ch;
+    margin-bottom: var(--space-3);
+    font-size: var(--text-h2);
+    line-height: var(--lh-h2);
+    letter-spacing: var(--tracking-heading);
+  }
+  .introduction p {
+    max-width: 31ch;
+    margin: 0;
+    color: var(--color-muted);
+    font-size: var(--text-body);
+    line-height: var(--lh-body);
+  }
+  .groups { min-width: 0; border-top: 1px solid var(--color-text); }
+  details { min-width: 0; border-bottom: 1px solid var(--color-border); }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-block: var(--space-4);
+    font-family: var(--font-display);
+    font-size: var(--text-h3);
+    font-weight: 650;
+    line-height: 1.2;
+    letter-spacing: -.04em;
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .toggle {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 1.75rem;
+    aspect-ratio: 1;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+  }
+  .toggle::before,
+  .toggle::after {
+    content: '';
+    grid-area: 1 / 1;
+    width: .625rem;
+    height: 1.5px;
+    background: currentColor;
+  }
+  .toggle::after { transform: rotate(90deg); transition: transform var(--duration-1); }
+  details[open] .toggle { color: var(--color-primary-contrast); background: var(--color-night); border-color: var(--color-night); }
+  details[open] .toggle::after { transform: rotate(0); }
+  .group-content { padding-bottom: var(--space-3); }
+  .group-content p {
+    max-width: 59ch;
+    margin-bottom: var(--space-4);
+    color: var(--color-muted);
+    font-size: var(--text-ui);
+    line-height: 1.6;
+  }
+  .table-region { position: relative; overflow-x: auto; overscroll-behavior-inline: contain; }
+  table {
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+    min-width: 26rem;
+    font-size: var(--text-ui);
+    line-height: 1.45;
+  }
+  .feature-column { width: 35%; }
+  th, td { padding: .8rem .35rem; text-align: center; border-bottom: 1px solid var(--color-border); }
+  thead th {
+    background: var(--color-surface);
+    font-weight: 650;
+    letter-spacing: -.025em;
+  }
+  tbody th {
+    background: var(--color-bg);
+    text-align: left;
+    font-weight: 500;
+    padding-inline: .65rem;
+  }
+  tr > th:first-child { position: sticky; left: 0; z-index: 1; }
+  .included, .excluded { display: inline-block; vertical-align: middle; }
+  .included {
+    width: .85rem;
+    height: .45rem;
+    border-left: 2px solid var(--color-brand-strong);
+    border-bottom: 2px solid var(--color-brand-strong);
+    transform: translateY(-.1rem) rotate(-45deg);
+  }
+  .excluded { width: .625rem; height: 1.5px; background: var(--color-subtle); }
+  .group-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    margin-top: var(--space-2);
+    color: var(--color-brand-strong);
+    font-size: var(--text-ui);
+    font-weight: 650;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: .25em;
+  }
+  @media (hover: hover) {
+    summary:hover { color: var(--color-brand-strong); }
+    .group-link:hover { text-decoration-color: currentColor; }
+  }
+  @media (min-width: 64rem) {
+    .comparison-layout { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-6); }
+    .introduction { position: sticky; top: calc(var(--header-height) + var(--space-5)); }
+    .feature-column { width: 42%; }
+  }
+  @media (forced-colors: active) {
+    .included { border-color: CanvasText; }
+    .excluded, .toggle::before, .toggle::after { background: CanvasText; }
+  }
+</style>

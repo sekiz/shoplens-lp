@@ -38,11 +38,7 @@ const temalar: NavGroup = {
   ],
 };
 
-const ajanslar: NavGroup = {
-  label: 'Ajanslar',
-  href: '/tr/ajanslar/',
-  children: [{ label: 'Partner programı', href: '/tr/ajanslar/' }],
-};
+const partnerProgrami: NavLink = { label: 'Partner Programı', href: '/tr/ajanslar/' };
 
 const ticari: NavGroup = {
   label: 'Ticari',
@@ -72,14 +68,14 @@ const iletisim: NavGroup = {
 };
 
 /** Site haritasındaki tüm gruplar (masaüstü ve mobilde aynı adlar). */
-export const siteMap: NavGroup[] = [platform, entegrasyonlar, temalar, ajanslar, ticari, kaynaklar, iletisim];
+export const siteMap: (NavGroup | NavLink)[] = [platform, entegrasyonlar, temalar, partnerProgrami, ticari, kaynaklar, iletisim];
 
-/** Üst menü: Platform · Entegrasyonlar · Temalar · Ajanslar · Fiyatlar */
+/** Üst menü: Platform · Entegrasyonlar · Temalar · Partner Programı · Fiyatlar */
 export const headerNav: (NavGroup | NavLink)[] = [
   platform,
   entegrasyonlar,
   temalar,
-  ajanslar,
+  partnerProgrami,
   { label: 'Fiyatlar', href: '/tr/fiyatlar/' },
 ];
 
@@ -113,7 +109,7 @@ export const footerNav: NavGroup[] = [
     label: 'Şirket',
     children: [
       { label: 'Hakkımızda', href: '/tr/hakkimizda/' },
-      { label: 'Ajanslar', href: '/tr/ajanslar/' },
+      partnerProgrami,
       { label: 'İletişim', href: '/tr/iletisim/' },
     ],
   },

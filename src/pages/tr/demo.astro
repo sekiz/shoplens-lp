@@ -1,39 +1,46 @@
 ---
+import { Image } from 'astro:assets';
+import { visuals } from '@/data/visuals';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Button from '@/components/Button.astro';
 import {
   demoCopy, demoCrumbs, demoFields as f, demoForm, demoSeo, demoSuccess,
 } from '@/data/pages/demo';
 
-const showDevNotice = import.meta.env.DEV && !demoForm.endpoint;
+const preview = !demoForm.endpoint;
 ---
 <BaseLayout seo={demoSeo} crumbs={demoCrumbs}>
-  <nav class="container breadcrumb" aria-label="Sayfa yolu">
-    <ol>
-      <li><a href="/tr/">Ana sayfa</a></li>
-      <li><a href="/tr/demo/" aria-current="page">Demo talep et</a></li>
-    </ol>
-  </nav>
-
-  <section class="demo">
+  <section class="demo" aria-labelledby="demo-title">
     <div class="container demo__grid">
-      <div class="demo__copy">
-        <p class="eyebrow">{demoCopy.eyebrow}</p>
-        <h1>{demoCopy.h1}</h1>
-        <p class="lead">{demoCopy.intro}</p>
+      <div class="demo__left">
+        <header class="demo__copy">
+          <p class="demo__eyebrow">{demoCopy.eyebrow}</p>
+          <h1 id="demo-title">{demoCopy.h1[0]} <em>{demoCopy.h1[1]}</em></h1>
+          <p class="demo__intro">{demoCopy.intro}</p>
+        </header>
 
-        <h2 class="topics__title">{demoCopy.topicsTitle}</h2>
-        <ol class="topics">
-          {demoCopy.topics.map((t, i) => (
-            <li>
-              <span class="topics__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <div>
-                <h3>{t.title}</h3>
-                <p>{t.body}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <figure class="demo__visual">
+          <div class="demo__frame">
+            <Image src={visuals.magazaGorusmesi.src} alt={visuals.magazaGorusmesi.alt}
+              widths={[480, 768, 1024, 1280]} sizes="(min-width: 90rem) 37rem, (min-width: 56rem) 43vw, 100vw"
+              loading="eager" fetchpriority="high" class="demo__photo" />
+          </div>
+        </figure>
+
+        <section class="demo__topics" aria-labelledby="demo-topics-title">
+          <h2 id="demo-topics-title" class="topics__title">{demoCopy.topicsTitle}</h2>
+          <ol class="topics">
+            {demoCopy.topics.map((t, i) => (
+              <li>
+                <span class="topics__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <h3>{t.title}</h3>
+                  <p>{t.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
       </div>
 
       <div class="demo__card">
@@ -45,69 +52,75 @@ const showDevNotice = import.meta.env.DEV && !demoForm.endpoint;
           data-endpoint={demoForm.endpoint ?? ''}
           data-delay={demoForm.simulateDelayMs}
         >
-          <h2 id="demo-form-title" class="form__title">{demoCopy.formTitle}</h2>
-          <p class="form__intro">{demoCopy.formIntro}</p>
-
-          {showDevNotice && <p class="dev-notice" role="note">{demoCopy.devNotice}</p>}
+          <header class="form__head">
+            <h2 id="demo-form-title" class="form__title">{demoCopy.formTitle}</h2>
+            <p class="form__intro">{demoCopy.formIntro}</p>
+          </header>
 
           <div class="summary" id="demo-summary" role="alert" tabindex="-1" hidden>
             <p class="summary__title"></p>
             <ul class="summary__list"></ul>
           </div>
 
-          <div class="field">
-            <label for="demo-name">{f.name.label} <span class="req" aria-hidden="true">*</span></label>
-            <input id="demo-name" name="name" type="text" autocomplete={f.name.autocomplete} required />
-            <p class="field__error" id="demo-name-error" hidden></p>
-          </div>
-
-          <div class="field">
-            <label for="demo-email">{f.email.label} <span class="req" aria-hidden="true">*</span></label>
-            <input id="demo-email" name="email" type="email" inputmode="email" autocomplete={f.email.autocomplete} spellcheck="false" autocapitalize="off" required />
-            <p class="field__error" id="demo-email-error" hidden></p>
-          </div>
-
-          <div class="field">
-            <label for="demo-phone">{f.phone.label} <span class="field__opt">({f.phone.hint})</span></label>
-            <input id="demo-phone" name="phone" type="tel" inputmode="tel" autocomplete={f.phone.autocomplete} pattern="[0-9\+\(\)\s\-]{7,20}" />
-            <p class="field__error" id="demo-phone-error" hidden></p>
-          </div>
-
-          <div class="field">
-            <label for="demo-company">{f.company.label} <span class="req" aria-hidden="true">*</span></label>
-            <input id="demo-company" name="company" type="text" autocomplete={f.company.autocomplete} required />
-            <p class="field__error" id="demo-company-error" hidden></p>
-          </div>
-
-          <fieldset class="field fieldset" aria-describedby="demo-channels-hint">
-            <legend>{f.channels.legend}</legend>
-            <p class="field__hint" id="demo-channels-hint">{f.channels.hint}</p>
-            <div class="checks">
-              {f.channels.options.map((o) => (
-                <label class="check">
-                  <input type="checkbox" name="channels" value={o.value} />
-                  <span>{o.label}</span>
-                </label>
-              ))}
+          <fieldset class="form__group">
+            <legend>{demoCopy.contactTitle}</legend>
+            <div class="contact-fields">
+              <div class="field">
+                <label for="demo-name">{f.name.label} <span class="req" aria-hidden="true">*</span></label>
+                <input id="demo-name" name="name" type="text" autocomplete={f.name.autocomplete} required />
+                <p class="field__error" id="demo-name-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="demo-email">{f.email.label} <span class="req" aria-hidden="true">*</span></label>
+                <input id="demo-email" name="email" type="email" inputmode="email" autocomplete={f.email.autocomplete} spellcheck="false" autocapitalize="off" required />
+                <p class="field__error" id="demo-email-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="demo-phone">{f.phone.label} <span class="field__opt">({f.phone.hint})</span></label>
+                <input id="demo-phone" name="phone" type="tel" inputmode="tel" autocomplete={f.phone.autocomplete} pattern="[0-9\+\(\)\s\-]{7,20}" />
+                <p class="field__error" id="demo-phone-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="demo-company">{f.company.label} <span class="req" aria-hidden="true">*</span></label>
+                <input id="demo-company" name="company" type="text" autocomplete={f.company.autocomplete} required />
+                <p class="field__error" id="demo-company-error" hidden></p>
+              </div>
             </div>
           </fieldset>
 
-          <div class="field">
-            <label for="demo-interest">{f.interest.label} <span class="req" aria-hidden="true">*</span></label>
-            <div class="select">
-              <select id="demo-interest" name="interest" required>
-                <option value="">{f.interest.placeholder}</option>
-                {f.interest.options.map((o) => <option value={o.value}>{o.label}</option>)}
-              </select>
-            </div>
-            <p class="field__error" id="demo-interest-error" hidden></p>
-          </div>
+          <fieldset class="form__group">
+            <legend>{demoCopy.storeTitle}</legend>
+            <div class="store-fields">
+              <fieldset class="field fieldset" aria-describedby="demo-channels-hint">
+                <legend>{f.channels.legend}</legend>
+                <p class="field__hint" id="demo-channels-hint">{f.channels.hint}</p>
+                <div class="checks">
+                  {f.channels.options.map((o) => (
+                    <label class="check">
+                      <input type="checkbox" name="channels" value={o.value} />
+                      <span>{o.label}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
 
-          <div class="field">
-            <label for="demo-message">{f.message.label}</label>
-            <p class="field__hint" id="demo-message-hint">{f.message.hint}</p>
-            <textarea id="demo-message" name="message" rows="4" aria-describedby="demo-message-hint"></textarea>
-          </div>
+              <div class="field">
+                <label for="demo-interest">{f.interest.label} <span class="req" aria-hidden="true">*</span></label>
+                <div class="select">
+                  <select id="demo-interest" name="interest" required>
+                    <option value="">{f.interest.placeholder}</option>
+                    {f.interest.options.map((o) => <option value={o.value}>{o.label}</option>)}
+                  </select>
+                </div>
+                <p class="field__error" id="demo-interest-error" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="demo-message">{f.message.label} <span class="field__opt">({f.message.hint})</span></label>
+                <textarea id="demo-message" name="message" rows="2"></textarea>
+              </div>
+            </div>
+          </fieldset>
 
           <div class="hp" aria-hidden="true">
             <label for="demo-website">Web sitesi</label>
@@ -127,6 +140,7 @@ const showDevNotice = import.meta.env.DEV && !demoForm.endpoint;
 
           <div class="form__actions">
             <button type="submit" class="submit" data-idle={f.submit} data-busy={f.submitting}>{f.submit}</button>
+            {preview && <p class="preview-note">{demoCopy.previewNote}</p>}
             <p class="submit-error" id="demo-submit-error" role="alert"></p>
           </div>
         </form>
@@ -135,8 +149,8 @@ const showDevNotice = import.meta.env.DEV && !demoForm.endpoint;
           <span class="success__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
           </span>
-          <h2 id="demo-success-title" tabindex="-1">{demoSuccess.title}</h2>
-          <p>{demoSuccess.body}</p>
+          <h2 id="demo-success-title" tabindex="-1">{preview ? demoSuccess.previewTitle : demoSuccess.title}</h2>
+          <p>{preview ? demoSuccess.previewBody : demoSuccess.body}</p>
           <div class="success__actions">
             <Button href={demoSuccess.platform.href} arrow>{demoSuccess.platform.label}</Button>
             <Button href={demoSuccess.home.href} variant="secondary">{demoSuccess.home.label}</Button>
@@ -157,6 +171,10 @@ const showDevNotice = import.meta.env.DEV && !demoForm.endpoint;
   if (form) init(form);
 
   function init(form: HTMLFormElement) {
+    const interestSelect = form.querySelector<HTMLSelectElement>('#demo-interest')!;
+    if (!interestSelect.value && new URLSearchParams(location.search).get('interest') === 'agency') {
+      interestSelect.value = 'agency';
+    }
     const summary = form.querySelector<HTMLElement>('#demo-summary')!;
     const summaryTitle = summary.querySelector<HTMLElement>('.summary__title')!;
     const summaryList = summary.querySelector<HTMLUListElement>('.summary__list')!;
@@ -335,7 +353,7 @@ const showDevNotice = import.meta.env.DEV && !demoForm.endpoint;
         });
         setBusy(false);
         // Yalnız kişisel olmayan parametreler
-        track('generate_lead', { interest, channel_count: channels.length });
+        if (endpoint) track('generate_lead', { interest, channel_count: channels.length });
         showSuccess();
       } catch {
         setBusy(false);
@@ -346,74 +364,270 @@ const showDevNotice = import.meta.env.DEV && !demoForm.endpoint;
 </script>
 
 <style>
-  .breadcrumb { padding-top: var(--space-4); font-size: var(--text-ui); line-height: var(--lh-ui); color: var(--color-muted); }
-  .breadcrumb ol { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; margin: 0; padding: 0; }
-  .breadcrumb li + li::before { content: '/'; margin-right: var(--space-2); }
-  .breadcrumb a { text-decoration: none; }
-  .breadcrumb a:hover { text-decoration: underline; }
-  .breadcrumb [aria-current='page'] { color: var(--color-text); }
+  .demo {
+    position: relative;
+    padding-block: clamp(2.25rem, 4.5vw, 4.25rem) var(--section-y);
+    background: var(--color-bg);
+    overflow-x: clip;
+  }
+  .demo::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: min(36rem, 65%);
+    background-image: radial-gradient(rgb(11 16 43 / .08) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(ellipse 80% 75% at 30% 15%, #000 35%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 75% at 30% 15%, #000 35%, transparent 100%);
+    pointer-events: none;
+  }
+  .demo__grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: var(--space-5);
+  }
+  .demo__left, .demo__copy, .demo__topics, .demo__card { min-width: 0; }
+  .demo__left { display: grid; gap: var(--space-5); align-content: start; }
 
-  .demo { padding-block: var(--space-5) var(--section-y); }
-  .demo__grid { display: grid; gap: var(--space-5); }
-  .demo__copy { min-width: 0; }
-  .demo__copy h1 { font-family: var(--font-display); font-size: var(--text-hero-2); line-height: var(--lh-hero-2); font-weight: 800; letter-spacing: -.035em; max-width: 18ch; }
-  .demo__copy .eyebrow { color: var(--color-brand-strong); font-weight: 700; letter-spacing: .06em; }
+  .demo__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    margin: 0 0 var(--space-3);
+    padding: .35rem .8rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-xs, 0 1px 2px rgb(11 16 43 / .04));
+    font-family: var(--font-display);
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--color-text);
+  }
+  .demo__eyebrow::before {
+    content: '';
+    width: .45rem;
+    height: .45rem;
+    border-radius: 50%;
+    background: var(--color-brand);
+    box-shadow: 0 0 0 3px rgb(255 70 12 / .18);
+  }
 
-  .topics__title { font-family: var(--font-display); font-size: var(--text-h3); line-height: var(--lh-h3); font-weight: 800; letter-spacing: -.02em; margin: var(--space-5) 0 var(--space-3); }
-  .topics { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); max-width: 36rem; }
-  .topics li { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--color-border); }
-  .topics__num { font-family: var(--font-display); font-weight: 800; color: var(--color-brand-strong); font-variant-numeric: tabular-nums; line-height: var(--lh-body); }
-  .topics h3 { font-family: var(--font-display); font-size: var(--text-body); line-height: var(--lh-body); font-weight: 700; margin: 0 0 .2rem; letter-spacing: -.01em; }
-  .topics p { margin: 0; color: var(--color-muted); }
+  .demo__copy h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 1.45rem + 2.6vw, 3.45rem);
+    line-height: 1.06;
+    font-weight: 800;
+    letter-spacing: -.04em;
+    max-width: 15ch;
+    margin: 0;
+    color: var(--color-text);
+  }
+  .demo__copy em { color: var(--color-brand-strong); font-style: normal; }
+  .demo__intro {
+    max-width: 46ch;
+    margin: var(--space-3) 0 0;
+    color: var(--color-muted);
+    font-size: clamp(1rem, .96rem + .2vw, 1.1rem);
+    line-height: 1.6;
+  }
+
+  .demo__visual { margin: 0; }
+  .demo__frame {
+    padding: .5rem;
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: calc(var(--radius) + .45rem);
+    box-shadow: var(--shadow-card);
+  }
+  .demo__photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: 50% 35%;
+    border-radius: var(--radius);
+  }
+
+  .topics__title {
+    font-family: var(--font-display);
+    font-size: .82rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin: 0 0 var(--space-3);
+  }
+  .topics { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+  .topics li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-3);
+    align-items: start;
+    padding: var(--space-3);
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    transition: border-color var(--duration-1) var(--ease-out), transform var(--duration-1) var(--ease-out);
+  }
+  .topics li:hover { border-color: var(--color-border-strong); transform: translateY(-2px); }
+  .topics__num {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    font-family: var(--font-display);
+    font-size: .78rem;
+    font-weight: 800;
+    color: var(--color-brand-strong);
+    font-variant-numeric: tabular-nums;
+  }
+  .topics h3 {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    margin: 0 0 .25rem;
+    color: var(--color-text);
+  }
+  .topics p { margin: 0; color: var(--color-muted); font-size: var(--text-ui); line-height: 1.5; max-width: 54ch; }
 
   .demo__card {
-    min-width: 0; background: var(--color-card); border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg); box-shadow: var(--surface-highlight), var(--shadow-elevated); padding: var(--space-4);
+    padding: clamp(1.35rem, 3vw, 2.5rem);
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-brand);
+    border-radius: calc(var(--radius) + .25rem);
+    box-shadow: var(--shadow-elevated);
   }
-  @media (min-width: 48rem) { .demo__card { padding: var(--space-5); } }
-  @media (min-width: 75rem) {
-    .demo { padding-top: var(--space-6); }
-    .demo__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-6); align-items: start; }
-    .demo__copy { position: sticky; top: calc(var(--header-height) + var(--space-4)); }
+  @media (min-width: 56rem) {
+    .demo__grid {
+      grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+      gap: clamp(2rem, 5vw, 5rem);
+      align-items: start;
+    }
+    .demo__card { position: sticky; top: 5.5rem; }
   }
 
-  /* Form */
-  .form { display: grid; gap: var(--space-4); font-size: 1rem; line-height: 1.5rem; }
+  .form { display: grid; gap: var(--space-4); font-size: var(--text-body); line-height: 1.5; }
   .form[hidden], .summary[hidden] { display: none; }
-  .form__title { font-family: var(--font-display); font-size: var(--text-h3); line-height: var(--lh-h3); font-weight: 800; letter-spacing: -.02em; margin: 0; }
-  .form__intro { margin: calc(-1 * var(--space-3)) 0 0; color: var(--color-muted); font-size: var(--text-ui); }
+  .form__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .35rem 1rem;
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: var(--space-3);
+  }
+  .form__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 1.15rem + .6vw, 1.7rem);
+    font-weight: 800;
+    letter-spacing: -.03em;
+  }
+  .form__intro, .preview-note { color: var(--color-muted); font-size: .8125rem; margin: 0; }
+  .form__group { margin: 0; padding: 0; min-width: 0; border: 0; }
+  .form__group > legend {
+    padding: 0;
+    margin-bottom: var(--space-3);
+    font-family: var(--font-display);
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .contact-fields, .store-fields { display: grid; gap: var(--space-3); }
+  @media (min-width: 38rem) { .contact-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .req { color: var(--color-brand-strong); }
 
-  .field { display: grid; gap: var(--space-2); min-width: 0; }
-  .field label, .fieldset legend { font-weight: 600; }
+  .field { display: grid; gap: .45rem; min-width: 0; }
+  .field label, .fieldset legend { font-size: .875rem; font-weight: 600; color: var(--color-text); }
   .field__opt { font-weight: 400; color: var(--color-muted); }
-  .field__hint { margin: 0; font-size: var(--text-ui); line-height: var(--lh-ui); color: var(--color-muted); }
+  .field__hint { margin: 0; font-size: .8125rem; line-height: 1.45; color: var(--color-muted); }
   .fieldset { border: 0; margin: 0; padding: 0; }
-  .fieldset legend { padding: 0; margin-bottom: var(--space-1); }
+  .fieldset legend { padding: 0; margin-bottom: .15rem; }
 
   input[type='text'], input[type='email'], input[type='tel'], select, textarea {
-    width: 100%; min-height: 2.75rem; padding: .625rem .875rem;
-    font: inherit; color: var(--color-text); background: var(--color-card);
-    border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm);
-    transition: border-color var(--duration-1), box-shadow var(--duration-1);
+    width: 100%;
+    min-height: 2.85rem;
+    padding: .65rem .9rem;
+    font: inherit;
+    font-size: .95rem;
+    color: var(--color-text);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    transition: border-color var(--duration-1), background-color var(--duration-1), box-shadow var(--duration-1);
   }
-  textarea { resize: vertical; min-height: 7rem; }
-  input:hover, select:hover, textarea:hover { border-color: var(--color-text); }
-  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 1px; border-color: var(--color-text); }
+  textarea { resize: vertical; min-height: 4.75rem; }
+  input:hover, select:hover, textarea:hover { border-color: var(--color-text); background: var(--color-card); }
+  input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 0;
+    background: var(--color-card);
+    border-color: var(--color-night);
+    box-shadow: 0 0 0 3px rgb(11 16 43 / .12);
+  }
   [aria-invalid='true'] { border-color: var(--color-brand-strong); box-shadow: inset 0 0 0 1px var(--color-brand-strong); }
 
   .select { position: relative; }
   .select select { appearance: none; padding-right: 2.75rem; cursor: pointer; }
   .select::after {
-    content: ''; position: absolute; right: 1rem; top: 50%; width: .5rem; height: .5rem;
-    border-right: 2px solid var(--color-text); border-bottom: 2px solid var(--color-text);
-    transform: translateY(-70%) rotate(45deg); pointer-events: none;
+    content: '';
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    width: .45rem;
+    height: .45rem;
+    border-right: 2px solid var(--color-text);
+    border-bottom: 2px solid var(--color-text);
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
   }
 
-  .checks { display: grid; gap: var(--space-1) var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
-  .check { display: flex; align-items: flex-start; gap: .75rem; min-height: 2.75rem; padding-block: .625rem; cursor: pointer; font-weight: 400 !important; }
-  .check input { flex: none; width: 1.25rem; height: 1.25rem; margin: .125rem 0 0; accent-color: var(--color-primary); cursor: pointer; }
-  .check--consent { padding-block: 0; min-height: 0; }
+  .checks { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .25rem; }
+  .check { display: flex; align-items: center; gap: .5rem; cursor: pointer; }
+  .checks .check {
+    min-height: 2.5rem;
+    padding: .4rem .9rem;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-pill);
+    font-size: .875rem;
+    font-weight: 550;
+    color: var(--color-text);
+    transition: background-color var(--duration-1), border-color var(--duration-1), color var(--duration-1), transform var(--duration-1);
+  }
+  .checks .check:hover { border-color: var(--color-night); background: var(--color-card); }
+  .checks .check:has(:checked) {
+    background: var(--color-night);
+    border-color: var(--color-night);
+    color: #fff;
+  }
+  .checks .check:has(:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .checks .check input {
+    appearance: none;
+    width: .5rem;
+    height: .5rem;
+    margin: 0;
+    border-radius: 50%;
+    background: var(--color-border-strong);
+    transition: background-color var(--duration-1), transform var(--duration-1);
+  }
+  .checks .check:has(:checked) input {
+    background: var(--color-brand);
+    transform: scale(1.25);
+  }
+  .check input { flex: none; width: 1.2rem; height: 1.2rem; margin: .125rem 0 0; accent-color: var(--color-primary); cursor: pointer; }
+  .field .check--consent { align-items: start; font-weight: 400; font-size: .875rem; color: var(--color-muted); }
   .check--consent a { color: var(--color-text); text-decoration: underline; text-underline-offset: .15em; font-weight: 600; display: inline-block; }
   .check input[aria-invalid='true'] { outline: 2px solid var(--color-brand-strong); outline-offset: 2px; box-shadow: none; }
 
@@ -435,14 +649,32 @@ const showDevNotice = import.meta.env.DEV && !demoForm.endpoint;
 
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
-  .form__actions { display: grid; gap: var(--space-3); }
+  .form__actions { display: grid; gap: var(--space-2); padding-top: var(--space-1); }
   .submit {
-    display: inline-flex; align-items: center; justify-content: center; width: 100%;
-    min-height: 3.25rem; padding: 0 var(--space-4); border: 0; border-radius: var(--radius-sm);
-    background: var(--color-primary); color: var(--color-primary-contrast); font-weight: 600; font-size: 1.0625rem;
-    cursor: pointer; transition: background-color var(--duration-1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    width: 100%;
+    min-height: 3.35rem;
+    padding: 0 var(--space-5);
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--color-primary);
+    color: var(--color-primary-contrast);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: -.01em;
+    cursor: pointer;
+    box-shadow: 0 8px 20px -8px rgb(11 16 43 / .35);
+    transition: background-color var(--duration-1), transform var(--duration-1), box-shadow var(--duration-1);
   }
-  .submit:hover:not(:disabled) { background: var(--color-primary-hover); }
+  .submit:hover:not(:disabled) {
+    background: var(--color-brand);
+    transform: translateY(-1px);
+    box-shadow: 0 12px 24px -8px rgb(255 70 12 / .4);
+  }
   .submit:disabled { cursor: progress; opacity: .75; }
   .submit[aria-busy='true']::before {
     content: ''; width: 1rem; height: 1rem; margin-right: var(--space-2); border-radius: 50%;
@@ -454,12 +686,6 @@ const showDevNotice = import.meta.env.DEV && !demoForm.endpoint;
     margin: 0; padding: var(--space-3); border-radius: var(--radius-ctl); background: var(--color-brand-soft);
     border-left: 4px solid var(--color-brand-strong); font-size: var(--text-ui); line-height: var(--lh-ui); font-weight: 600;
   }
-  @media (min-width: 48rem) { .submit { width: auto; justify-self: start; } }
-
-  .dev-notice {
-    margin: 0; padding: var(--space-2) var(--space-3); font-size: var(--text-ui); line-height: var(--lh-ui);
-    background: var(--color-note-bg); border: 1px dashed var(--color-note-border); border-radius: var(--radius-ctl);
-  }
 
   /* Başarı */
   .success { display: grid; gap: var(--space-3); justify-items: start; padding-block: var(--space-3); }
@@ -470,4 +696,8 @@ const showDevNotice = import.meta.env.DEV && !demoForm.endpoint;
   .success h2:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; }
   .success p { margin: 0; color: var(--color-muted); max-width: 34rem; }
   .success__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-2); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .topics li, .checks .check, .submit { transition: none; transform: none; }
+  }
 </style>

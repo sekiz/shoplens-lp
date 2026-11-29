@@ -434,7 +434,7 @@ export const pages: PageContent[] = [
           {
             title: 'Ajanslar ve iş birlikleri',
             body: 'Ajans veya geliştirici olarak müşterilerin için özel tema geliştiriyorsan partner programını incele.',
-            link: { label: 'Ajanslar sayfasına git', href: '/tr/ajanslar/' },
+            link: { label: 'Partner Programı’nı incele', href: '/tr/ajanslar/' },
           },
         ],
       },
@@ -469,7 +469,7 @@ export const pages: PageContent[] = [
       },
       {
         q: 'Ajans olarak iş birliği için nereye başvururum?',
-        a: 'Ajanslar sayfasında partner programını incele. Görüşme planlamak için demo formunda “Ajans veya geliştirici olarak tema geliştirmek” seçeneğini işaretle.',
+        a: 'Partner Programı sayfasını incele. Görüşme planlamak için demo formunda “Ajans veya geliştirici olarak tema geliştirmek” seçeneğini işaretle.',
       },
       {
         q: 'Teknik bir sorum var, nereye bakmalıyım?',
@@ -480,7 +480,7 @@ export const pages: PageContent[] = [
     related: [
       { label: 'Demo talep et', href: '/tr/demo/', description: 'Satış ve demo talepleri.' },
       { label: 'Yardım merkezi', href: '/tr/yardim/', description: 'İhtiyacına göre doğru sayfa.' },
-      { label: 'Ajanslar', href: '/tr/ajanslar/', description: 'Partner programı ve özel tema geliştirme.' },
+      { label: 'Partner Programı', href: '/tr/ajanslar/', description: 'Partner programı ve özel tema geliştirme.' },
       { label: 'Hakkımızda', href: '/tr/hakkimizda/', description: 'ShopiLens’i tanı.' },
     ],
     status: 'needs-data',

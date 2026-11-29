@@ -55,7 +55,7 @@ const [kis, temel] = s.collections;
     </div>
 
     <div class="themes__copy" data-reveal style="--reveal-delay: 100ms">
-      <p class="eyebrow-under">{t.eyebrow}</p>
+      <p class="editorial-label">{t.eyebrow}</p>
       <h2 id="tema-baslik">{t.title}</h2>
       <p class="themes__body">{t.body}</p>
       <TextLink cta={t.cta} tone="accent" size="lg" />
@@ -209,8 +209,6 @@ const [kis, temel] = s.collections;
   .prompt__run:disabled { opacity: .6; cursor: progress; }
   .themes__note { margin: var(--space-3) 4% 0; font-size: var(--text-ui); color: var(--color-muted); }
 
-  .eyebrow-under { font-size: var(--text-lead); font-weight: 600; margin-bottom: var(--space-4); }
-  .eyebrow-under::after { content: ''; display: block; width: 3.25rem; height: 3px; background: var(--color-brand); border-radius: 2px; margin-top: var(--space-3); }
   h2 { margin-bottom: var(--space-4); }
   .themes__body { font-size: var(--text-lead); line-height: var(--lh-lead); max-width: 32rem; margin-bottom: var(--space-5); }
 </style>

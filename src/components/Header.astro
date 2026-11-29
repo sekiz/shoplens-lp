@@ -48,7 +48,7 @@ const cta = primaryCta();
     <details class="nav-mobile">
       <summary><span class="burger" aria-hidden="true"></span>Menü</summary>
       <nav class="nav-mobile__panel" aria-label="Mobil menü">
-        {siteMap.map((group) => (
+        {siteMap.map((group) => isGroup(group) ? (
           <details>
             <summary>{group.label}</summary>
             <ul>
@@ -57,6 +57,8 @@ const cta = primaryCta();
               ))}
             </ul>
           </details>
+        ) : isLive(group) && (
+          <a href={group.href} aria-current={current === norm(group.href) ? 'page' : undefined}>{group.label}</a>
         ))}
         <div class="nav-mobile__actions">
           <Button href={cta.href}>{cta.label}</Button>
@@ -282,11 +284,12 @@ const cta = primaryCta();
     background: var(--color-bg); border-bottom: 1px solid var(--color-border);
     padding: var(--space-3) var(--gutter) var(--space-5);
   }
-  .nav-mobile__panel details { border-bottom: 1px solid var(--color-border); }
-  .nav-mobile__panel summary { display: flex; align-items: center; min-height: 2.75rem; padding: var(--space-2) 0; font-weight: 600; }
+  .nav-mobile__panel details, .nav-mobile__panel > a { border-bottom: 1px solid var(--color-border); }
+  .nav-mobile__panel > a { text-decoration: none; }
+  .nav-mobile__panel summary, .nav-mobile__panel > a { display: flex; align-items: center; min-height: 2.75rem; padding: var(--space-2) 0; font-weight: 600; }
   .nav-mobile__panel ul { padding-bottom: var(--space-3); }
   .nav-mobile__panel li a { display: flex; align-items: center; min-height: 2.75rem; padding: var(--space-1) 0; text-decoration: none; color: var(--color-muted); }
-  .nav-mobile__panel li a[aria-current='page'] { color: var(--color-brand-strong); font-weight: 600; }
+  .nav-mobile__panel a[aria-current='page'] { color: var(--color-brand-strong); font-weight: 600; }
   .nav-mobile__actions { display: grid; gap: var(--space-3); margin-top: var(--space-4); }
 
   @media (prefers-reduced-motion: reduce) {

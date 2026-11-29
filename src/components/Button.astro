@@ -22,12 +22,12 @@ const external = isExternal(href);
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
     min-height: 2.75rem; padding: 0 var(--space-4);
-    border-radius: var(--radius-ctl); font-weight: 700; text-decoration: none;
+    border-radius: var(--radius-pill); font-size: var(--text-menu); font-weight: 600; text-decoration: none;
     border: 1px solid transparent;
     transition: background-color var(--duration-1), border-color var(--duration-1), transform var(--duration-1);
   }
-  .btn--sm { min-height: 2.5rem; padding: 0 var(--space-3); font-size: .9375rem; }
-  .btn--lg { min-height: 3.5rem; padding: 0 var(--space-4); font-size: 1.0625rem; }
+  .btn--sm { min-height: 2.75rem; padding: 0 var(--space-3); font-size: .9375rem; }
+  .btn--lg { min-height: 3rem; padding: 0 var(--space-4); font-size: var(--text-body); }
   .btn__arrow { transition: transform var(--duration-1) var(--ease-out); }
   .btn:hover .btn__arrow { transform: translateX(3px); }
   .btn--primary { background: var(--color-primary); color: var(--color-primary-contrast); }

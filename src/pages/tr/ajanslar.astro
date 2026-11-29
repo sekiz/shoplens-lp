@@ -1,0 +1,114 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import Faq from '@/components/Faq.astro';
+import { findPage } from '@/data/content';
+import { pageVisuals } from '@/data/visuals';
+import storefront from '@/assets/visuals/tema-editor-hero.jpg';
+
+const page = findPage('/tr/ajanslar/')!;
+const projects = page.sections.find(section => section.type === 'cards')!;
+const workflow = page.sections.find(section => section.type === 'steps')!;
+const meeting = { href: '/tr/demo/?interest=agency', label: 'Partnerlik görüşmesi talep et' };
+const crumbs = [{ name: 'Ana sayfa', path: '/tr/' }, { name: page.navLabel, path: page.path }];
+---
+<BaseLayout seo={page.seo} crumbs={crumbs} faq={page.faq} noindex={page.status !== 'ready'}>
+  <section class="hero" aria-labelledby="partner-title">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="editorial-label">{page.eyebrow}</p>
+        <h1 id="partner-title">{page.h1}</h1>
+        <p class="hero__intro">{page.intro}</p>
+        <div class="actions">
+          <a class="meeting-link" href={meeting.href}>{meeting.label}<span aria-hidden="true">→</span></a>
+          {page.secondaryCta?.href && <a class="quiet-link" href={page.secondaryCta.href}>{page.secondaryCta.label}<span aria-hidden="true"> ↗</span></a>}
+        </div>
+      </div>
+      <Image src={pageVisuals[page.path].src} alt="" widths={[480, 768, 1024, 1440]} sizes="(min-width: 90rem) 44rem, (min-width: 48rem) 50vw, 100vw" loading="eager" fetchpriority="high" class="hero__image" />
+    </div>
+  </section>
+
+  <section class="projects section container" aria-labelledby="projects-title">
+    <h2 id="projects-title">{projects.title}</h2>
+    <div class="projects__grid">
+      {projects.items.map(item => (
+        <article>
+          <h3>{item.title}</h3>
+          <p>{item.body}</p>
+          {item.link && <a href={item.link.href}>{item.link.label}<span aria-hidden="true"> →</span></a>}
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="workflow section" aria-labelledby="workflow-title">
+    <div class="container workflow__grid">
+      <div>
+        <h2 id="workflow-title">{workflow.title}</h2>
+        <figure>
+          <Image src={storefront} alt="ATKI mağazasının lacivert kış koleksiyonunu gösteren vitrin önizlemesi" class="storefront" loading="lazy" />
+          <figcaption>ATKI · Örnek tema önizlemesi</figcaption>
+        </figure>
+      </div>
+      <ol>
+        {workflow.items.map((step, i) => (
+          <li>
+            <span class="step-index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <div><h3>{step.title}</h3><p>{step.body}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  {page.faq && <Faq title="Partnerlik hakkında sorular" items={page.faq} />}
+
+  <CtaBand id="contact-title" title={page.closingTitle} primary={meeting} align="split">
+    <nav class="project-links" aria-label="Proje kaynakları">
+      {page.related?.map(link => <a href={link.href}>{link.label}</a>)}
+    </nav>
+  </CtaBand>
+</BaseLayout>
+
+<style>
+  .hero { background: var(--color-night); color: white; }
+  .hero__grid { display: grid; align-items: center; gap: var(--space-4); padding-block: var(--space-5) var(--space-4); }
+  .hero .editorial-label, .hero__intro { color: #d6d9e6; }
+  .hero h1 { margin-bottom: var(--space-3); }
+  .hero__intro { max-width: 45ch; margin: 0; font-size: var(--text-lead); line-height: var(--lh-lead); }
+  .hero__image { width: 100%; aspect-ratio: 2.25; object-fit: cover; border-radius: var(--radius-sm); }
+  .actions { gap: .5rem 1.25rem; }
+  .meeting-link, .quiet-link { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; font-size: var(--text-ui); font-weight: 600; }
+  .meeting-link { padding-inline: 1.2rem; border-radius: var(--radius-pill); background: var(--color-card); color: var(--color-night); text-decoration: none; }
+  .meeting-link:hover { background: var(--color-brand-soft); }
+  .quiet-link, .projects a, .project-links a { text-underline-offset: .28em; }
+  .quiet-link:hover { color: #ffc5ae; }
+  .projects h2 { margin-bottom: var(--space-5); }
+  .projects__grid, .workflow__grid { display: grid; gap: var(--space-4); }
+  .projects article { display: flex; flex-direction: column; align-items: flex-start; border-top: 1px solid var(--color-border-strong); padding-top: var(--space-4); }
+  .projects h3, .workflow h3 { margin: 0 0 .45rem; }
+  .projects p, .workflow li p { color: var(--color-muted); max-width: 52ch; }
+  .projects a { margin-top: auto; display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; font-size: var(--text-ui); font-weight: 600; }
+  .projects a:hover { color: var(--color-brand-strong); }
+  .workflow { background: var(--color-surface); border-block: 1px solid var(--color-border); }
+  .workflow h2 { max-width: 21ch; }
+  figure { margin: var(--space-4) 0 0; }
+  .storefront { width: 100%; border-radius: var(--radius-sm); }
+  figcaption { margin-top: .5rem; color: var(--color-muted); font-size: var(--text-ui); }
+  ol { margin: 0; padding: 0; list-style: none; }
+  li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: var(--space-3); padding-block: var(--space-3); border-top: 1px solid var(--color-border); }
+  li:first-child { border-color: var(--color-border-strong); }
+  .step-index { font: 550 .875rem/1.8 var(--font-mono); color: var(--color-brand-strong); }
+  .workflow li p { margin: 0; }
+  .project-links { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin-top: .4rem; }
+  .project-links a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: var(--text-ui); }
+  .project-links a:hover { color: #ffc5ae; }
+  @media (min-width: 48rem) {
+    .hero__grid, .workflow__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 5vw, 5rem); }
+    .hero__grid { padding-block: clamp(2rem, 4vw, 4rem); }
+    .hero__image { aspect-ratio: 1.5; }
+    .projects__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap); }
+    .workflow__grid { align-items: start; }
+  }
+</style>

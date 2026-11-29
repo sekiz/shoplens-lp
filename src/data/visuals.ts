@@ -1,5 +1,5 @@
 /**
- * Ajans görselleri (13 adet, 1536×1024 / 3:2) tek merkezden yönetilir.
+ * Sayfa ve yazı görselleri tek merkezden yönetilir.
  * Astro derlemede her görseli otomatik WebP ve duyarlı boyutlara dönüştürür.
  */
 import type { ImageMetadata } from 'astro';
@@ -17,12 +17,28 @@ import kozmetik from '@/assets/visuals/kozmetik.png';
 import kahve from '@/assets/visuals/kahve.png';
 import elektronik from '@/assets/visuals/elektronik.png';
 
+import odeme from '@/assets/visuals/odeme.webp';
+import urunStudyosu from '@/assets/visuals/urun-studyosu.webp';
+import magazaGorusmesi from '@/assets/visuals/magaza-gorusmesi.webp';
+
 export interface VisualAsset {
   src: ImageMetadata;
   alt: string;
 }
 
 export const visuals = {
+  odeme: {
+    src: odeme,
+    alt: 'Bir müşteri dizüstü bilgisayarında çanta siparişinin ödeme ekranını inceliyor.',
+  },
+  urunStudyosu: {
+    src: urunStudyosu,
+    alt: 'Bordo bir çanta ve aynı ürünün katalog için hazırlanmış iki fotoğrafı.',
+  },
+  magazaGorusmesi: {
+    src: magazaGorusmesi,
+    alt: 'İki kişi mağazanın ürün fotoğraflarını ve kumaş örneklerini birlikte inceliyor.',
+  },
   pazaryerleri: {
     src: pazaryerleri,
     alt: 'Üç ayrı satış kanalının siparişlerini tek bir turuncu kutuda buluşturan pazaryeri entegrasyonu görseli',
@@ -81,14 +97,14 @@ export const visuals = {
 export const pageVisuals: Record<string, VisualAsset> = {
   '/tr/platform/': visuals.satisAnalitigi,
   '/tr/platform/e-ticaret-sitesi/': visuals.temalar,
-  '/tr/platform/urun-katalog/': visuals.stok,
+  '/tr/platform/urun-katalog/': visuals.urunStudyosu,
   '/tr/platform/urun-aktarimi/': visuals.urunAktarimi,
   '/tr/platform/raporlar/': visuals.satisAnalitigi,
   '/tr/platform/seo/': visuals.seo,
   '/tr/entegrasyonlar/pazaryeri/': visuals.pazaryerleri,
   '/tr/entegrasyonlar/kargo/': visuals.kargo,
   '/tr/entegrasyonlar/e-fatura/': visuals.fatura,
-  '/tr/entegrasyonlar/odeme/': visuals.elektronik,
+  '/tr/entegrasyonlar/odeme/': visuals.odeme,
   '/tr/entegrasyonlar/yapay-zeka/': visuals.mcp,
   '/tr/entegrasyonlar/erp/': visuals.stok,
   '/tr/temalar/': visuals.temalar,
@@ -96,9 +112,9 @@ export const pageVisuals: Record<string, VisualAsset> = {
   '/tr/ajanslar/': visuals.mcp,
   '/tr/magaza-tasima/': visuals.urunAktarimi,
   '/tr/kaynaklar/': visuals.kahve,
-  '/tr/kaynaklar/baslangic/': visuals.kozmetik,
+  '/tr/kaynaklar/baslangic/': visuals.temalar,
   '/tr/yardim/': visuals.siparis,
-  '/tr/iletisim/': visuals.kahve,
+  '/tr/iletisim/': visuals.magazaGorusmesi,
 };
 
 /** Tema galerisi (/tr/temalar/) için sektör vitrin görselleri */

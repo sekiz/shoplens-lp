@@ -1,174 +1,60 @@
 ---
-/** İç sayfa kapanışı: koyu stüdyo gece laciverti zemin, sağda 3B akrilik görseli + ana dönüşüm eylemi. */
 import { Image } from 'astro:assets';
 import { primaryCta } from '@/lib/cta';
-import ctaAkrilik from '@/assets/home/cta-akrilik.png';
+import acrylic from '@/assets/home/cta-akrilik.png';
 
-interface Props { title: string; align?: 'center' | 'split' }
-const { title, align = 'center' } = Astro.props;
-const cta = primaryCta();
-const id = `cta-${title.toLocaleLowerCase('tr').replace(/[^a-z0-9ğüşıöç]+/g, '-').slice(0, 24)}`;
+interface Props {
+  title: string;
+  id?: string;
+  body?: string;
+  primary?: { href: string; label: string };
+  secondary?: { href: string; label: string } | null;
+  align?: 'center' | 'split' | 'start';
+}
+const { title, body, secondary, align = 'start' } = Astro.props;
+const id = Astro.props.id ?? `cta-${title.toLocaleLowerCase('tr').replace(/[^a-z0-9ğüşıöç]+/g, '-').slice(0, 24)}`;
+const cta = Astro.props.primary ?? primaryCta();
 ---
 <section class:list={['band', `band--${align}`]} aria-labelledby={id}>
   <div class="band__art" aria-hidden="true">
-    <Image
-      src={ctaAkrilik}
-      alt=""
-      widths={[480, 576]}
-      sizes="(min-width: 75rem) 38vw, 65vw"
-      class="band__img"
-      loading="lazy"
-    />
-    <span class="band__glow"></span>
+    <Image src={acrylic} alt="" widths={[320, 480, 576]} sizes="(min-width: 64rem) 45vw, 55vw" loading="lazy" />
   </div>
-  <div class="container band__inner" data-reveal>
-    <h2 id={id}>{title}</h2>
-    <a class="band__btn" href={cta.href}>
-      {cta.label}<span aria-hidden="true">↗</span>
-    </a>
+  <div class="container band__inner">
+    <div class="band__copy">
+      <h2 id={id}>{title}</h2>
+      {body && <p>{body}</p>}
+      <slot />
+    </div>
+    <div class="band__actions">
+      <a class="band__btn" href={cta.href}>{cta.label}<span aria-hidden="true">↗</span></a>
+      {secondary && <a class="band__link" href={secondary.href}>{secondary.label}</a>}
+    </div>
   </div>
 </section>
 
 <style>
   .band {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-    background: linear-gradient(108deg, #04081c 0%, #070e2b 55%, #050a21 100%);
-    color: #fff;
-    padding-block: clamp(4rem, 7vw, 6rem);
-    border-top: 1px solid rgb(255 255 255 / .08);
+    position: relative; isolation: isolate; overflow: hidden;
+    background: var(--color-night); color: var(--color-primary-contrast);
+    padding-block: var(--section-y);
   }
-  .band::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background-image: radial-gradient(circle, rgb(255 255 255 / .09) 1px, transparent 1px);
-    background-size: 28px 28px;
-    -webkit-mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, #000 35%, transparent 100%);
-    mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, #000 35%, transparent 100%);
-  }
-
-  .band__art {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    display: flex;
-    justify-content: flex-end;
-    align-items: stretch;
-  }
-  .band__img {
-    height: 100%;
-    width: auto;
-    max-width: none;
-    object-fit: cover;
-    object-position: right center;
-    opacity: .56;
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 34%);
-    mask-image: linear-gradient(to right, transparent 0%, #000 34%);
-    animation: band-breathe 12s ease-in-out infinite;
-    will-change: transform;
-  }
-  .band__glow {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    width: 56%;
-    height: 55%;
-    background: radial-gradient(65% 95% at 74% 100%, rgb(255 70 12 / .24), transparent 72%);
-  }
-
-  .band__inner {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-4) var(--space-5);
-  }
-  .band--center .band__inner {
-    flex-direction: column;
-    text-align: center;
-  }
-  .band--center h2 {
-    max-width: 20ch;
-  }
-  .band--split .band__inner {
-    justify-content: space-between;
-  }
-  .band--split h2 {
-    max-width: 22ch;
-  }
-
-  h2 {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: clamp(1.875rem, 1.35rem + 2.2vw, 3rem);
-    line-height: 1.12;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    color: #fff;
-  }
-
-  .band__btn {
-    display: inline-flex;
-    align-items: center;
-    gap: .6rem;
-    min-height: 3.5rem;
-    padding: 0 1.85rem;
-    background: var(--color-bg);
-    color: var(--color-night);
-    border-radius: var(--radius-ctl);
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 1.0625rem;
-    text-decoration: none;
-    white-space: nowrap;
-    box-shadow: 0 10px 28px -6px rgb(0 0 0 / .52), inset 0 1px 0 rgb(255 255 255 / .9);
-    transition:
-      background-color var(--duration-1) var(--ease-out),
-      transform var(--duration-1) var(--ease-out),
-      box-shadow var(--duration-1) var(--ease-out);
-  }
-  .band__btn span {
-    display: inline-block;
-    transition: transform var(--duration-1) var(--ease-out);
-  }
-  .band__btn:hover {
-    background: #fff;
-    transform: translateY(-2px);
-    box-shadow: 0 16px 36px -6px rgb(0 0 0 / .62), 0 0 0 1px rgb(255 255 255 / .5);
-  }
-  .band__btn:hover span {
-    transform: translate(3px, -3px);
-  }
-  .band__btn:active {
-    transform: translateY(0);
-  }
-  .band__btn:focus-visible {
-    outline: 3px solid var(--color-brand);
-    outline-offset: 3px;
-  }
-
-  @keyframes band-breathe {
-    0%, 100% { transform: scale(1.02) translate3d(0, 0, 0); }
-    50% { transform: scale(1.045) translate3d(-5px, 3px, 0); }
-  }
-
-  @media (max-width: 74.99rem) {
-    .band__img {
-      opacity: .34;
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 50%);
-      mask-image: linear-gradient(to right, transparent 0%, #000 50%);
-    }
+  .band__art { position: absolute; inset: 0 0 0 auto; z-index: -1; width: 50%; mask-image: linear-gradient(to right, transparent, black 48%); }
+  .band__art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 63%; }
+  .band__inner { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); }
+  .band--center .band__inner { align-items: center; text-align: center; }
+  .band h2 { margin: 0; max-width: 22ch; }
+  .band p { max-width: 48ch; margin: var(--space-3) 0 0; font-size: var(--text-lead); line-height: var(--lh-lead); }
+  .band__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+  .band__btn, .band__link { display: inline-flex; align-items: center; min-height: 2.875rem; font-size: var(--text-menu); font-weight: 600; }
+  .band__btn { gap: var(--space-4); padding-inline: var(--space-4); border-radius: var(--radius-pill); background: var(--color-bg); color: var(--color-night); text-decoration: none; }
+  .band__btn:hover { background: var(--color-brand-soft); }
+  .band__btn span { transition: transform var(--duration-1) var(--ease-out); }
+  .band__btn:hover span { transform: translate(2px, -2px); }
+  .band__link { text-underline-offset: .3em; }
+  @media (min-width: 64rem) {
+    .band--split .band__inner { flex-direction: row; align-items: center; justify-content: space-between; }
   }
   @media (max-width: 47.99rem) {
-    .band__img { opacity: .22; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .band__img { animation: none; transform: none; }
+    .band__art { opacity: .38; width: 58%; }
   }
 </style>

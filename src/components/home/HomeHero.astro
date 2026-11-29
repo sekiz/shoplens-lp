@@ -23,7 +23,7 @@ const h = home.hero;
 
   <div class="container hero__grid">
     <div class="hero__copy">
-      <p class="hero__eyebrow">{h.eyebrow}</p>
+      <p class="editorial-label">{h.eyebrow}</p>
       <h1 id="hero-title">
         <span class="hero__l1">{h.titleLine1}</span>
         <span class="hero__l2">{h.titleLine2}</span>
@@ -125,7 +125,7 @@ const h = home.hero;
 <style>
   .hero { position: relative; overflow: hidden; isolation: isolate; background: var(--color-bg); padding-block: var(--space-5) var(--space-6); }
   @media (min-width: 75rem) {
-    .hero { padding-block: var(--space-6) var(--space-7); min-height: min(52rem, calc(100svh - var(--header-height))); display: grid; align-items: center; }
+    .hero { padding-block: var(--space-6) var(--space-7); display: grid; align-items: center; }
   }
 
   /* Arka plan: ajansın 3B turuncu akrilik görseli. Sol metin alanında zemin fildişiyle sakinleşir. */
@@ -158,44 +158,24 @@ const h = home.hero;
   .hero__grid { display: grid; gap: var(--space-5); align-items: center; }
   @media (min-width: 75rem) { .hero__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); } .hero__copy { grid-column: 1 / span 5; } .hero__visual { grid-column: 6 / span 7; } }
 
-  .hero__eyebrow {
-    display: inline-flex; align-items: center; gap: .55rem;
-    padding: .35rem .85rem;
-    background: rgb(255 255 255 / .72);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-pill);
-    box-shadow: var(--surface-highlight, inset 0 1px 0 rgb(255 255 255 / .8)), 0 1px 2px rgb(11 16 43 / .04);
-    font-size: var(--text-ui); line-height: var(--lh-ui); font-weight: 600;
-    color: var(--color-muted);
-    margin: 0 0 var(--space-4);
-  }
-  .hero__eyebrow::before {
-    content: ''; width: .45rem; height: .45rem; border-radius: 50%;
-    background: var(--color-brand);
-    box-shadow: 0 0 0 3px rgb(255 70 12 / .18);
-    flex: none;
-  }
   h1 { margin: 0 0 var(--space-4); }
-  .hero__l1 { display: block; font-family: var(--font-display); font-size: var(--text-hero-1); line-height: var(--lh-hero-1); font-weight: 800; letter-spacing: -.04em; }
-  .hero__l2 { display: block; font-family: var(--font-display); font-size: var(--text-hero-2); line-height: var(--lh-hero-2); font-weight: 700; letter-spacing: -.04em; margin-top: .25rem; }
+  .hero__l1 { display: block; font-family: var(--font-display); font-size: var(--text-hero-1); line-height: var(--lh-hero-1); font-weight: var(--weight-heading); letter-spacing: var(--tracking-heading); }
+  .hero__l2 { display: block; font-family: var(--font-display); font-size: var(--text-hero-2); line-height: var(--lh-hero-2); font-weight: var(--weight-heading); letter-spacing: var(--tracking-heading); color: var(--color-brand-strong); margin-top: var(--space-1); }
   @media (min-width: 75rem) { .hero__l1, .hero__l2 { white-space: nowrap; } }
   .hero__intro { font-size: var(--text-lead); line-height: var(--lh-lead); color: var(--color-muted); max-width: 28rem; margin: 0; }
   .hero__actions { margin-top: var(--space-5); }
   .hero__cta {
-    display: inline-flex; align-items: center; gap: .6rem; min-height: 3.5rem; padding: 0 1.5rem;
-    background: var(--color-primary); color: var(--color-primary-contrast); border: 0; border-radius: var(--radius-ctl);
-    font-weight: 700; font-size: 1.0625rem; cursor: pointer;
-    box-shadow: 0 1px 2px rgb(11 16 43 / .15), 0 8px 24px rgb(11 16 43 / .18), inset 0 1px 0 rgb(255 255 255 / .18);
+    display: inline-flex; align-items: center; gap: .6rem; min-height: 2.875rem; padding: 0 var(--space-4);
+    background: var(--color-primary); color: var(--color-primary-contrast); border: 0; border-radius: var(--radius-pill);
+    font-weight: 600; font-size: var(--text-menu); cursor: pointer;
     transition: background-color var(--duration-1), transform var(--duration-1) var(--ease-out), box-shadow var(--duration-1) var(--ease-out);
   }
   .hero__cta:hover {
     background: var(--color-primary-hover);
     transform: translateY(-1px);
-    box-shadow: 0 2px 4px rgb(11 16 43 / .18), 0 14px 32px rgb(11 16 43 / .24), inset 0 1px 0 rgb(255 255 255 / .24);
   }
   .hero__cta:active {
     transform: translateY(0);
-    box-shadow: 0 1px 2px rgb(11 16 43 / .2), 0 4px 12px rgb(11 16 43 / .18), inset 0 1px 0 rgb(255 255 255 / .12);
   }
   .hero__cta-arrow { transition: transform var(--duration-1) var(--ease-out); }
   .hero__cta:hover .hero__cta-arrow { transform: translateX(3px); }
