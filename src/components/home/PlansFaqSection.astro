@@ -46,21 +46,60 @@ const p = home.plans;
     transition: background-color var(--duration-1) var(--ease-out), box-shadow var(--duration-1) var(--ease-out), border-color var(--duration-1) var(--ease-out);
   }
   details:not([open]):hover { background: rgb(255 255 255 / .45); }
+  details:has(+ details[open]) { border-bottom-color: transparent; }
   details[open] {
     background: var(--color-card);
     border-bottom-color: transparent;
     box-shadow: var(--shadow-card), 0 0 0 1px var(--color-border);
+    margin-block: .25rem;
   }
   summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-4) 0; min-height: 2.75rem; }
   summary::-webkit-details-marker { display: none; }
   .plans__q { font-family: var(--font-display); font-size: var(--text-lead); line-height: var(--lh-lead); font-weight: 700; letter-spacing: -.015em; }
-  .plans__icon { flex: none; width: 1.25rem; height: 1.25rem; position: relative; transition: color var(--duration-1) var(--ease-out); }
-  .plans__icon::before, .plans__icon::after { content: ''; position: absolute; left: 0; right: 0; top: calc(50% - 1px); height: 2px; background: currentColor; transition: transform var(--duration-2) var(--ease-out); }
+  .plans__icon {
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    position: relative;
+    transition: background-color var(--duration-1) var(--ease-out), border-color var(--duration-1) var(--ease-out), color var(--duration-1) var(--ease-out);
+  }
+  .plans__icon::before, .plans__icon::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: .85rem;
+    height: 2px;
+    margin-left: -.425rem;
+    margin-top: -1px;
+    border-radius: 1px;
+    background: currentColor;
+    transition: transform var(--duration-2) var(--ease-out);
+  }
   .plans__icon::after { transform: rotate(90deg); }
-  summary:hover .plans__icon,
-  details[open] .plans__icon { color: var(--color-brand); }
+  details:not([open]) summary:hover .plans__icon {
+    background: var(--color-surface);
+    border-color: var(--color-border-strong);
+  }
+  details[open] .plans__icon {
+    background: var(--color-brand);
+    border-color: var(--color-brand);
+    color: #fff;
+  }
   details[open] .plans__icon::after { transform: rotate(0); }
   .plans__answer { padding-bottom: var(--space-4); max-width: 40rem; }
+  details[open] .plans__answer { animation: faq-open 220ms var(--ease-out); }
   .plans__answer p { color: var(--color-muted); margin-bottom: var(--space-2); }
   .plans__answer a { font-weight: 700; color: var(--color-brand-strong); text-underline-offset: .25em; display: inline-block; padding-block: .5rem; }
+
+  @keyframes faq-open {
+    from { opacity: 0; transform: translateY(-4px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    details[open] .plans__answer { animation: none; }
+  }
 </style>

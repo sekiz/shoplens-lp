@@ -672,14 +672,58 @@ const searchKey = (s: string) => s.toLocaleLowerCase('tr');
     transition: background-color var(--duration-1) var(--ease-out), box-shadow var(--duration-1) var(--ease-out), border-color var(--duration-1) var(--ease-out);
   }
   details:not([open]):hover { background: rgb(255 255 255 / .5); }
-  details[open] { background: var(--color-card); border-bottom-color: transparent; box-shadow: var(--shadow-card); }
+  details:has(+ details[open]) { border-bottom-color: transparent; }
+  details[open] {
+    background: var(--color-card);
+    border-bottom-color: transparent;
+    box-shadow: var(--shadow-card), 0 0 0 1px var(--color-border);
+    margin-block: .25rem;
+  }
   summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-4) 0; min-height: 2.75rem; }
   summary::-webkit-details-marker { display: none; }
   .ifaq__q { font-family: var(--font-display); font-size: var(--text-lead); line-height: var(--lh-lead); font-weight: 700; letter-spacing: -.01em; }
-  .ifaq__icon { flex: none; width: 1.25rem; height: 1.25rem; position: relative; transition: color var(--duration-1) var(--ease-out); }
-  .ifaq__icon::before, .ifaq__icon::after { content: ''; position: absolute; left: 0; right: 0; top: calc(50% - 1px); height: 2px; background: currentColor; transition: transform var(--duration-2) var(--ease-out); }
+  .ifaq__icon {
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--color-surface);
+    border: 1px solid transparent;
+    color: var(--color-text);
+    position: relative;
+    transition: background-color var(--duration-1) var(--ease-out), border-color var(--duration-1) var(--ease-out), color var(--duration-1) var(--ease-out);
+  }
+  .ifaq__icon::before, .ifaq__icon::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: .85rem;
+    height: 2px;
+    margin-left: -.425rem;
+    margin-top: -1px;
+    border-radius: 1px;
+    background: currentColor;
+    transition: transform var(--duration-2) var(--ease-out);
+  }
   .ifaq__icon::after { transform: rotate(90deg); }
-  summary:hover .ifaq__icon, details[open] .ifaq__icon { color: var(--color-brand); }
+  details:not([open]) summary:hover .ifaq__icon {
+    background: var(--color-border);
+    border-color: var(--color-border);
+  }
+  details[open] .ifaq__icon {
+    background: var(--color-brand);
+    border-color: var(--color-brand);
+    color: #fff;
+  }
   details[open] .ifaq__icon::after { transform: rotate(0); }
   details p { color: var(--color-muted); padding-bottom: var(--space-4); margin: 0; max-width: 42rem; }
+  details[open] > p { animation: faq-open 220ms var(--ease-out); }
+
+  @keyframes faq-open {
+    from { opacity: 0; transform: translateY(-4px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    details[open] > p { animation: none; }
+  }
 </style>
