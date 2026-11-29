@@ -8,9 +8,9 @@ import { coat, order, store, tl } from '../sample';
 export const home = {
   path: '/tr/',
   seo: {
-    title: 'ShopiLens | E-ticaret sitesi ve pazaryeri entegrasyonları',
+    title: 'E-ticaret sitesi ve pazaryeri platformu | ShopiLens',
     description:
-      'Kendi e-ticaret siteni kur. Ürünlerini Excel’den aktar, pazaryeri, kargo ve fatura bağlantılarını ShopiLens ile yönet. Temaları ve örnek mağazayı keşfet.',
+      'Kendi e-ticaret siteni Rust tabanlı tema motoruyla kur, ürünlerini önizleyerek aktar, pazaryeri, ödeme ve e-fatura süreçlerini yönet. Demo talep et.',
   } satisfies Seo,
 
   /** 01 — Hero ve örnek panel */
@@ -19,7 +19,8 @@ export const home = {
     title: 'Vitrin senin. Arkasında ShopiLens.',
     titleLine1: 'Vitrin senin.',
     titleLine2: 'Arkasında ShopiLens.',
-    intro: 'E-ticaret siteni kur. Siparişlerini, stoklarını ve pazaryerlerini tek panelden yönet.',
+    intro:
+      'Kendi vitrinini Rust tabanlı tema motoruyla kur, katalog ve tema değişikliklerini canlı mağazaya yazmadan önce önizle. Pazaryeri, ödeme ve e-fatura akışını açık kapsamla yönet.',
     panelCta: 'Örnek paneli keşfet',
     motionPause: 'Hareketi durdur',
     motionPlay: 'Hareketi başlat',
@@ -28,14 +29,26 @@ export const home = {
   /** 02 — Satış kanalları. Yalnız ürün ekibinin doğruladığı sağlayıcılar listelenir. */
   channels: {
     title: 'Nerede satış yapıyorsun?',
-    intro: 'Kullandığın kanalı seç, bağlantı kapsamını incele.',
+    intro: 'Kendi sitenin yanında kullandığın pazaryerini seç; desteklenen işlemleri ve aktarım yönünü açıkça gör.',
     allLink: { label: 'Tüm entegrasyonlar', href: '/tr/entegrasyonlar/' } satisfies Cta,
     linkLabel: 'Bağlantıyı incele',
     items: [
-      { slug: 'trendyol', name: 'Trendyol', summary: 'Paket durumlarını ShopiLens panelinden takip et.' },
+      {
+        slug: 'trendyol',
+        name: 'Trendyol',
+        summary: 'Trendyol mağazanı bağla, paket durumlarını ve siparişin geldiği kanalı ShopiLens panelinden takip et.',
+      },
       // Kapsam cümleleri ürün ekibinden gelene kadar onaylı genel ifade kullanılır.
-      { slug: 'hepsiburada', name: 'Hepsiburada', summary: 'Desteklenen işlemleri ve aktarım yönünü bağlantı sayfasında incele.' },
-      { slug: 'etsy', name: 'Etsy', summary: 'Desteklenen işlemleri ve aktarım yönünü bağlantı sayfasında incele.' },
+      {
+        slug: 'hepsiburada',
+        name: 'Hepsiburada',
+        summary: 'Yerli pazaryeri erişimini kendi vitrininle buluştur; desteklenen işlemleri ve aktarım yönünü bağlantı sayfasında incele.',
+      },
+      {
+        slug: 'etsy',
+        name: 'Etsy',
+        summary: 'El yapımı ve tasarım ürünlerini yurt dışı alıcılarla buluştur; desteklenen işlemleri ve aktarım yönünü bağlantı sayfasında incele.',
+      },
     ],
     editorNote:
       'Hepsiburada ve Etsy kapsam cümleleri ürün ve entegrasyon ekibinden bekleniyor. Logolar Wikimedia Commons kaynaklı; markaların kullanım koşulları teyit edilmeli.',
@@ -45,7 +58,7 @@ export const home = {
   orders: {
     eyebrow: 'Sipariş yönetimi',
     title: ['Sipariş geldi.', 'Sırada ne var?'],
-    body: 'Hazırlıktan kargoya, siparişin hangi aşamada olduğunu gör.',
+    body: 'Siparişin hangi kanaldan düştüğünü, stok durumunu, fatura ve gönderi adımlarını aynı kayıtta gör. Ekibin için iç not bırak, süreci tahmine bırakma.',
     cta: { label: 'Sipariş yönetimini incele', href: '/tr/platform/siparis-stok/' } satisfies Cta,
     sample: {
       store: store.name,
@@ -60,7 +73,7 @@ export const home = {
   themes: {
     eyebrow: 'Temalar ve MCP',
     title: 'Yeni koleksiyonun vitrinde.',
-    body: 'Temanı MCP ile geliştir. Değişiklikleri kendi ürünlerinle önizle, hazır olduğunda yayınla.',
+    body: 'Hazır şablonların sınırına takılma. Temanı MCP ve CLI araçlarıyla geliştirme kopyasında düzenle, kendi ürünlerinle önizle; canlı mağaza ayrı onayın olmadan değişmez.',
     cta: { label: 'Tema geliştirmeyi incele', href: '/tr/temalar/ozel-tema/' } satisfies Cta,
     sample: {
       store: store.name,
@@ -82,28 +95,33 @@ export const home = {
 
   /** 07 — Planlar ve sık sorulanlar. Her yanıt ilgili detay sayfasına bağlanır. */
   plans: {
-    title: 'Mağazan için neler gerekiyor?',
+    title: 'Mağazan için doğru kapsamı seç.',
     cta: { label: 'Planları incele', href: '/tr/fiyatlar/' } satisfies Cta,
     editorNote: 'Paket bedelleri ve limitler ticari ekip onaylayınca eklenir.',
     faq: [
       {
-        q: 'Excel dosyamı nasıl taşırım?',
-        a: 'CSV veya XLSX dosyanı önizler, alanları eşleştirir ve onayından sonra aktarırsın. Yeni ürünlerin yayına alınması ayrı bir adımdır.',
+        q: 'Excel veya CSV dosyamı canlı mağazayı bozmadan nasıl aktarırım?',
+        a: 'CSV veya XLSX dosyanı mağazana yazmadan önce önizlersin. Yeni SKU’ları, güncellenecek kayıtları ve hatalı satırları ayrı ayrı görüp sütunları eşleştirirsin; yeni ürünler pasif eklenir ve yayına alma ayrı bir adımdır.',
         link: { label: 'Ürün aktarımını incele', href: '/tr/platform/urun-aktarimi/' },
       },
       {
-        q: 'Kullandığım pazaryerinde hangi işlemler destekleniyor?',
-        a: 'Entegrasyon dizininde sağlayıcını seç. İlgili sayfada desteklenen işlemleri ve aktarım yönünü görebilirsin.',
+        q: 'Kullandığım pazaryeri, ödeme veya e-fatura bağlantısında hangi işlemler destekleniyor?',
+        a: 'Her sağlayıcının desteklediği işlemler ve aktarım yönü entegrasyon dizininde açıkça yazar. Banka sanal POS’ları, ödeme hizmetleri, Paraşüt, Trendyol E-Faturam, Hepsiburada e-Faturam ve pazaryeri sayfalarından kapsamı önceden kontrol edebilirsin.',
         link: { label: 'Entegrasyon dizinine git', href: '/tr/entegrasyonlar/' },
       },
       {
-        q: 'Kendi temamı geliştirebilir miyim?',
-        a: 'Evet. Hazır projeden veya boş şablondan başlayabilir, MCP ve CLI araçlarıyla geliştirme kopyası üzerinde çalışabilirsin.',
+        q: 'Hazır temanın ötesinde markama özel tema geliştirebilir miyim?',
+        a: 'Evet. Rust tabanlı tema motoru üzerinde hazır projeden veya boş şablondan başlayabilir, MCP ve CLI araçlarıyla geliştirme kopyasında çalışabilirsin. Değişiklikleri gerçek ürünlerinle önizlersin; canlıya yayınlama ayrı onay gerektirir.',
         link: { label: 'Tema geliştirmeyi incele', href: '/tr/temalar/ozel-tema/' },
       },
       {
-        q: 'Mevcut mağazamı taşımadan önce kapsamı öğrenebilir miyim?',
-        a: 'Geçiş görüşmesinde ürün dosyanı, kullandığın kanalları ve korunması gereken kayıtları ele alabiliriz.',
+        q: 'ShopiLens satışlarımdan komisyon alıyor mu?',
+        a: 'Hayır, ShopiLens satışlarından komisyon almaz; paketler sabit bedellidir. Ödeme, kargo ve fatura sağlayıcılarının kendi ücretleri doğrudan ilgili sağlayıcıya ödenir.',
+        link: { label: 'Planları incele', href: '/tr/fiyatlar/' },
+      },
+      {
+        q: 'Mevcut mağazamı taşırken ürün verilerimi ve adreslerimi nasıl korurum?',
+        a: 'Geçiş görüşmesinde ürün dosyanı, kullandığın kanalları ve korunması gereken kayıtları taşımadan önce birlikte planlarız. Ürünlerini önizlemeli dosya aktarımıyla pasif olarak içeri alır, kontrol ettikten sonra yayına alırsın.',
         link: { label: 'Mağaza taşımayı görüş', href: '/tr/magaza-tasima/' },
       },
     ],
@@ -112,7 +130,7 @@ export const home = {
   /** 08 — Kapanış */
   closing: {
     title: 'Sıradaki vitrin senin.',
-    body: 'ShopiLens’i ürünlerin ve satış yaptığın kanallar üzerinden birlikte inceleyelim.',
+    body: 'Genel bir sunum yerine kendi ürün dosyan, kullandığın pazaryerleri ve tema hedefin üzerinden canlı bir çalışma görüşmesi yapalım.',
     secondaryCta: { label: 'Mağaza taşımayı görüş', href: '/tr/magaza-tasima/' } satisfies Cta,
   },
 };

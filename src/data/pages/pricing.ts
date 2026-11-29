@@ -33,7 +33,7 @@ export const plans: Plan[] = [
   {
     id: 'vitrin',
     name: 'Vitrin',
-    tagline: 'Kendi mağazanı açmak için.',
+    tagline: 'Kendi vitrinini kurup önizlemeli katalog aktarımıyla güvenle satışa başlamak için.',
     monthly: 3190,
     highlights: [
       'Hazır temalarla e-ticaret sitesi',
@@ -47,7 +47,7 @@ export const plans: Plan[] = [
   {
     id: 'carsi',
     name: 'Çarşı',
-    tagline: 'Mağazanın yanında pazaryerlerinde de satmak için.',
+    tagline: 'Kendi sitenin yanında Trendyol, Hepsiburada ve Etsy kanallarını tek yerden yönetmek için.',
     monthly: 4790,
     recommended: true,
     inheritsLabel: 'Vitrin paketine ek:',
@@ -62,7 +62,7 @@ export const plans: Plan[] = [
   {
     id: 'pasaj',
     name: 'Pasaj',
-    tagline: 'Temasını markasına göre geliştirmek isteyenler için.',
+    tagline: 'Hazır şablonların ötesine geçip MCP ve CLI ile markana özel tema geliştirmek için.',
     monthly: 7890,
     inheritsLabel: 'Çarşı paketine ek:',
     highlights: [
@@ -76,7 +76,7 @@ export const plans: Plan[] = [
   {
     id: 'ozel',
     name: 'Özel',
-    tagline: 'Kapsamı birlikte belirlediğimiz kurulumlar için.',
+    tagline: 'Planlı mağaza taşıma, katalog geçişi ve sana özel kurulum kapsamı için.',
     monthly: null,
     from: 27500,
     inheritsLabel: 'Pasaj paketine ek:',
@@ -106,7 +106,7 @@ const fromPasaj: [Cell, Cell, Cell, Cell] = [false, false, true, true];
 export const compare: CompareGroup[] = [
   {
     title: 'Mağaza ve tema',
-    body: 'Hazır bir temayla mağazanı aç, ana sayfanı bölüm ve bloklarla düzenle, yayından önce gerçek ürünlerinle önizle.',
+    body: 'Rust tabanlı tema motoruyla çalışan hazır temalarla vitrinini aç. Ana sayfanı bölüm ve bloklarla düzenle, yayından önce gerçek ürünlerinle önizle.',
     href: '/tr/platform/e-ticaret-sitesi/',
     linkLabel: 'E-ticaret sitesi kurmayı incele',
     rows: [
@@ -117,7 +117,7 @@ export const compare: CompareGroup[] = [
   },
   {
     title: 'Katalog ve aktarım',
-    body: 'Ürünlerini CSV veya XLSX dosyasından önizleyerek aktar. Yeni ürünler pasif eklenir, yayına almak ayrı adımdır.',
+    body: 'Canlı mağazanı bozmadan toplu aktarım yap. CSV veya XLSX dosyanı önizle, sütunları eşleştir ve hatalı satırları yazmadan önce gör; yeni ürünler pasif eklenir.',
     href: '/tr/platform/urun-aktarimi/',
     linkLabel: 'Ürün aktarımını incele',
     rows: [
@@ -128,7 +128,7 @@ export const compare: CompareGroup[] = [
   },
   {
     title: 'Sipariş ve stok',
-    body: 'Siparişi aç, ürünlerini ve stok durumunu gör, ekibin için iç not bırak. Fatura ve gönderi adımlarını aynı kayıtta takip et.',
+    body: 'Sipariş geldiğinde ürünlerini, stok durumunu ve ekibin için bıraktığın iç notları aynı kayıtta gör. Fatura ve gönderi adımlarını tahmine bırakmadan takip et.',
     href: '/tr/platform/siparis-stok/',
     linkLabel: 'Sipariş yönetimini incele',
     rows: [
@@ -139,7 +139,7 @@ export const compare: CompareGroup[] = [
   },
   {
     title: 'Entegrasyonlar',
-    body: 'Kullandığın hizmetleri entegrasyon dizininde bul. Her bağlantının desteklediği işlemler sağlayıcı sayfasında yazar.',
+    body: 'Banka sanal POS’ları, ödeme hizmetleri, e-fatura ve pazaryeri bağlantılarını tek dizinde incele. Her sağlayıcının desteklediği işlemler ve aktarım yönü sayfasında açıkça yazar.',
     href: '/tr/entegrasyonlar/',
     linkLabel: 'Entegrasyon dizinine git',
     rows: [
@@ -150,7 +150,7 @@ export const compare: CompareGroup[] = [
   },
   {
     title: 'Raporlar ve SEO',
-    body: 'Satış ve finans özetlerini incele, siparişlerini dışa aktar. Site haritası, canonical adresleri ve yapısal veri platform tarafından yönetilir.',
+    body: 'Satış ve finans özetleriyle performansını izle, sipariş kayıtlarını dışa aktar. Site haritası, canonical adresleri ve yapısal veri platform tarafından yönetilir.',
     href: '/tr/platform/seo/',
     linkLabel: 'SEO araçlarını incele',
     rows: [
@@ -163,7 +163,7 @@ export const compare: CompareGroup[] = [
   },
   {
     title: 'Tema geliştirme',
-    body: 'Ajansın veya geliştiricin MCP ve CLI ile geliştirme kopyasında çalışır. Yayınlama ayrı bir onay gerektirir.',
+    body: 'Ajansın veya geliştiricin MCP ve CLI araçlarıyla geliştirme kopyasında çalışır. Değişiklikleri gerçek ürünlerinle önizlersin; canlı mağazaya yayınlama ayrı onay gerektirir.',
     href: '/tr/temalar/ozel-tema/',
     linkLabel: 'Tema geliştirmeyi incele',
     rows: [
@@ -180,27 +180,32 @@ export const pricing = {
   seo: {
     title: 'ShopiLens fiyatları ve e-ticaret paketleri | ShopiLens',
     description:
-      'ShopiLens e-ticaret paketlerini ve fiyatlarını karşılaştır: Vitrin, Çarşı, Pasaj ve Özel. Mağazan için gereken paketi seç, demo talep et.',
+      'Vitrin, Çarşı, Pasaj ve Özel e-ticaret paketlerini karşılaştır. Sabit bedelli planlar, önizlemeli aktarım ve MCP ile özel tema. Demo talep et.',
   } satisfies Seo,
-  eyebrow: 'Fiyatlar',
-  h1: 'Mağazana göre paket, baştan belli fiyat.',
+  eyebrow: 'Paketler ve fiyatlar',
+  h1: ['Mağazana göre', 'bir paket.'],
   intro:
-    'ShopiLens paketleri mağazanın bugünkü işine göre ayrılır: kendi siten, pazaryerlerin ve temanı ne kadar özelleştirmek istediğin. Hangisinin sana uyduğunu demo görüşmesinde birlikte netleştiririz.',
-  principles: [
-    { title: 'Aylık sabit bedel', body: 'Paket fiyatı satışına göre değişmez; ShopiLens satışlarından yüzde almaz.' },
-    { title: 'İhtiyacın kadar', body: 'Özel tema veya pazaryeri gerekmiyorsa onları içermeyen paketle başlarsın.' },
-    { title: 'Önce görüşme', body: 'Paketini, ürün dosyan ve kanalların üzerinden demo görüşmesinde seçersin.' },
-  ],
-  plansTitle: 'Paketler',
-  period: '/ay',
-  yearlyNote: (yearly: string) => `Yıllık ödemede ${yearly}`,
-  fromLabel: 'Başlangıç fiyatıdır; kapsam görüşmede belirlenir.',
-  vatNote: 'Fiyatlar yıllık ödemede aylık karşılıktır ve KDV hariçtir.',
+    'Satış komisyonu olmayan sabit paketler ve açık entegrasyon kapsamı. İlk vitrininden çok kanallı satışa ve MCP destekli özel tema geliştirmeye kadar ihtiyacın olan paketi seç.',
+  heroAlt: 'Turuncu akrilik çerçeveli bir kadın giyim vitrininde bordo saten elbise, lacivert blazer ve pilili etek.',
+  viewPlans: 'Paketleri incele',
+  viewFeatures: 'Özellikleri karşılaştır',
+  plansTitle: 'Paketini seç.',
+  displayLabel: 'Fiyat gösterimi',
+  monthlyView: 'Aylık karşılık',
+  yearlyView: 'Yıllık toplam',
+  period: '/ ay',
+  yearPeriod: '/ yıl',
+  yearlyNote: (amount: string) => `Yıllık toplam ${amount}`,
+  monthlyNote: (amount: string) => `Aylık karşılığı ${amount}`,
+  fromLabel: 'Başlangıç fiyatı',
+  vatNote: 'Yıllık ödeme üzerinden hesaplanır. Fiyatlara KDV eklenir.',
+  baseFeatures: 'Pakete dahil',
+  faqTitle: 'Sık sorulan sorular',
   recommendedLabel: 'Önerilen',
   planCta: 'Demo talep et',
   customCta: 'Kapsamı görüşelim',
   compareTitle: 'Hangi pakette ne var?',
-  compareIntro: 'Yetenekler altı grupta. Her grubun ayrıntısı kendi sayfasında.',
+  compareIntro: 'Her başlığı aç, hangi yeteneğin hangi pakette yer aldığını sürprizsiz ve yan yana karşılaştır.',
   included: 'Var',
   notIncluded: 'Yok',
   notesTitle: 'Bilmen gerekenler',
@@ -212,19 +217,19 @@ export const pricing = {
   faq: [
     {
       q: 'ShopiLens fiyatlarına KDV dahil mi?',
-      a: 'Hayır. ShopiLens paket fiyatları KDV hariç gösterilir ve yıllık ödemede aylık karşılığı ifade eder.',
+      a: 'Hayır, ShopiLens paket fiyatları KDV hariç gösterilir. Ekrandaki tutarlar yıllık ödemedeki aylık karşılığı ifade eder.',
     },
     {
       q: 'ShopiLens satışlarımdan komisyon alıyor mu?',
-      a: 'Hayır. ShopiLens paketleri aylık sabit bedellidir. Ödeme, kargo ve fatura sağlayıcılarının kendi ücretleri ayrıca o sağlayıcılara ödenir.',
+      a: 'Hayır, ShopiLens satışlarından komisyon almaz; paketler sabit bedellidir. Banka sanal POS’ları, ödeme hizmetleri, kargo ve e-fatura sağlayıcılarının kendi ücretleri doğrudan ilgili sağlayıcıya ödenir.',
     },
     {
       q: 'Hangi ShopiLens paketi bana uygun?',
-      a: 'Yalnız kendi sitende satıyorsan Vitrin, pazaryerlerinde de satıyorsan Çarşı, temanı ajansınla özelleştirmek istiyorsan Pasaj uygundur. Demo görüşmesinde ürün dosyan ve kanalların üzerinden birlikte seçeriz.',
+      a: 'Yalnız kendi sitende satıyorsan Vitrin, pazaryerlerini (Trendyol, Hepsiburada, Etsy) ve finans raporlarını eklemek istiyorsan Çarşı, MCP ve CLI ile markana özel tema geliştirmek istiyorsan Pasaj uygundur. Demo görüşmesinde ürün dosyan ve kanalların üzerinden birlikte netleştiririz.',
     },
     {
       q: 'Mevcut mağazamı ShopiLens’e taşırken hangi paketi seçmeliyim?',
-      a: 'Taşıma kapsamı geçiş görüşmesinde belirlenir: ürün dosyan, kullandığın kanallar ve korunması gereken kayıtlar. Görüşmeden sonra sana uyan paketi öneririz.',
+      a: 'Mevcut mağazanı taşırken kapsamı geçiş görüşmesinde belirleriz. Ürün dosyanı, kullandığın kanalları ve korunması gereken kayıtları birlikte inceler; planlı geçiş gerekiyorsa Özel paketi, değilse ihtiyacına uyan paketi öneririz.',
     },
   ],
   closingTitle: 'Paketini kendi ürünlerinle seçelim.',

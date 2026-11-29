@@ -13,33 +13,33 @@ export const pages: PageContent[] = [
     eyebrow: 'Kaynaklar',
     navLabel: 'Kaynaklar',
     seo: {
-      title: 'E-ticaret rehberleri ve kaynaklar | ShopiLens',
+      title: 'E-ticaret rehberleri, yardım ve sözlük | ShopiLens',
       description:
-        'E-ticaret rehberi, yardım merkezi, geliştirici dokümanları ve sözlük tek sayfada. Mağazanı kurarken ihtiyaç duyduğun kaynağı seç ve adımları incele.',
+        'İlk mağazanı kurmak için başlangıç rehberi, yardım merkezi, geliştirici dokümanları ve e-ticaret sözlüğü tek yerde. İhtiyacın olan kaynağı seç.',
     },
-    h1: 'E-ticaret rehberleri ve kaynaklar.',
+    h1: 'E-ticaret rehberleri, yardım ve sözlük.',
     intro:
-      'Mağazanı kurarken ve yönetirken başvuracağın kaynaklar burada toplanır: adım adım başlangıç rehberi, yardım merkezi, geliştirici dokümantasyonu ve temel terimlerin sözlüğü.',
+      'ShopiLens’te mağazanı kurarken ve yönetirken başvuracağın tüm kaynaklar burada toplanır. Excel kataloğundan yayına altı adımlı başlangıç rehberi, yardım merkezi, geliştirici dokümantasyonu ve e-ticaret sözlüğüne buradan ulaş.',
     secondaryCta: { label: 'Başlangıç rehberini oku', href: '/tr/kaynaklar/baslangic/' },
     sections: [
       {
         type: 'cards',
         title: 'Nereden başlamalısın?',
-        intro: 'Yapmak istediğin işe göre üç kaynaktan birini seç.',
+        intro: 'Tamamlamak istediğin işe göre üç kaynaktan birini seç.',
         items: [
           {
             title: 'Başlangıç rehberi',
-            body: 'İlk mağazanı kuruyorsan buradan başla. Tema seçiminden ürün aktarımına, kanal bağlantısından SEO kontrolüne altı adımı sırayla anlatır.',
+            body: 'İlk mağazanı kuruyorsan buradan başla. Excel’den ürün aktarımından gerçek ürünlerle tema önizlemesine, dört adımlı entegrasyonlardan SEO denetimine altı adımı sırayla izle.',
             link: { label: 'Başlangıç rehberini oku', href: '/tr/kaynaklar/baslangic/' },
           },
           {
             title: 'Yardım merkezi',
-            body: 'Belirli bir işte takıldıysan ihtiyacını seç. Kurulum, aktarım, entegrasyon ve tema geliştirme konularında doğru sayfaya yönlendirir.',
+            body: 'Kurulum, ürün aktarımı, bağlantı durumu veya tema yayını sırasında takıldıysan ihtiyacını seç; ilgili çözüm adımlarına doğrudan geç.',
             link: { label: 'Yardım merkezine git', href: '/tr/yardim/' },
           },
           {
             title: 'Geliştirici dokümantasyonu',
-            body: 'Ajans veya geliştiriciysen özel tema geliştirme, MCP ve CLI araçları için geliştirici dokümantasyonunu kullan.',
+            body: 'Ajans veya geliştiriciysen MCP ve CLI araçları, geliştirme kopyası, doğrulama ve özel tema akışı için teknik dokümantasyonu aç.',
             link: { label: 'Geliştirici dokümantasyonunu aç', href: DEV_DOCS },
           },
         ],
@@ -47,26 +47,26 @@ export const pages: PageContent[] = [
       {
         type: 'links',
         title: 'Platform sayfaları',
-        intro: 'Her platform sayfası bir işi, adımlarını ve kapsamını anlatır.',
+        intro: 'Her platform sayfası bir operasyonun adımlarını, kapsamını ve sınırlarını açıkça anlatır.',
         items: [
-          { label: 'E-ticaret sitesi kurma', href: '/tr/platform/e-ticaret-sitesi/', description: 'Hazır temayla vitrinini oluştur, yayından önce önizle.' },
-          { label: 'Ürün ve katalog', href: '/tr/platform/urun-katalog/', description: 'Ürün, varyant ve kategorilerini düzenle; eksik alanları bul.' },
-          { label: 'Excel ve CSV ile aktarım', href: '/tr/platform/urun-aktarimi/', description: 'Dosyanı önizle, sütunları eşleştir, hataları gider.' },
-          { label: 'Sipariş ve stok', href: '/tr/platform/siparis-stok/', description: 'Siparişin aşamasını ve stok kaydını takip et.' },
+          { label: 'E-ticaret sitesi kurma', href: '/tr/platform/e-ticaret-sitesi/', description: 'Hazır temayla vitrinini kur, yayından önce gerçek ürünlerinle önizle.' },
+          { label: 'Ürün ve katalog', href: '/tr/platform/urun-katalog/', description: 'Ürün, varyant ve kategorilerini düzenle; eksik alanları tek listede gör.' },
+          { label: 'Excel ve CSV ile aktarım', href: '/tr/platform/urun-aktarimi/', description: 'Dosyanı mağazaya yazılmadan önce önizle, sütunları eşleştir, hataları gider.' },
+          { label: 'Sipariş ve stok', href: '/tr/platform/siparis-stok/', description: 'Sipariş kanalını, fatura ve gönderi adımlarını, stok kaydını takip et.' },
           { label: 'Satış raporları', href: '/tr/platform/raporlar/', description: 'Satış ve finans özetlerini incele, sipariş kayıtlarını dışa aktar.' },
-          { label: 'SEO ve ölçümleme', href: '/tr/platform/seo/', description: 'Başlık ve açıklamalarını düzenle, tema SEO denetimini kullan.' },
-          { label: 'Entegrasyon dizini', href: '/tr/entegrasyonlar/', description: 'Pazaryeri, kargo, e-fatura ve ödeme sağlayıcılarını ara.' },
+          { label: 'SEO ve ölçümleme', href: '/tr/platform/seo/', description: 'Platformun yönettiği teknik SEO alanları ve tema SEO denetimi.' },
+          { label: 'Entegrasyon dizini', href: '/tr/entegrasyonlar/', description: 'Pazaryeri, sanal POS, e-fatura ve yapay zekâ bağlantılarının canlı kapsamı.' },
         ],
       },
       {
         type: 'table',
         title: 'Sözlük',
-        intro: 'E-ticarete başlarken en sık karşılaşacağın terimlerin kısa açıklamaları.',
+        intro: 'E-ticarete başlarken ve mağazanı taşırken en sık karşılaşacağın terimlerin net tanımları.',
         columns: ['Terim', 'Açıklama'],
         rows: [
           [
             'Pazaryeri entegrasyonu',
-            'E-ticaret sitenle bir pazaryeri arasında ürün, stok veya sipariş bilgisini aktaran bağlantı. ShopiLens entegrasyon dizininde her bağlantının desteklediği işlemler ve aktarım yönü gösterilir.',
+            'E-ticaret sitenle bir pazaryeri arasında ürün, stok veya sipariş bilgisini aktaran bağlantı. ShopiLens entegrasyon dizininde her bağlantının desteklediği işlemler ve aktarım yönü açıkça gösterilir.',
           ],
           [
             'SKU',
@@ -86,7 +86,7 @@ export const pages: PageContent[] = [
           ],
           [
             'Pasif ürün',
-            'Mağazada kayıtlı olan ama yayına alınmamış ürün. ShopiLens’te dosyadan aktarılan yeni ürünler pasif eklenir; yayına alma ayrı adımdır.',
+            'Mağazada kayıtlı olan ama henüz vitrinde yayına alınmamış ürün. ShopiLens’te dosyadan aktarılan yeni ürünler pasif eklenir; yayına alma ayrı adımdır.',
           ],
           [
             'Canonical adres',
@@ -115,17 +115,17 @@ export const pages: PageContent[] = [
       },
       {
         q: 'E-ticarete yeni başlıyorum, hangi kaynağı okumalıyım?',
-        a: 'ShopiLens başlangıç rehberinden başla. Tema seçimi, ürün aktarımı, katalog, kanal bağlantısı, sipariş takibi ve SEO kontrolünü altı adımda anlatır.',
+        a: 'Başlangıç rehberinden başla. Tema seçimi, Excel’den ürün aktarımı, katalog kontrolü, dört adımlı kanal bağlantısı, sipariş takibi ve SEO denetimini altı net adımda anlatır.',
       },
       {
-        q: 'Tema geliştirme dokümanları nerede?',
-        a: 'ShopiLens geliştirici dokümantasyonu dev.shopilens.com/tr adresinde yer alır. Özel tema geliştirmenin genel akışını Özel tema sayfasında bulursun.',
+        q: 'Özel tema ve geliştirici dokümanları nerede?',
+        a: 'ShopiLens geliştirici dokümantasyonu dev.shopilens.com/tr adresinde yer alır. MCP ve CLI ile özel tema geliştirme akışının özetini Özel tema sayfasında inceleyebilirsin.',
       },
     ],
     closingTitle: 'Okuduklarını kendi mağazanda görelim.',
     related: [
       { label: 'Başlangıç rehberi', href: '/tr/kaynaklar/baslangic/', description: 'İlk mağazanı altı adımda kur.' },
-      { label: 'Yardım merkezi', href: '/tr/yardim/', description: 'İhtiyacına göre doğru sayfayı bul.' },
+      { label: 'Yardım merkezi', href: '/tr/yardim/', description: 'İhtiyacına göre doğru çözüm sayfasını bul.' },
       { label: 'Özel tema', href: '/tr/temalar/ozel-tema/', description: 'MCP ve CLI ile tema geliştirme akışını incele.' },
       { label: 'Platform', href: '/tr/platform/', description: 'Platformun tüm başlıklarını gör.' },
     ],
@@ -145,83 +145,83 @@ export const pages: PageContent[] = [
     navLabel: 'Başlangıç rehberi',
     parent: { label: 'Kaynaklar', href: '/tr/kaynaklar/' },
     seo: {
-      title: 'E-ticaret sitesi nasıl kurulur: adım adım | ShopiLens',
+      title: 'E-ticaret sitesi nasıl kurulur? 6 adımda rehber | ShopiLens',
       description:
-        'E-ticaret sitesi nasıl kurulur? Temanı seç, ürünlerini dosyadan aktar, kataloğunu tamamla, kanallarını bağla. ShopiLens ile altı adımı sırayla incele.',
+        'Excel kataloğundan tema önizlemesine, sanal POS ve pazaryeri bağlantısından yayına kadar altı adımı incele. İlk mağazanı ShopiLens ile planla.',
     },
     h1: 'E-ticaret sitesi nasıl kurulur? Altı adımda ilk mağazan.',
     intro:
-      'Bu rehber e-ticaret sitesinin nasıl kurulduğunu altı adımda anlatır: tema seçersin, ürünlerini aktarırsın, kataloğu tamamlarsın, kanallarını bağlarsın, siparişi takip edersin ve SEO alanlarını kontrol edersin. Her adım ShopiLens üzerinden anlatılır.',
+      'ShopiLens’te ilk e-ticaret siteni belirsizlik yaşamadan altı adımda kurarsın: temanı seçer, Excel veya CSV dosyanı güvenle aktarır, eksik katalog alanlarını tamamlayıp gerçek ürünlerinle önizler, kanallarını dört adımda bağlar ve SEO denetimini tamamlayıp yayına çıkarsın.',
     secondaryCta: { label: 'Temaları keşfet', href: '/tr/temalar/' },
     sections: [
       {
         type: 'split',
-        title: 'Başlamadan önce neleri hazırlamalısın?',
-        body: 'Başlamadan önce üç şeyi hazırla: ürün dosyan, ürün görsellerin ve çalıştığın hizmetlerin listesi.',
+        title: 'Başlamadan önce elinde olması gereken üç şey',
+        body: 'Kuruluma başlamadan önce üç temel hazırlık yeterlidir: ürün dosyan, ürün görsellerin ve bağlayacağın hizmetlerin listesi. Bu üç hazırlık, kurulum adımlarını kesintisiz ilerletmeni sağlar.',
         bullets: [
-          'Ürün dosyası: ürün adı, SKU, fiyat ve stok sütunları olan bir CSV veya XLSX',
-          'Ürün görselleri ve açıklamaları',
-          'Kullandığın veya kullanmayı düşündüğün pazaryeri, kargo, e-fatura ve ödeme hizmetleri',
+          'Ürün dosyası: ürün adı, SKU, fiyat ve stok sütunlarını içeren bir CSV veya XLSX tablosu',
+          'Ürün görselleri ve açıklamaları (eksik görseller için yapay zekâ görsel üretimi bağlantısı da kullanabilirsin)',
+          'Kullandığın veya kullanmayı planladığın pazaryeri, banka sanal POS’u, ödeme hizmeti ve e-fatura hesabı',
         ],
       },
       {
         type: 'steps',
-        title: 'İlk mağazanı kurmanın altı adımı',
-        intro: 'Adımları sırayla izle; her biri bir öncekinin çıktısını kullanır.',
+        title: 'Excel kataloğundan yayına altı adım',
+        intro: 'Her adım bir öncekinin çıktısını kullanır; hiçbir aşamada kontrolü kaybetmeden yayına ilerlersin.',
         items: [
           {
-            title: 'Temanı seç',
-            body: 'Hazır temalardan birini seç ve ana sayfanı bölüm ve bloklarla düzenle. Markana özel bir tasarım istiyorsan ajansın veya geliştiricin özel tema hazırlayabilir.',
+            title: 'Temanı seç ve vitrinini kur',
+            body: 'Hazır temalardan birini seç, ana sayfanı bölüm ve bloklarla markana göre düzenle. Markana özel tasarım istiyorsan ajansın veya geliştiricin MCP ve CLI araçlarıyla geliştirme kopyası üzerinde çalışır.',
           },
           {
-            title: 'Ürünlerini aktar',
-            body: 'CSV veya XLSX dosyanı önizle. Sütunları ürün adı, SKU, fiyat ve stok gibi alanlara eşleştir, doğrulama hatalarını gider ve aktarımı onayla. Yeni ürünler pasif eklenir; yayına alma ayrı adımdır.',
+            title: 'Ürünlerini Excel veya CSV’den aktar',
+            body: 'Dosyanı mağazaya yazılmadan önce önizle: eklenecek yeni ürünler, güncellenecek mevcut SKU’lar ve hatalı satırlar ayrı ayrı görünür. Sütunları eşleştir, doğrulama hatalarını gider. Yeni ürünler pasif eklenir; eksik ürün yanlışlıkla yayına çıkmaz.',
           },
           {
-            title: 'Kataloğunu tamamla',
-            body: 'Eksik açıklama, özellik, görsel, kategori ve SEO bilgisi olan ürünleri gör. Alanları tamamla, hazır olan ürünleri yayına al.',
+            title: 'Kataloğunu tamamla ve gerçek ürünlerinle önizle',
+            body: 'Eksik açıklama, özellik, görsel, kategori veya SEO bilgisi olan ürünleri tek listede gör. Eksikleri tamamla; yayına almadan önce ana sayfa, koleksiyon ve ürün sayfasında mağazanı gerçek ürünlerinle önizle.',
           },
           {
-            title: 'Kanallarını bağla',
-            body: 'Entegrasyon dizininde pazaryeri, kargo, e-fatura ve ödeme sağlayıcını ara. Bağlamadan önce sağlayıcı sayfasında desteklenen işlemlere ve aktarım yönüne bak.',
+            title: 'Kanallarını dört adımda bağla',
+            body: 'Trendyol, Hepsiburada, Etsy, yerli banka sanal POS’ları, ödeme hizmetleri, Paraşüt veya pazaryeri e-fatura hesabını aynı dört adımla bağla: sağlayıcıyı seç, kimlik bilgilerini gir, bağlantıyı test et, etkinleştir ve ilk senkronu başlat.',
           },
           {
-            title: 'Siparişini takip et',
-            body: 'Gelen siparişi aç; ürünlerini, stok durumunu ve geldiği kanalı gör. Fatura ve gönderi adımlarını siparişte takip et, ekibin için iç not ekle.',
+            title: 'Sipariş ve stok akışını kur',
+            body: 'Gelen siparişi açtığında geldiği kanalı, ürünleri ve stok durumunu tek ekranda gör. Fatura ve gönderi adımlarını siparişte takip et, ekibin için iç not ekle; stok düzeltmelerinde etkilenecek kaydı onaylamadan önce kontrol et.',
           },
           {
-            title: 'SEO alanlarını kontrol et',
-            body: 'Ürün başlık ve açıklamalarını gözden geçir. Tema SEO denetiminin gösterdiği başlık sırası, alternatif metin ve bağlantı adı eksiklerini düzelt, sonucu önizlemede kontrol et.',
+            title: 'SEO denetimini çalıştır ve yayına çık',
+            body: 'Site haritası, canonical adresleri ve yapısal veri platform tarafından yönetilir. Ürün başlık ve açıklamalarını gözden geçir; tema SEO denetiminin gösterdiği başlık sırası, alternatif metin ve bağlantı adı eksiklerini düzeltip önizlemede doğrula.',
           },
         ],
       },
       {
         type: 'links',
         title: 'Her adımın ayrıntılı sayfası',
-        intro: 'Her adımın işlem ayrıntısı ve kapsamı kendi sayfasında yer alır.',
+        intro: 'Her adımın işlem kapsamı ve sınırları ilgili platform sayfasında yer alır.',
         items: [
           { label: '1. Temanı seç: Temalar', href: '/tr/temalar/', description: 'Hazır temaları ana sayfa, koleksiyon ve ürün sayfasıyla önizle.' },
-          { label: '2. Ürünlerini aktar: Excel ve CSV ile aktarım', href: '/tr/platform/urun-aktarimi/', description: 'Önizleme, eşleştirme ve doğrulama adımları.' },
+          { label: '2. Ürünlerini aktar: Excel ve CSV ile aktarım', href: '/tr/platform/urun-aktarimi/', description: 'Önizleme, sütun eşleştirme ve doğrulama adımları.' },
           { label: '3. Kataloğunu tamamla: Ürün ve katalog', href: '/tr/platform/urun-katalog/', description: 'Eksik alanları bul, yayına alınacak ürünleri ayır.' },
-          { label: '4. Kanallarını bağla: Entegrasyonlar', href: '/tr/entegrasyonlar/', description: 'Sağlayıcını ara, bağlantı kapsamını incele.' },
-          { label: '5. Siparişini takip et: Sipariş ve stok', href: '/tr/platform/siparis-stok/', description: 'Sipariş aşamaları, iç not ve stok düzeltme.' },
-          { label: '6. SEO alanlarını kontrol et: SEO ve ölçümleme', href: '/tr/platform/seo/', description: 'Platformun yönettiği alanlar ve tema SEO denetimi.' },
+          { label: '4. Kanallarını bağla: Entegrasyon dizini', href: '/tr/entegrasyonlar/', description: 'Pazaryeri, sanal POS, e-fatura ve yapay zekâ bağlantıları.' },
+          { label: '5. Siparişini takip et: Sipariş ve stok', href: '/tr/platform/siparis-stok/', description: 'Sipariş aşamaları, iç not ve kontrollü stok düzeltme.' },
+          { label: '6. SEO alanlarını kontrol et: SEO ve ölçümleme', href: '/tr/platform/seo/', description: 'Platformun yönettiği teknik SEO alanları ve tema denetimi.' },
         ],
       },
       {
         type: 'scope',
         title: 'Kapsam ve sınırlar',
-        includedTitle: 'Bu rehber neyi anlatır',
+        includedTitle: 'Bu rehber neyi kapsar',
         included: [
-          'ShopiLens’te ilk mağazanı kurarken izleyeceğin altı adımı',
-          'Her adımda senin yapacağın işi ve platformun üstlendiği kısmı',
-          'Ayrıntı için gideceğin platform sayfasını',
+          'ShopiLens’te ilk mağazanı Excel kataloğundan yayına kurarken izleyeceğin altı adımı',
+          'Her adımda senin yapacağın işi ve platformun üstlendiği teknik kısmı',
+          'Ayrıntı ve canlı kapsam için gideceğin platform ve entegrasyon sayfalarını',
         ],
-        limitsTitle: 'Bu rehber neyi anlatmaz',
+        limitsTitle: 'Bu rehberin dışında kalanlar',
         limits: [
           'Şirket kuruluşu, vergi ve yasal yükümlülükler bu rehberin konusu değildir; mali müşavirine danış.',
-          'Bir kanalda kullanılabilen işlemler bağlantıya göre değişir; sağlayıcı sayfasından kontrol et.',
-          'Site haritası, canonical adresleri ve yapısal veri platform tarafından yönetilir; bu rehberde ayrı bir kurulum adımı yoktur.',
+          'Bir kanalda kullanılabilen işlemler bağlantıya göre değişir; her sağlayıcının kendi sayfasından kontrol et.',
+          'Site haritası, canonical adresleri ve yapısal veri platform tarafından yönetilir; ayrı bir teknik kurulum gerektirmez.',
           'Arama sırası garantisi verilmez.',
         ],
       },
@@ -229,37 +229,36 @@ export const pages: PageContent[] = [
     faq: [
       {
         q: 'E-ticaret sitesi kurmaya nereden başlamalıyım?',
-        a: 'Temadan başla. ShopiLens’te hazır bir tema seçer, ana sayfanı bölüm ve bloklarla düzenlersin. Özel tema gerekiyorsa ajansın veya geliştiricin MCP ve CLI araçlarıyla geliştirir.',
+        a: 'Temadan ve ürün dosyanı hazırlamaktan başla. ShopiLens’te hazır bir tema seçip ana sayfanı bölüm ve bloklarla düzenlersin; özel tasarım gerekiyorsa ajansın veya geliştiricin MCP ve CLI araçlarıyla geliştirme kopyası üzerinde çalışır.',
       },
       {
         q: 'Ürünlerimi tek tek mi girmeliyim?',
-        a: 'Hayır. ShopiLens’te ürünlerini CSV veya XLSX dosyasından aktarırsın. Dosyayı önizler, sütunları eşleştirir ve hatalı satırları mağazana yazılmadan önce görürsün.',
+        a: 'Hayır, ürünlerini CSV veya XLSX dosyasından topluca aktarırsın. Dosyayı mağazaya yazılmadan önce önizler, sütunları eşleştirir ve hatalı satırları önceden görürsün.',
       },
       {
-        q: 'Aktardığım ürünler ne zaman satışa çıkar?',
-        a: 'Sen yayına aldığında. ShopiLens’te dosyadan aktarılan yeni ürünler pasif eklenir; eksik alanları tamamladıktan sonra uygun ürünleri ayrı bir adımda yayına alırsın.',
+        q: 'Aktardığım ürünler hemen satışa çıkar mı?',
+        a: 'Hayır, sen yayına aldığında satışa çıkar. ShopiLens’te dosyadan aktarılan yeni ürünler pasif eklenir; eksik açıklama, görsel veya kategori alanlarını tamamladıktan sonra hazır ürünleri ayrı bir adımda yayına alırsın.',
       },
       {
-        q: 'Mağazamı yayından önce görebilir miyim?',
-        a: 'Evet. ShopiLens’te mağazanı yayından önce gerçek ürünlerinle önizlersin: ana sayfadan koleksiyona, oradan ürün sayfasına ilerlersin.',
+        q: 'Mağazamı yayına almadan önce gerçek ürünlerle görebilir miyim?',
+        a: 'Evet. ShopiLens’te mağazanı yayından önce kendi ürünlerinle önizlersin: ana sayfadan koleksiyona, oradan ürün sayfasına kadar tüm vitrini kontrol edersin.',
       },
       {
-        q: 'Zaten bir mağazam varsa bu rehber bana uygun mu?',
-        a: 'Önce taşıma kapsamını netleştir. ShopiLens mağaza taşıma sayfasına bak ve geçiş görüşmesi için demo talep et; görüşmede ürün dosyanı, kanallarını ve korunması gereken kayıtları ele alırız.',
+        q: 'Zaten çalışan bir mağazam varsa bu rehber bana uygun mu?',
+        a: 'Mevcut bir mağazan varsa önce taşıma kapsamını netleştir. Mağaza taşıma sayfasını incele ve geçiş görüşmesi için demo talep et; görüşmede ürün dosyanı, kullandığın kanalları ve korunması gereken kayıtları birlikte planlarız.',
       },
     ],
     closingTitle: 'İlk adımı kendi ürünlerinle atalım.',
     related: [
       { label: 'E-ticaret sitesi kurma', href: '/tr/platform/e-ticaret-sitesi/', description: 'Vitrinini oluşturma ve önizleme özelliklerini incele.' },
-      { label: 'Mağaza taşıma', href: '/tr/magaza-tasima/', description: 'Mevcut mağazan varsa önce kapsamı öğren.' },
-      { label: 'Özel tema', href: '/tr/temalar/ozel-tema/', description: 'Markana özel tema geliştirme akışını gör.' },
+      { label: 'Mağaza taşıma', href: '/tr/magaza-tasima/', description: 'Mevcut mağazan varsa önce geçiş kapsamını öğren.' },
+      { label: 'Entegrasyon dizini', href: '/tr/entegrasyonlar/', description: 'Pazaryeri, sanal POS ve e-fatura bağlantılarını gör.' },
       { label: 'Yardım merkezi', href: '/tr/yardim/', description: 'Bir adımda takılırsan doğru sayfayı bul.' },
     ],
     status: 'ready',
     openItems: [
       'Ürün ekibi: hesap açma / mağaza oluşturma adımı (açık kayıt mı, demo sonrası mı). Onaylanınca rehbere "0. adım" olarak eklenir.',
       'Ürün ekibi: alan adı bağlama ve mağazayı yayına alma adımlarının akışı.',
-      'Ürün ekibi: kargo, e-fatura ve ödeme için doğrulanmış sağlayıcı adları; gelince 4. adım somutlaştırılır.',
       'Hukuk / mali müşavir: ETBİS, mesafeli satış sözleşmesi gibi yasal konular için onaylı içerik (SEO planındaki ikincil sorgular).',
       'Ürün ekibi: örnek aktarım dosyası ve DOC-IMPORT bağlantısı.',
       'SEO: strateji belgesinde yol /tr/kaynaklar/baslangic-rehberi olarak geçiyor; kılavuzdaki rota /tr/kaynaklar/baslangic/ kullanıldı, belge eşitlenmeli.',
@@ -272,119 +271,120 @@ export const pages: PageContent[] = [
     eyebrow: 'Destek',
     navLabel: 'Yardım merkezi',
     seo: {
-      title: 'Yardım merkezi | ShopiLens',
+      title: 'Yardım merkezi: kurulum, aktarım ve destek | ShopiLens',
       description:
-        'ShopiLens yardım merkezinde ihtiyacını seç: kurulum, ürün aktarımı, entegrasyon, tema geliştirme veya satış. Doğru rehbere ve dokümana buradan ulaş.',
+        'Kurulum, Excel ürün aktarımı, dört adımlı entegrasyon ve tema geliştirme konularında doğru rehbere ulaş. İhtiyacını seç, çözüm adımlarını incele.',
     },
-    h1: 'Yardım merkezi: neye ihtiyacın var?',
+    h1: 'Yardım merkezi: hangi adımda desteğe ihtiyacın var?',
     intro:
-      'İhtiyacını seç, ilgili rehbere veya dokümana git. Bu sayfa kurulum, ürün aktarımı, entegrasyon, tema geliştirme ve satış sorularını doğru kaynağa yönlendirir.',
+      'Takıldığın konuyu seç, ilgili rehbere veya dokümana doğrudan geç. Bu sayfa mağaza kurulumu, Excel aktarımı, entegrasyon bağlantıları, tema geliştirme ve satış sorularını doğru kaynağa yönlendirir.',
     secondaryCta: { label: 'Başlangıç rehberini oku', href: '/tr/kaynaklar/baslangic/' },
     sections: [
       {
         type: 'cards',
         title: 'İhtiyacını seç',
-        intro: 'Her kart seni o işin anlatıldığı sayfaya götürür.',
+        intro: 'Her kart seni doğrudan o işin adımlarını anlatan sayfaya götürür.',
         items: [
           {
             title: 'Mağazamı kuruyorum',
-            body: 'Tema seçiminden SEO kontrolüne kurulumun altı adımını sırayla izle.',
+            body: 'Tema seçiminden Excel aktarımına, kanal bağlantılarından SEO kontrolüne altı adımı sırayla izle.',
             link: { label: 'Başlangıç rehberini oku', href: '/tr/kaynaklar/baslangic/' },
           },
           {
-            title: 'Ürünlerimi aktarıyorum',
-            body: 'Dosya önizlemesi, sütun eşleştirme ve doğrulama hatalarının nasıl giderildiğini incele.',
+            title: 'Excel veya CSV aktarıyorum',
+            body: 'Dosya önizleme, sütun eşleştirme, doğrulama hataları ve pasif ürünleri yayına alma adımlarını incele.',
             link: { label: 'Excel ve CSV ile aktarımı incele', href: '/tr/platform/urun-aktarimi/' },
           },
           {
-            title: 'Bir kanal bağlıyorum',
-            body: 'Sağlayıcını dizinde ara. Sağlayıcı sayfası desteklenen işlemleri ve aktarım yönünü gösterir.',
+            title: 'Entegrasyon bağlıyorum',
+            body: 'Pazaryeri, sanal POS, e-fatura veya yapay zekâ sağlayıcını dizinde ara; dört adımlı kurulumu ve kapsamı gör.',
             link: { label: 'Entegrasyon dizinine git', href: '/tr/entegrasyonlar/' },
           },
           {
-            title: 'Tema geliştiriyorum',
-            body: 'MCP ve CLI araçları, geliştirme kopyası ve doğrulama için geliştirici dokümantasyonunu kullan.',
+            title: 'Özel tema geliştiriyorum',
+            body: 'MCP ve CLI araçları, geliştirme kopyası, gerçek ürünle önizleme ve doğrulama için teknik dokümantasyonu aç.',
             link: { label: 'Geliştirici dokümantasyonunu aç', href: DEV_DOCS },
           },
           {
-            title: 'Paket ve satış hakkında sorum var',
-            body: 'Paket, fiyat ve mağaza taşıma sorularını demo görüşmesinde yanıtlıyoruz.',
+            title: 'Paket, fiyat veya taşıma sorum var',
+            body: 'Paket kapsamı, fiyat bilgisi ve mağaza taşıma planını demo görüşmesinde birlikte netleştiriyoruz.',
             link: { label: 'Demo talep et', href: '/tr/demo/' },
           },
         ],
       },
       {
         type: 'steps',
-        title: 'Ürün aktarımında takıldıysan',
-        intro: 'Aktarımda takıldığında şu dört kontrolü sırayla yap.',
+        title: 'Excel ürün aktarımında takıldıysan dört kontrol',
+        intro: 'Dosyandan ürün aktarırken beklediğin sonucu alamıyorsan şu dört adımı sırayla kontrol et.',
         items: [
           {
-            title: 'Önizlemeye bak',
-            body: 'Önizleme, eklenecek yeni ürünleri, güncellenecek SKU’ları ve hatalı satırları mağazana yazılmadan önce ayrı ayrı gösterir.',
+            title: 'Önizleme özetine bak',
+            body: 'Önizleme ekranı eklenecek yeni ürünleri, güncellenecek mevcut SKU’ları ve hatalı satırları mağazaya yazılmadan önce ayrı ayrı gösterir.',
           },
           {
-            title: 'Eşleştirmeyi kontrol et',
-            body: 'Dosyandaki sütunların ürün adı, SKU, fiyat ve stok alanlarına doğru bağlandığından emin ol.',
+            title: 'Sütun eşleştirmesini doğrula',
+            body: 'Dosyandaki başlıkların ürün adı, SKU, fiyat ve stok gibi doğru platform alanlarına bağlı olduğundan emin ol.',
           },
           {
             title: 'Doğrulama hatalarını gider',
-            body: 'Önizlemede gösterilen doğrulama hatalarını gider. Yeni oluşacak kategori ve özellikleri onaylamadan önce gözden geçir.',
+            body: 'Önizlemede işaretlenen hatalı satırları düzelt. Yeni oluşacak kategori ve özellikleri onaylamadan önce gözden geçir.',
           },
           {
-            title: 'Ürün vitrinde görünmüyorsa durumuna bak',
-            body: 'Yeni ürünler pasif eklenir. Eksik alanları tamamla ve ürünü yayına al.',
+            title: 'Ürün vitrinde görünmüyorsa pasif durumuna bak',
+            body: 'Dosyadan aktarılan yeni ürünler pasif eklenir. Eksik açıklama, görsel veya kategori alanlarını tamamlayıp ürünü yayına al.',
           },
         ],
       },
       {
         type: 'table',
-        title: 'Hangi soru için nereye başvurulur?',
-        intro: 'Sık gelen soruların yanıtlandığı sayfalar.',
-        columns: ['Sorun', 'Bakacağın yer'],
+        title: 'Hangi soru için nereye bakmalısın?',
+        intro: 'En sık karşılaşılan operasyon ve kurulum sorularının doğrudan yanıtlandığı sayfalar.',
+        columns: ['Karşılaştığın durum', 'Bakacağın yer'],
         rows: [
-          ['Siparişin hangi aşamada olduğunu göremiyorum', 'Sipariş ve stok sayfası: sipariş, kanal, fatura ve gönderi adımları'],
-          ['Bir pazaryeri işlemi panelde görünmüyor', 'Entegrasyon dizinindeki sağlayıcı sayfası: işlemler bağlantıya göre değişir'],
-          ['Stok kaydı yanlış', 'Sipariş ve stok sayfası: stok düzeltmede etkilenecek kaydı gözden geçir'],
-          ['Sayfa başlığı veya görsel metni eksik', 'SEO ve ölçümleme sayfası: tema SEO denetimi'],
-          ['Tema değişikliğim canlıya çıkmadı', 'Özel tema sayfası: yayınlama ayrı bir onay ve yetki gerektirir'],
-          ['Mevcut mağazamı taşımak istiyorum', 'Mağaza taşıma sayfası ve geçiş görüşmesi'],
+          ['Siparişin hangi aşamada olduğunu göremiyorum', 'Sipariş ve stok sayfası: sipariş kanalı, fatura ve gönderi adımları'],
+          ['Bir pazaryeri veya ödeme işlemi panelde görünmüyor', 'Entegrasyon dizinindeki sağlayıcı sayfası: işlemler bağlantıya göre değişir'],
+          ['Bir bağlantıda “Dikkat” uyarısı görünüyor', 'Entegrasyon dizini: bağlantı testi, son senkron ve canlı durum izleme'],
+          ['Stok kaydı uyuşmuyor', 'Sipariş ve stok sayfası: stok düzeltmede etkilenecek kaydı gözden geçir'],
+          ['Sayfa başlığı veya görsel alternatif metni eksik', 'SEO ve ölçümleme sayfası: tema SEO denetimi'],
+          ['Tema değişikliğim canlı mağazada görünmüyor', 'Özel tema sayfası: yayınlama ayrı bir onay ve yetki gerektirir'],
+          ['Mevcut mağazamı ShopiLens’e taşımak istiyorum', 'Mağaza taşıma sayfası ve geçiş görüşmesi'],
         ],
       },
       {
         type: 'links',
         title: 'İlgili sayfalar',
         items: [
-          { label: 'Sipariş ve stok', href: '/tr/platform/siparis-stok/', description: 'Sipariş takibi ve stok düzeltme.' },
+          { label: 'Sipariş ve stok', href: '/tr/platform/siparis-stok/', description: 'Sipariş takibi, iç not ve kontrollü stok düzeltme.' },
           { label: 'SEO ve ölçümleme', href: '/tr/platform/seo/', description: 'Tema SEO denetimi ve Google Tag Manager desteği.' },
           { label: 'Özel tema', href: '/tr/temalar/ozel-tema/', description: 'Geliştirme kopyası, önizleme ve yayın yetkisi.' },
-          { label: 'Mağaza taşıma', href: '/tr/magaza-tasima/', description: 'Taşınabilen veriler ve geçiş adımları.' },
-          { label: 'Geliştirici dokümantasyonu', href: DEV_DOCS, description: 'MCP, CLI ve tema geliştirme dokümanları.' },
+          { label: 'Mağaza taşıma', href: '/tr/magaza-tasima/', description: 'Taşınabilen veriler ve geçiş görüşmesi.' },
+          { label: 'Geliştirici dokümantasyonu', href: DEV_DOCS, description: 'MCP, CLI ve özel tema geliştirme dokümanları.' },
         ],
       },
     ],
     faq: [
       {
         q: 'Aktardığım ürünler mağazada neden görünmüyor?',
-        a: 'ShopiLens’te dosyadan aktarılan yeni ürünler pasif eklenir; yayına alma ayrı adımdır. Eksik alanları tamamla ve uygun ürünleri yayına al.',
+        a: 'ShopiLens’te CSV veya XLSX dosyasından aktarılan yeni ürünler pasif olarak eklenir; yayına alma ayrı bir adımdır. Eksik alanları tamamlayıp hazır ürünleri yayına aldığında vitrinde görünürler.',
       },
       {
-        q: 'Pazaryerimde hangi işlemleri yapabileceğimi nereden görürüm?',
-        a: 'ShopiLens entegrasyon dizininde sağlayıcını seç. Sağlayıcı sayfası desteklenen işlemleri ve aktarım yönünü gösterir.',
+        q: 'Bir entegrasyonda hangi işlemleri yapabileceğimi nereden görürüm?',
+        a: 'Entegrasyon dizininde sağlayıcını seç. Her sağlayıcı sayfası desteklenen işlemleri ve aktarım yönünü bağlamadan önce açıkça gösterir.',
       },
       {
         q: 'Tema değişikliğim neden canlı mağazada görünmüyor?',
-        a: 'ShopiLens’te tema değişikliği geliştirme kopyası üzerinde yapılır ve gerçek ürünlerle önizlenir. Yayınlama ayrı bir onay ve yetki gerektirir.',
+        a: 'ShopiLens’te tema değişikliği geliştirme kopyası üzerinde yapılır ve gerçek ürünlerle önizlenir. Canlı mağazaya yayınlama ayrı bir onay ve yetki gerektirir.',
       },
       {
-        q: 'Paket ve fiyat sorularımı kime sorarım?',
-        a: 'ShopiLens paket ve fiyat bilgisini demo görüşmesinde paylaşıyoruz. Demo talep formunu doldurman yeterli.',
+        q: 'Paket, fiyat ve taşıma sorularımı kime sorarım?',
+        a: 'Paket, fiyat ve mağaza taşıma kapsamını demo görüşmesinde paylaşıyoruz. Demo talep formunu doldurduğunda ekibimiz görüşmeyi planlamak için sana ulaşır.',
       },
     ],
     closingTitle: 'Yanıtını bulamadıysan mağazan üzerinden konuşalım.',
     related: [
-      { label: 'Başlangıç rehberi', href: '/tr/kaynaklar/baslangic/', description: 'Kurulumun altı adımı.' },
-      { label: 'Kaynaklar', href: '/tr/kaynaklar/', description: 'Rehberler, dokümanlar ve sözlük.' },
-      { label: 'Entegrasyonlar', href: '/tr/entegrasyonlar/', description: 'Sağlayıcı bazında bağlantı kapsamı.' },
+      { label: 'Başlangıç rehberi', href: '/tr/kaynaklar/baslangic/', description: 'Excel kataloğundan yayına altı adım.' },
+      { label: 'Kaynaklar', href: '/tr/kaynaklar/', description: 'Rehberler, platform sayfaları ve sözlük.' },
+      { label: 'Entegrasyonlar', href: '/tr/entegrasyonlar/', description: 'Sağlayıcı bazında canlı bağlantı kapsamı.' },
       { label: 'İletişim', href: '/tr/iletisim/', description: 'Talebini doğru ekibe yönlendir.' },
     ],
     status: 'ready',
@@ -403,13 +403,13 @@ export const pages: PageContent[] = [
     eyebrow: 'İletişim',
     navLabel: 'İletişim',
     seo: {
-      title: 'İletişim | ShopiLens',
+      title: 'İletişim: satış, ajans ve destek yönlendirme | ShopiLens',
       description:
-        'ShopiLens ekibine doğru yerden ulaş: satış ve demo için formu doldur, ajans iş birliği, geliştirici dokümanları ve yardım merkezi bağlantılarını gör.',
+        'ShopiLens ekibine talebine göre ulaş: demo ve satış formu, ajans iş birliği, yardım merkezi ve geliştirici dokümanları tek sayfada. Konunu seç.',
     },
     h1: 'ShopiLens ile iletişim: talebini doğru ekibe ulaştır.',
     intro:
-      'Talebine göre dört yoldan birini seç. Satış ve demo talepleri demo formundan ulaşır; geliştirici, yardım ve ajans konularının kendi sayfaları vardır.',
+      'Konuna göre dört yoldan birini seç. Satış, fiyat ve mağaza taşıma talepleri demo formundan ulaşır; geliştirici, yardım ve ajans başlıklarının kendi sayfaları vardır.',
     secondaryCta: { label: 'Yardım merkezine git', href: '/tr/yardim/' },
     sections: [
       {
@@ -418,17 +418,17 @@ export const pages: PageContent[] = [
         items: [
           {
             title: 'Demo ve satış',
-            body: 'Paket, fiyat, mağaza taşıma ve platform kapsamı sorularını demo görüşmesinde yanıtlıyoruz.',
+            body: 'Paket kapsamı, fiyat, mağaza taşıma ve entegrasyon sorularını kendi mağazan üzerinden demo görüşmesinde yanıtlıyoruz.',
             link: { label: 'Demo talep et', href: '/tr/demo/' },
           },
           {
             title: 'Geliştirici soruları',
-            body: 'Tema geliştirme, MCP ve CLI araçları için geliştirici dokümantasyonuna bak.',
+            body: 'Özel tema geliştirme, MCP ve CLI araçları için teknik geliştirici dokümantasyonunu incele.',
             link: { label: 'Geliştirici dokümantasyonunu aç', href: DEV_DOCS },
           },
           {
             title: 'Yardım',
-            body: 'Kurulum, ürün aktarımı veya entegrasyonda takıldıysan yardım merkezi seni ilgili sayfaya yönlendirir.',
+            body: 'Kurulum, Excel aktarımı veya entegrasyonlarda takıldıysan yardım merkezi seni doğru çözüm sayfasına yönlendirir.',
             link: { label: 'Yardım merkezine git', href: '/tr/yardim/' },
           },
           {
@@ -441,7 +441,7 @@ export const pages: PageContent[] = [
       {
         type: 'split',
         title: 'Demo talebinde hangi bilgileri paylaşırsın?',
-        body: 'Demo formu, görüşmeyi mağazana göre hazırlamamız için gereken bilgileri sorar. Ekibimiz, formda yazdığın e-posta adresinden sana ulaşır.',
+        body: 'Demo formu, görüşmeyi mağazana göre hazırlamamız için gereken temel bilgileri sorar. Ekibimiz, formda yazdığın e-posta adresinden sana ulaşır.',
         bullets: [
           'Adın, iş e-postan ve marka veya mağaza adın',
           'Şu an satış yaptığın kanallar',
@@ -453,11 +453,11 @@ export const pages: PageContent[] = [
       {
         type: 'links',
         title: 'Yazmadan önce göz at',
-        intro: 'Sorunun yanıtı bu sayfalardan birinde olabilir.',
+        intro: 'Sorunun yanıtı bu sayfalardan birinde hazır olabilir.',
         items: [
           { label: 'Fiyatlar', href: '/tr/fiyatlar/', description: 'Platformun kapsamı ve görüşmeye hazırlık soruları.' },
           { label: 'Mağaza taşıma', href: '/tr/magaza-tasima/', description: 'Taşınabilen veriler, adımlar ve sınırlar.' },
-          { label: 'Entegrasyonlar', href: '/tr/entegrasyonlar/', description: 'Sağlayıcı bazında desteklenen işlemler.' },
+          { label: 'Entegrasyonlar', href: '/tr/entegrasyonlar/', description: 'Sağlayıcı bazında canlı bağlantı kapsamı.' },
           { label: 'Hakkımızda', href: '/tr/hakkimizda/', description: 'ShopiLens’in ne olduğu ve kimin için olduğu.' },
         ],
       },
@@ -465,15 +465,15 @@ export const pages: PageContent[] = [
     faq: [
       {
         q: 'ShopiLens satış ekibine nasıl ulaşırım?',
-        a: 'ShopiLens demo talep formunu doldur. Ekibimiz bilgilerini inceleyip görüşmeyi planlamak için yazdığın e-posta adresinden sana ulaşır.',
+        a: 'Demo talep formunu doldurman yeterlidir. Ekibimiz paylaştığın bilgileri inceleyip görüşmeyi planlamak için yazdığın e-posta adresinden sana ulaşır.',
       },
       {
         q: 'Ajans olarak iş birliği için nereye başvururum?',
-        a: 'ShopiLens ajanslar sayfasında partner programını incele. Görüşmek için demo formunda “Ajans veya geliştirici olarak tema geliştirmek” seçeneğini işaretle.',
+        a: 'Ajanslar sayfasında partner programını incele. Görüşme planlamak için demo formunda “Ajans veya geliştirici olarak tema geliştirmek” seçeneğini işaretle.',
       },
       {
         q: 'Teknik bir sorum var, nereye bakmalıyım?',
-        a: 'Tema geliştirme soruları için ShopiLens geliştirici dokümantasyonuna (dev.shopilens.com/tr), kurulum ve aktarım soruları için yardım merkezine bak.',
+        a: 'Özel tema geliştirme soruları için geliştirici dokümantasyonuna (dev.shopilens.com/tr), kurulum ve ürün aktarımı soruları için yardım merkezine bak.',
       },
     ],
     closingTitle: 'Sorunu görüşmede birlikte yanıtlayalım.',

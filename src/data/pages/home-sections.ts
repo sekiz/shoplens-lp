@@ -8,7 +8,7 @@ import { coat, importSample, store } from '../sample';
 export const importSection = {
   id: 'aktarim-baslik',
   title: 'Kış koleksiyonun Excel’de mi?',
-  lead: 'Ürünlerini eklemeden önce hangi kayıtların değişeceğini gör.',
+  lead: 'Canlı mağazanı riske atmadan aktar. Yeni SKU’ları, güncellenecek kayıtları ve hatalı satırları mağazana yazmadan önce önizle; yeni ürünler pasif eklenir, onayın olmadan yayına girmez.',
   cta: { label: 'Ürün aktarımını incele', href: '/tr/platform/urun-aktarimi/' } satisfies Cta,
   file: importSample.file,
   previewLabel: 'Aktarım önizlemesi',
@@ -40,7 +40,7 @@ export const importSection = {
 export const seoSection = {
   id: 'seo-baslik',
   title: 'Müşterin paltonu ararken.',
-  body: 'Ürün başlığını ve açıklamasını düzenle. Değişikliğin arama önizlemesine nasıl yansıdığını gör.',
+  body: 'Eksik başlıkları ve açıklamaları yayından önce yakala. Ürün başlığını ve meta açıklamasını düzenlerken arama önizlemesini doğrudan gör; site haritası, canonical adresleri ve yapısal veri platform tarafından yönetilir.',
   cta: { label: 'SEO araçlarını incele', href: '/tr/platform/seo/' } satisfies Cta,
   form: {
     heading: 'Ürün bilgisi',

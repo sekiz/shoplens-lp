@@ -16,12 +16,12 @@ export interface IntegrationCategory {
 }
 
 export const integrationCategories: IntegrationCategory[] = [
-  { slug: 'pazaryeri', label: 'Pazaryerleri', noun: 'pazaryeri', summary: 'Pazaryeri mağazanı ShopiLens’e bağla, siparişin geldiği kanalı aynı ekranda gör.' },
-  { slug: 'odeme', label: 'Ödeme', noun: 'ödeme', summary: 'Banka sanal POS’unu veya ödeme hizmetini mağazana bağla.' },
-  { slug: 'e-fatura', label: 'E-fatura ve muhasebe', noun: 'fatura', summary: 'Fatura ve muhasebe hizmetini bağla, fatura adımını siparişte takip et.' },
-  { slug: 'kargo', label: 'Kargo', noun: 'kargo', summary: 'Kargo şirketini bağla, gönderi adımını siparişte takip et.' },
-  { slug: 'erp', label: 'ERP', noun: 'ERP', summary: 'Ön muhasebe ve ERP yazılımını mağazanla birlikte kullan.' },
-  { slug: 'yapay-zeka', label: 'Yapay zekâ', noun: 'yapay zekâ', summary: 'Görsel üretim hizmetini bağla, ürün görsellerin için kullan.' },
+  { slug: 'pazaryeri', label: 'Pazaryerleri', noun: 'pazaryeri', summary: 'Trendyol, Hepsiburada ve Etsy mağazanı bağla; siparişin hangi kanaldan geldiğini tek panelde gör.' },
+  { slug: 'odeme', label: 'Ödeme', noun: 'ödeme', summary: 'Yerli banka sanal POS’larını ve ödeme kuruluşlarını dört adımda mağazana bağla.' },
+  { slug: 'e-fatura', label: 'E-fatura ve muhasebe', noun: 'fatura', summary: 'Paraşüt, Trendyol E-Faturam ve Hepsiburada e-Faturam ile fatura adımını siparişte takip et.' },
+  { slug: 'kargo', label: 'Kargo', noun: 'kargo', summary: 'Kargo sağlayıcı bağlantıları hazırlanıyor; bugün gönderi adımlarını sipariş kaydında takip edersin.' },
+  { slug: 'erp', label: 'ERP', noun: 'ERP', summary: 'DİA, Logo, Mikro ve Netsis bağlantıları hazırlanıyor; ön muhasebe için bugün Paraşüt’ü bağlarsın.' },
+  { slug: 'yapay-zeka', label: 'Yapay zekâ', noun: 'yapay zekâ', summary: 'Google Gemini, OpenAI veya Wiro hesabını bağla; ürün görsellerini panelden üretip kontrol et.' },
 ];
 
 type Kind =
@@ -126,42 +126,42 @@ export function providerBlurb(x: Provider): string {
 
 /** Bağlantı sihirbazı — paneldeki "Yeni bağlantı" adımları */
 export const connectSteps = [
-  { title: 'Sağlayıcını seç', body: 'Panelde Entegrasyonlar bölümünden yeni bağlantı başlat ve sağlayıcını ara.' },
-  { title: 'Kimlik bilgilerini gir', body: 'Sağlayıcındaki hesabının sana verdiği bilgileri gir.' },
-  { title: 'Bağlantıyı test et', body: 'Etkinleştirmeden önce bağlantının çalıştığını test et.' },
-  { title: 'İlk senkronu başlat', body: 'Bağlantıyı etkinleştir ve ilk senkronu çalıştır.' },
+  { title: 'Sağlayıcını seç', body: 'Panelde Entegrasyonlar bölümünden yeni bağlantı başlat ve çalıştığın hizmeti listeden seç.' },
+  { title: 'Kimlik bilgilerini gir', body: 'Sağlayıcı hesabından aldığın kimlik veya API bilgilerini bağlantı ekranına gir.' },
+  { title: 'Bağlantıyı test et', body: 'Canlıya almadan önce bağlantının sorunsuz yanıt verdiğini test adımıyla doğrula.' },
+  { title: 'Etkinleştir ve senkronu başlat', body: 'Bağlantıyı etkinleştir, ilk senkronu çalıştır ve durumunu Entegrasyonlar ekranından izle.' },
 ];
 
 export const integrationsDirectory = {
   path: '/tr/entegrasyonlar/',
   seo: {
-    title: 'E-ticaret entegrasyonları: pazaryeri, ödeme, e-fatura | ShopiLens',
+    title: 'E-ticaret entegrasyonları: pazaryeri ve ödeme | ShopiLens',
     description:
-      'ShopiLens entegrasyon dizini: Trendyol ve Hepsiburada, banka sanal POS’ları ve ödeme hizmetleri, e-fatura, muhasebe ve yapay zekâ bağlantılarını incele.',
+      'Trendyol, Hepsiburada, banka sanal POS’ları, e-fatura ve yapay zekâ bağlantılarının canlı kapsamını incele. Dört adımda bağla, tek ekrandan izle.',
   } satisfies Seo,
   eyebrow: 'Entegrasyonlar',
-  h1: 'Kullandığın hizmetleri bul.',
+  h1: 'Hangi entegrasyon ne yapıyor, bağlamadan önce gör.',
   intro:
-    'Pazaryeri, ödeme, e-fatura ve muhasebe, kargo, ERP ve yapay zekâ bağlantılarını incele. Sağlayıcını seç, bağlantının kapsamını gör.',
+    'ShopiLens entegrasyon dizininde yayındaki bağlantıları ve hazırlananları açıkça ayırırız. Pazaryeri, banka sanal POS’u, ödeme hizmeti, e-fatura ve yapay zekâ sağlayıcını seç; desteklenen kapsamı incele.',
   search: {
     title: 'Bağlantını ara',
-    hint: 'Hizmet adını yaz veya kategori seç.',
+    hint: 'Hizmet adını yaz veya kategori seç; yayında olanları ve hazırlananları ayrı gör.',
     placeholder: 'Sağlayıcı ara: banka, pazaryeri, ödeme hizmeti…',
     allLabel: 'Tümü',
-    emptyTitle: 'Aradığın hizmeti bulamadık.',
-    emptyText: 'Yazımı kontrol et veya kategori seçerek listeye göz at. Listede yoksa demo görüşmesinde bize söyle.',
+    emptyTitle: 'Aradığın hizmeti listede bulamadık.',
+    emptyText: 'Yazımı kontrol et veya kategori seçerek listeye göz at. Çalıştığın hizmet henüz listede yoksa demo görüşmesinde bize söyle.',
     resultLabel: (n: number) => `${n} bağlantı`,
   },
   liveLabel: 'Yayında',
   soonLabel: 'Yakında',
   soonNote: 'Hazırlanan bağlantılar',
   steps: {
-    title: 'Bir bağlantı dört adımda kurulur',
-    intro: 'Her sağlayıcıda aynı akış: seç, kimlik bilgilerini gir, test et, etkinleştir.',
+    title: 'Her bağlantı aynı dört adımda kurulur.',
+    intro: 'Her sağlayıcıda aynı şeffaf akışı izlersin: seç, kimlik bilgilerini gir, bağlantıyı test et, etkinleştir ve ilk senkronu başlat.',
   },
   monitor: {
-    title: 'Bağlantılarını tek yerden izle',
-    body: 'Entegrasyonlar ekranında hangi bağlantının etkin olduğunu, son senkronun ne zaman çalıştığını ve dikkat isteyen bağlantıları görürsün.',
+    title: 'Bağlantı durumunu ve son senkronu tek ekranda izle.',
+    body: 'Entegrasyonlar ekranı, hangi bağlantının etkin olduğunu, son senkron saatini ve dikkat isteyen bağlantıları bir arada gösterir. Sorun çıktığında sürpriz yaşamadan müdahale edersin.',
     stats: [
       { label: 'Aktif', value: '4' },
       { label: 'Son senkron', value: '11.12' },
@@ -176,25 +176,29 @@ export const integrationsDirectory = {
     ],
   },
   missing: {
-    title: 'Kullandığın hizmet listede yok mu?',
-    body: 'Yeni bağlantılar ekleniyor. Demo görüşmesinde kullandığın pazaryerini, bankanı, kargo ve muhasebe yazılımını söyle; kapsamı birlikte netleştirelim.',
+    title: 'Çalıştığın sağlayıcı listede yok mu?',
+    body: 'Yayında olanlar ve hazırlananlar dizinde açıkça işaretlenir. Kullandığın pazaryerini, bankayı, kargo veya ERP yazılımını demo görüşmesinde paylaş; mevcut seçenekleri birlikte netleştirelim.',
   },
   faq: [
     {
-      q: 'ShopiLens hangi pazaryerleriyle çalışıyor?',
-      a: 'ShopiLens entegrasyon dizininde Trendyol, Hepsiburada ve Etsy bağlantıları yer alır. Her bağlantının desteklediği işlemler sağlayıcı sayfasında yazar.',
+      q: 'ShopiLens hangi pazaryerleriyle bağlantı kurar?',
+      a: 'ShopiLens’te Trendyol, Hepsiburada ve Etsy bağlantıları yayındadır; n11, Amazon, Çiçeksepeti ve Pazarama hazırlanıyor. Her bağlantının desteklediği işlemler ve aktarım yönü sağlayıcı sayfasında açıkça yazar.',
     },
     {
-      q: 'ShopiLens’te hangi sanal POS ve ödeme hizmetlerini kullanabilirim?',
-      a: 'ShopiLens entegrasyon dizininde banka sanal POS’ları ve ödeme hizmetleri listelenir; aralarında Akbank, Garanti BBVA, İş Bankası, Yapı Kredi, Ziraat Bankası, iyzico, PayTR ve PayU bulunur. Güncel listenin tamamı dizindedir.',
+      q: 'ShopiLens’te hangi banka sanal POS’larını ve ödeme hizmetlerini kullanabilirim?',
+      a: 'ShopiLens entegrasyon dizininde Akbank, Garanti BBVA, İş Bankası, Yapı Kredi, Ziraat Bankası ve QNB Finansbank dahil yerli banka sanal POS’ları ile iyzico, PayTR, PayU ve ParamPos gibi ödeme hizmetleri yayındadır. Güncel listenin tamamını yukarıdaki dizinde filtreleyebilirsin.',
     },
     {
-      q: 'ShopiLens’te bir entegrasyon nasıl kurulur?',
-      a: 'Panelde sağlayıcını seçer, sağlayıcındaki hesabının kimlik bilgilerini girer, bağlantıyı test eder ve etkinleştirip ilk senkronu başlatırsın.',
+      q: 'E-fatura, ön muhasebe ve kargo bağlantılarının durumu nedir?',
+      a: 'E-fatura ve ön muhasebede Paraşüt, Trendyol E-Faturam ve Hepsiburada e-Faturam yayındadır. Kargo ve ERP sağlayıcı bağlantıları hazırlanıyor; bugün sipariş kaydı içinde gönderi adımlarını takip eder, satış kayıtlarını dışa aktarabilirsin.',
     },
     {
-      q: 'Kullandığım sağlayıcı ShopiLens listesinde yoksa ne yapmalıyım?',
-      a: 'Demo görüşmesinde kullandığın hizmeti söyle. ShopiLens’e yeni bağlantılar ekleniyor; hazırlanan bağlantılar dizinde “Yakında” etiketiyle görünür.',
+      q: 'ShopiLens’te bir entegrasyon nasıl kurulur ve nasıl izlenir?',
+      a: 'Panelde dört adımlı akışı izlersin: sağlayıcıyı seç, kimlik bilgilerini gir, bağlantıyı test et, etkinleştir ve ilk senkronu başlat. Kurulumdan sonra etkin bağlantıları, son senkronu ve dikkat isteyen kayıtları Entegrasyonlar ekranında izlersin.',
+    },
+    {
+      q: 'Kullandığım sağlayıcı listede yoksa ne yapmalıyım?',
+      a: 'Demo görüşmesinde kullandığın pazaryeri, banka, kargo veya muhasebe hizmetini paylaş. ShopiLens’e yeni bağlantılar ekleniyor; hazırlanan bağlantılar dizinde “Yakında” etiketiyle görünür.',
     },
   ],
 };

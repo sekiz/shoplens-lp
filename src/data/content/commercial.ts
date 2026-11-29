@@ -13,11 +13,11 @@ export const pages: PageContent[] = [
     seo: {
       title: 'ShopiLens fiyatları ve paket kapsamı | ShopiLens',
       description:
-        'ShopiLens’in neleri kapsadığını incele, demo görüşmesinden önce hazırlaman gereken soruları gör. Paket ve fiyat bilgisini almak için demo talep et.',
+        'ShopiLens’in vitrin, katalog, entegrasyon ve özel tema kapsamını incele. Paket ve fiyat bilgisini mağazana göre değerlendirmek için demo talep et.',
     },
     h1: 'ShopiLens fiyatları: mağazan için neler gerekiyor?',
     intro:
-      'ShopiLens paket ve fiyat bilgisini demo görüşmesinde paylaşıyoruz. Bu sayfada platformun neleri kapsadığını ve görüşmeye hangi bilgilerle gelmen gerektiğini bulursun.',
+      'ShopiLens paket ve fiyat bilgisini mağazan üzerinden yaptığımız demo görüşmesinde paylaşıyoruz. Bu sayfada platformun beş ana kapsamını ve görüşmeye gelirken hazırlayacağın dört soruyu bulursun.',
     secondaryCta: { label: 'Platformu incele', href: '/tr/platform/' },
     sections: [
       {
@@ -28,22 +28,22 @@ export const pages: PageContent[] = [
         items: [
           {
             title: 'Mağaza ve tema',
-            body: 'Hazır temalarla kendi e-ticaret siteni kurarsın. Ana sayfanı bölüm ve bloklarla düzenler, yayından önce mağazanı gerçek ürünlerinle önizlersin.',
+            body: 'Rust tabanlı tema motoruyla çalışan hazır temalarla vitrinini kurar veya MCP ve CLI ile markana özel tema geliştirirsin. Yayından önce gerçek ürünlerinle önizlersin.',
             link: { label: 'Temaları keşfet', href: '/tr/temalar/' },
           },
           {
             title: 'Katalog ve aktarım',
-            body: 'Ürün, varyant ve kategorilerini düzenlersin. CSV veya XLSX dosyanı önizler, sütunları eşleştirir, hatalı satırları mağazana yazmadan önce görürsün.',
+            body: 'Ürün, varyant ve kategorilerini düzenlersin. CSV veya XLSX dosyanı canlı mağazaya yazmadan önce önizler, sütunları eşleştirir ve hatalı satırları önceden görürsün.',
             link: { label: 'Excel ve CSV ile aktarımı incele', href: '/tr/platform/urun-aktarimi/' },
           },
           {
             title: 'Sipariş ve stok',
-            body: 'Siparişi açar, ürünlerini, stok durumunu ve geldiği kanalı görürsün. Fatura ve gönderi adımlarını siparişte takip eder, iç not eklersin.',
+            body: 'Siparişi açar, ürünlerini, stok durumunu ve geldiği kanalı aynı kayıtta görürsün. Fatura ve gönderi adımlarını takip eder, ekibin için iç not eklersin.',
             link: { label: 'Sipariş ve stok yönetimini incele', href: '/tr/platform/siparis-stok/' },
           },
           {
             title: 'Entegrasyonlar',
-            body: 'Pazaryeri, kargo, e-fatura ve ödeme kategorilerinde sağlayıcı ararsın. Her sağlayıcı sayfası desteklenen işlemleri ve aktarım yönünü gösterir.',
+            body: 'Banka sanal POS’ları, ödeme hizmetleri, e-fatura, yapay zekâ görsel üretimi ve pazaryeri sağlayıcılarını tek dizinde ararsın. Her sayfada desteklenen işlemler ve aktarım yönü açıkça yazar.',
             link: { label: 'Entegrasyon dizinine git', href: '/tr/entegrasyonlar/' },
           },
           {
@@ -158,39 +158,39 @@ export const pages: PageContent[] = [
     seo: {
       title: 'E-ticaret mağaza taşıma ve platform geçişi | ShopiLens',
       description:
-        'E-ticaret platformunu değiştirmeden önce kapsamı öğren. Ürünlerini CSV veya XLSX ile aktar, kanallarını ve korunacak kayıtları geçiş görüşmesinde planla.',
+        'E-ticaret platformunu değiştirirken SKU ve adreslerini riske atma. Ürünlerini önizleyerek aktar, kanallarını geçiş görüşmesinde planla. Demo talep et.',
     },
-    h1: 'Mağazanı ShopiLens’e taşımadan önce kapsamı gör.',
+    h1: 'Mağazanı sürpriz yaşamadan ShopiLens’e taşı.',
     intro:
-      'E-ticaret platformu değiştirirken ilk iş, neyin taşınacağını netleştirmektir. Ürünlerini CSV veya XLSX dosyasıyla aktarırsın; kullandığın kanalları ve korunması gereken kayıtları geçiş görüşmesinde birlikte ele alırız.',
+      'Yavaşlayan veya şablon sınırına dayanan bir altyapıdan çıkarken en büyük kaygı, ürün verilerinin bozulması ve oturmuş adreslerin kaybolmasıdır. ShopiLens’te ürünlerini CSV veya XLSX dosyasından canlı mağazaya yazmadan önce önizleyerek aktarırsın; kullandığın kanalları ve korunması gereken kayıtları geçiş görüşmesinde tek tek planlarız.',
     secondaryCta: { label: 'Ürün aktarımını incele', href: '/tr/platform/urun-aktarimi/' },
     sections: [
       {
         type: 'table',
         title: 'Hangi veriler taşınır?',
         intro:
-          'Ürünlerin dosya aktarımıyla taşınır. Diğer veri türleri için bu sayfada söz vermiyoruz; her biri geçiş görüşmesinde mağazana göre değerlendirilir.',
+          'Ürünlerin, varyantların ve kategorilerin önizlemeli dosya aktarımıyla taşınır. Sipariş geçmişi, müşteri kayıtları ve adresler için genel söz vermiyoruz; her birini geçiş görüşmesinde mağazana göre değerlendiririz.',
         columns: ['Veri türü', 'Durum', 'Nasıl ele alınır'],
         rows: [
           [
             'Ürünler, varyantlar ve kategoriler',
             'Dosya aktarımıyla taşınır',
-            'CSV veya XLSX dosyanı önizler, sütunları eşleştirir ve doğrulama hatalarını giderirsin. Yeni ürünler pasif eklenir.',
+            'CSV veya XLSX dosyanı canlı mağazaya yazmadan önce önizler, sütunları eşleştirir ve hatalı satırları düzeltirsin. Yeni ürünler pasif eklenir.',
           ],
           [
             'Satış kanalları',
             'Görüşmede ele alınır',
-            'Kullandığın pazaryeri, kargo, e-fatura ve ödeme hizmetlerinin bağlantı kapsamına entegrasyon dizininden birlikte bakarız.',
+            'Kullandığın pazaryeri, ödeme, e-fatura ve kargo hizmetlerinin desteklenen işlemlerine ve aktarım yönüne entegrasyon dizininden birlikte bakarız.',
           ],
           [
             'Sipariş geçmişi ve müşteri kayıtları',
             'Görüşmede değerlendirilir',
-            'Hangi kayıtların korunması gerektiğini sen belirtirsin; kapsamı görüşmede netleştiririz.',
+            'Hangi kayıtların korunması gerektiğini sen belirtirsin; taşıma kapsamını geçiş görüşmesinde netleştiririz.',
           ],
           [
             'Sayfa adresleri ve yönlendirmeler',
             'Görüşmede değerlendirilir',
-            'Kaybolmaması gereken adresleri birlikte belirleriz. Arama sırası garantisi verilmez.',
+            'Kaybolmaması gereken ürün ve kategori adreslerini birlikte listeleriz. Arama sırası garantisi verilmez.',
           ],
         ],
         note: 'Tablo yalnız doğrulanmış kapsamı gösterir. Görüşmede değerlendirilir yazan satırlar bir taahhüt değildir.',
@@ -198,31 +198,31 @@ export const pages: PageContent[] = [
       {
         type: 'steps',
         title: 'Taşıma hangi adımlarla ilerler?',
-        intro: 'Taşıma, görüşmeyle başlar ve ürünlerini yayına almanla tamamlanır.',
+        intro: 'Platform geçişi, kapsamı netleştirdiğimiz görüşmeyle başlar ve kontrol ettiğin ürünleri yayına almanla tamamlanır.',
         items: [
           {
             title: 'Geçiş görüşmesini planla',
-            body: 'Demo talep formunda “Mevcut mağazamı taşımak” seçeneğini işaretle. Görüşmede ürün dosyanı, kanallarını ve korunması gereken kayıtları ele alırız.',
+            body: 'Demo talep formunda “Mevcut mağazamı taşımak” seçeneğini işaretle. Görüşmede ürün dosyanı, kullandığın kanalları ve korunması gereken kayıtları tek tek ele alırız.',
           },
           {
             title: 'Ürün dosyanı hazırla',
-            body: 'Ürünlerini mevcut sisteminden CSV veya XLSX olarak dışa aktar. Ürün adı, SKU, fiyat ve stok sütunlarının dolu olduğunu kontrol et.',
+            body: 'Ürünlerini mevcut sisteminden CSV veya XLSX olarak dışa aktar. Ürün adı, SKU, fiyat ve stok sütunlarının eksiksiz olduğunu kontrol et.',
           },
           {
-            title: 'Dosyayı önizle ve eşleştir',
-            body: 'Eklenecek yeni ürünleri, güncellenecek SKU’ları ve hatalı satırları mağazana yazılmadan önce gör. Sütunları alanlara bağla, yeni oluşacak kategori ve özellikleri gözden geçir.',
+            title: 'Dosyayı canlıya yazmadan önce önizle',
+            body: 'Eklenecek yeni SKU’ları, güncellenecek mevcut kayıtları ve hatalı satırları mağazana yazılmadan önce gör. Sütunları alanlara eşleştir, yeni oluşacak kategori ve özellikleri gözden geçir.',
           },
           {
-            title: 'Hataları gider ve aktar',
-            body: 'Doğrulama hatalarını gider, aktarımı onayla. Yeni ürünler pasif eklenir; yayına alma ayrı adımdır.',
+            title: 'Hataları gider ve pasif olarak aktar',
+            body: 'Doğrulama hatalarını giderip aktarımı onayla. Yeni ürünler pasif eklenir; eksik alanları tamamlamadan vitrine çıkmaz.',
           },
           {
             title: 'Kataloğu tamamla, kanallarını bağla',
-            body: 'Eksik açıklama, görsel, kategori ve SEO bilgisi olan ürünleri tamamla. Kullandığın sağlayıcıları entegrasyon dizininde ara ve bağlantı kapsamına bak.',
+            body: 'Eksik açıklama, görsel, kategori ve SEO bilgisi olan ürünleri tek ekranda görüp tamamla. Entegrasyon dizininden sağlayıcılarını seçip dört adımda bağla.',
           },
           {
-            title: 'Önizle ve yayına al',
-            body: 'Mağazanı gerçek ürünlerinle gez: ana sayfa, koleksiyon, ürün sayfası. Hazır olan ürünleri yayına al.',
+            title: 'Gerçek ürünlerinle önizle ve yayına al',
+            body: 'Mağazanı gerçek ürünlerinle gez: ana sayfa, koleksiyon, ürün sayfası. Hazır olan ürünleri ayrı bir adımda yayına al.',
           },
         ],
       },
@@ -232,7 +232,7 @@ export const pages: PageContent[] = [
         title: 'Kapsam ve sınırlar',
         includedTitle: 'Yapabildiklerin',
         included: [
-          'Ürünlerini CSV veya XLSX dosyasından önizleyerek aktarırsın.',
+          'Ürünlerini CSV veya XLSX dosyasından canlı mağazaya yazmadan önce önizleyerek aktarırsın.',
           'Sütunları ürün adı, SKU, fiyat ve stok gibi alanlara eşleştirirsin.',
           'Hatalı satırları mağazana yazılmadan önce görür, doğrulama hatalarını giderirsin.',
           'Yeni ürünler pasif eklenir; uygun olanları ayrı bir adımda yayına alırsın.',
@@ -251,7 +251,7 @@ export const pages: PageContent[] = [
         type: 'split',
         tone: 'dark',
         title: 'Geçiş görüşmesine nasıl hazırlanırsın?',
-        body: 'Geçiş görüşmesi, taşımanın kapsamını mağazan üzerinden netleştirdiğimiz konuşmadır. Üç şeyi yanında getirmen yeterli.',
+        body: 'Geçiş görüşmesi, taşıma kapsamını kendi verilerin üzerinden netleştirdiğimiz çalışma toplantısıdır. Üç bilgiyi yanında getirmen yeterli.',
         bullets: [
           'Ürün dosyan: ürünlerin, varyantların ve görsellerin bugünkü hali',
           'Kanal listen: kendi siten, pazaryerleri, kargo, e-fatura ve ödeme hizmetlerin',
@@ -263,26 +263,26 @@ export const pages: PageContent[] = [
     faq: [
       {
         q: 'Mevcut mağazamı taşımadan önce kapsamı öğrenebilir miyim?',
-        a: 'Evet. ShopiLens geçiş görüşmesinde ürün dosyanı, kullandığın kanalları ve korunması gereken kayıtları ele alırız; kapsamı taşımadan önce konuşuruz.',
+        a: 'Evet, taşımaya başlamadan önce tüm kapsamı geçiş görüşmesinde birlikte netleştiririz. Ürün dosyanı, kullandığın kanalları ve korunması gereken kayıtları önceden inceleriz.',
       },
       {
-        q: 'Ürünlerimi başka platformdan ShopiLens’e nasıl taşırım?',
-        a: 'Ürünlerini mevcut sisteminden CSV veya XLSX olarak dışa aktarırsın. ShopiLens’te dosyayı önizler, sütunları eşleştirir ve onayından sonra aktarırsın.',
+        q: 'Ürünlerimi başka platformdan ShopiLens’e taşırken veri kaybı yaşar mıyım?',
+        a: 'Ürünlerini mevcut sisteminden CSV veya XLSX olarak dışa aktarırsın; ShopiLens dosyayı mağazana yazmadan önce önizler. Yeni SKU’ları, güncellenecek kayıtları ve hatalı satırları görüp eşleştirmeyi onaylamadan aktarım yapılmaz.',
       },
       {
-        q: 'Aktardığım ürünler hemen yayına girer mi?',
-        a: 'Hayır. ShopiLens’te dosyadan aktarılan yeni ürünler pasif eklenir. Eksik alanları tamamladıktan sonra uygun ürünleri ayrı bir adımda yayına alırsın.',
+        q: 'Aktardığım ürünler hemen canlı mağazada görünür mü?',
+        a: 'Hayır, dosyadan aktarılan yeni ürünler pasif olarak eklenir. Eksik açıklama, görsel veya SEO alanlarını tamamladıktan sonra hazır ürünleri ayrı bir adımda yayına alırsın.',
       },
       {
-        q: 'Siparişlerim ve müşteri kayıtlarım taşınır mı?',
-        a: 'ShopiLens’e taşımada sipariş geçmişi ve müşteri kayıtları için genel bir taahhüt vermiyoruz. Hangi kayıtların korunması gerektiğini geçiş görüşmesinde mağazana göre ele alırız.',
+        q: 'Sipariş geçmişim ve müşteri kayıtlarım taşınır mı?',
+        a: 'Sipariş geçmişi ve müşteri kayıtları için bu sayfada genel bir taahhüt vermiyoruz. Hangi kayıtların korunması gerektiğini geçiş görüşmesinde mağazanın yapısına göre birlikte değerlendiririz.',
       },
       {
-        q: 'Platform değiştirince arama sıralamam etkilenir mi?',
-        a: 'Arama sırası garantisi verilmez. Korunması gereken adresleri geçiş görüşmesinde birlikte belirleriz; ShopiLens’te site haritası, canonical adresleri ve yapısal veri platform tarafından yönetilir.',
+        q: 'Platform değiştirince URL adreslerim ve arama sıralamam etkilenir mi?',
+        a: 'Arama sırası garantisi verilmez, ancak korunması gereken sayfa adreslerini geçiş görüşmesinde önceden birlikte belirleriz. ShopiLens’te site haritası, canonical adresleri ve yapısal veri platform tarafından yönetilir.',
       },
     ],
-    closingTitle: 'Taşımayı kendi ürün dosyanla planlayalım.',
+    closingTitle: 'Platform geçişini kendi ürün dosyanla birlikte planlayalım.',
     related: [
       { label: 'Excel ve CSV ile aktarım', href: '/tr/platform/urun-aktarimi/', description: 'Önizleme, eşleştirme ve doğrulama adımlarını incele.' },
       { label: 'Ürün ve katalog', href: '/tr/platform/urun-katalog/', description: 'Aktarımdan sonra eksik alanları tamamla.' },

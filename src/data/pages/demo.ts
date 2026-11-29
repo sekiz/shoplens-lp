@@ -30,7 +30,7 @@ export const demoForm = {
 export const demoSeo: Seo = {
   title: 'Demo talep et | ShopiLens',
   description:
-    'ShopiLens’i kendi ürünlerin ve satış kanalların üzerinden değerlendirelim. Kısa formu doldur, ürün dosyanı ve geçiş ihtiyacını birlikte ele alalım.',
+    'ShopiLens’i kendi ürün dosyan ve satış kanalların üzerinden canlı değerlendir. Kısa formu doldur, katalog aktarımı ve geçiş planını birlikte konuşalım.',
 };
 
 export const demoCrumbs: Crumb[] = [
@@ -42,12 +42,21 @@ export const demoCopy = {
   eyebrow: 'Demo',
   h1: 'ShopiLens’i kendi ürünlerinle görelim.',
   intro:
-    'ShopiLens’i kendi ürünlerin ve satış kanalların üzerinden değerlendirelim. Geçiş görüşmesinde ürün dosyanı, kullandığın kanalları ve korunması gereken kayıtları ele alabiliriz.',
-  topicsTitle: 'Görüşmede neler konuşuruz',
+    'Genel bir tanıtım sunumu yerine kendi ürün dosyan, satış kanalların ve tema hedefin üzerinden çalışma görüşmesi yapalım. Aktarım, entegrasyon kapsamı ve geçiş adımlarını somut olarak netleştirelim.',
+  topicsTitle: 'Görüşmede neleri birlikte çalışırız',
   topics: [
-    { title: 'Ürün dosyan', body: 'Ürünlerini, varyantlarını ve görsellerini nasıl aktarabileceğine birlikte bakarız.' },
-    { title: 'Satış kanalların', body: 'Kendi siten ve kullandığın pazaryerlerinin ShopiLens’e nasıl bağlanacağını konuşuruz.' },
-    { title: 'Korunması gereken kayıtlar', body: 'Taşıma sırasında kaybolmaması gereken kayıtları ve adresleri birlikte belirleriz.' },
+    {
+      title: 'Ürün dosyan ve aktarım önizlemesi',
+      body: 'Mevcut CSV veya XLSX dosyanı inceler; varyant, görsel, SKU eşleştirme ve hatalı satır kontrolünün nasıl işlediğini kendi kataloğun üzerinden konuşuruz.',
+    },
+    {
+      title: 'Satış kanalların ve entegrasyon kapsamı',
+      body: 'Kendi sitenin yanında kullandığın pazaryeri, ödeme ve e-fatura sağlayıcılarının desteklenen işlemlerini ve aktarım yönünü tek tek netleştiririz.',
+    },
+    {
+      title: 'Tema hedefin ve geçiş kontrol listesi',
+      body: 'Hazır temayla mı yoksa MCP ve CLI ile özel temayla mı ilerleyeceğini konuşur; mevcut mağazan varsa korunması gereken kayıtları ve adresleri birlikte listeleriz.',
+    },
   ],
   formTitle: 'Demo talep formu',
   formIntro: 'Zorunlu alanlar * ile işaretli.',
@@ -109,7 +118,7 @@ export const demoMessages = {
 
 export const demoSuccess = {
   title: 'Talebin bize ulaştı.',
-  body: 'Teşekkürler. Ekibimiz bilgilerini inceleyip görüşmeyi planlamak için yazdığın e-posta adresinden sana ulaşacak. Bu arada platformu inceleyebilirsin.',
+  body: 'Teşekkürler. Ekibimiz paylaştığın kanal ve katalog bilgilerini inceleyip görüşmeyi planlamak için yazdığın e-posta adresinden sana ulaşacak. Görüşmeye kadar entegrasyon dizinini ve platform detaylarını inceleyebilirsin.',
   home: { label: 'Ana sayfaya dön', href: '/tr/' },
   platform: { label: 'Platformu incele', href: '/tr/platform/' },
 };
